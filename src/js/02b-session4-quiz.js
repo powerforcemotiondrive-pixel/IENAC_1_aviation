@@ -352,7 +352,7 @@
         stage.innerHTML = `
           ${headerHtml}
           <div class="flex-1 flex items-center justify-center p-4 sm:p-8">
-            <div class="max-w-4xl w-full bg-[#1e293b] border border-white/15 rounded-2xl overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2">
+            <div class="max-w-4xl w-full bg-[#1e293b] border border-white/15 rounded-lg overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2">
               <div class="p-6 sm:p-8 flex flex-col justify-between space-y-6">
                 <div class="space-y-3">
                   <span class="inline-block px-2.5 py-1 rounded-md bg-orange-500/20 border border-orange-500/40 text-orange-300 font-mono text-xs font-bold uppercase">15-Question Classroom Quiz</span>
@@ -388,7 +388,7 @@
         stage.innerHTML = `
           ${headerHtml}
           <div class="flex-1 flex items-center justify-center p-4 sm:p-8">
-            <div class="max-w-2xl w-full bg-[#1e293b] border border-white/15 rounded-2xl p-6 sm:p-8 text-center space-y-6 shadow-2xl">
+            <div class="max-w-2xl w-full bg-[#1e293b] border border-white/15 rounded-lg p-6 sm:p-8 text-center space-y-6 shadow-2xl">
               <div class="space-y-2">
                 <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs font-bold uppercase">Quiz Complete</span>
                 <h2 class="text-3xl font-black text-white">Final Team Standings</h2>
@@ -433,7 +433,7 @@
               <h2 class="text-xl sm:text-2xl lg:text-[26px] font-black text-white leading-snug">${q.question}</h2>
             </div>
             <div class="lg:col-span-5">
-              <div class="rounded-2xl overflow-hidden border border-white/15 bg-slate-900 shadow-xl aspect-video">
+              <div class="rounded-lg overflow-hidden border border-white/15 bg-slate-900 shadow-xl aspect-video">
                 <img src="${q.image}" alt="Question ${idx + 1} visual" class="w-full h-full object-cover">
               </div>
             </div>

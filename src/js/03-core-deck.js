@@ -4,185 +4,146 @@
 
       menuEl.innerHTML = PAGES.map((page, idx) => {
         const isActive = idx === currentIndex;
-        const activeStyle = isActive
-          ? `background-color: ${HUB_THEME.activeMenuBg}; color: ${HUB_THEME.activeMenuText}; border-color: ${HUB_THEME.activeMenuBorder};`
-          : '';
-        const baseClasses = isActive
-          ? 'font-bold border shadow-2xs'
-          : 'text-slate-600 hover:bg-slate-200/60 hover:text-slate-900 border border-transparent';
+        let stateClasses = '';
+
+        if (isActive) {
+          stateClasses = 'border-l-2 border-[#ea580c] bg-orange-50/70 text-slate-900 font-semibold';
+        } else if (page.isEmpty) {
+          stateClasses = 'border-l-2 border-transparent text-slate-500 opacity-50 hover:opacity-75 hover:bg-slate-100/70';
+        } else {
+          stateClasses = 'border-l-2 border-transparent text-slate-700 hover:bg-slate-100 hover:text-slate-900';
+        }
 
         return `
-          <button type="button" onclick="goToPage(${idx})" style="${activeStyle}" class="w-full text-left px-3 py-2 rounded-xl text-xs transition-all cursor-pointer flex items-center justify-between gap-2 ${baseClasses}">
-            <span class="truncate">${page.menuLabel}</span>
-            ${page.isEmpty ? '<span class="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-slate-200/80 text-slate-500 shrink-0">Empty</span>' : ''}
-            ${(page.isSession4 || page.isSession5) ? '<span class="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-orange-100 text-orange-700 font-bold shrink-0">Live</span>' : ''}
+          <button type="button" onclick="goToPage(${idx})" class="w-full text-left px-4 py-2.5 rounded-none flex items-baseline gap-3 text-sm transition-colors cursor-pointer ${stateClasses}">
+            <span class="font-mono text-xs tabular-nums shrink-0 ${isActive ? 'text-[#c2410c] font-semibold' : 'text-slate-400'}">${page.num}</span>
+            <span class="truncate">${page.menuTitle}</span>
           </button>
         `;
       }).join('');
     }
 
-    function renderRightPanel(page) {
-      const rightEl = document.getElementById('card-right-panel');
-      if (!rightEl) return;
-
-      if (page.isWelcome) {
-        rightEl.innerHTML = `
-          <div class="p-5 bg-slate-50/70 border border-slate-200/90 rounded-2xl h-full flex flex-col justify-between space-y-4">
-            <div class="space-y-3">
-              <div class="text-[10.5px] font-mono font-bold uppercase tracking-wider text-orange-600">Module 1 Overview</div>
-              <h3 class="text-base font-black text-slate-900">5-Session Course Structure</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                This hub hosts your class briefings, role-play materials, and downloadable worksheets for <strong>IENAC26 First Year Aviation Issues</strong>.
-              </p>
-              <div class="space-y-1.5 pt-1">
-                ${PAGES.slice(1).map((p, idx) => `
-                  <button type="button" onclick="goToPage(${idx + 1})" class="w-full text-left px-3 py-2 rounded-lg border border-slate-200 bg-white hover:border-orange-300 transition-all flex items-center justify-between text-xs cursor-pointer">
-                    <span class="font-bold text-slate-800">${p.title}</span>
-                    <span class="text-[10px] font-mono ${(p.isSession4 || p.isSession5) ? 'text-orange-600 font-bold' : 'text-slate-400'}">${(p.isSession4 || p.isSession5) ? 'Available →' : 'TBC'}</span>
-                  </button>
-                `).join('')}
-              </div>
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      if (page.isEmpty) {
-        rightEl.innerHTML = `
-          <div class="p-6 bg-slate-50/50 border border-dashed border-slate-300 rounded-2xl h-full flex flex-col items-center justify-center text-center space-y-2">
-            <div class="w-10 h-10 rounded-xl bg-slate-200/80 text-slate-500 flex items-center justify-center">
-              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/></svg>
-            </div>
-            <div class="text-sm font-bold text-slate-700">${page.title}</div>
-            <p class="text-xs text-slate-500 max-w-xs">No class materials have been published for this session yet.</p>
-          </div>
-        `;
-        return;
-      }
-
-      if (page.isSession4) {
-        rightEl.innerHTML = `
-          <div class="flex flex-col gap-3 h-full">
-            <div class="rounded-2xl overflow-hidden border border-slate-200/90 bg-slate-900 shadow-2xs aspect-video">
-              <img src="images/session4/s4_hero.jpg" alt="London and New York split" class="w-full h-full object-cover">
-            </div>
-            <div class="p-4 bg-slate-50/70 border border-slate-200/90 rounded-2xl flex-1 flex flex-col justify-between space-y-2">
-              <div class="text-[10.5px] font-mono font-bold uppercase tracking-wider text-orange-600">3 Rounds • 15 Questions</div>
-              <div class="space-y-1.5 text-xs text-slate-700">
-                <div><strong>Round 1 (Q1–Q5):</strong> Everyday Life, Language &amp; Food</div>
-                <div><strong>Round 2 (Q6–Q10):</strong> Driving, Units, Geography &amp; Systems</div>
-                <div><strong>Round 3 (Q11–Q15):</strong> Communication, Etiquette &amp; Aviation</div>
-              </div>
-              <button type="button" onclick="openSession4Quiz()" class="inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 hover:text-orange-700 cursor-pointer pt-1">
-                <span>Launch Presentation Mode &rarr;</span>
-              </button>
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      if (page.isSession5) {
-        rightEl.innerHTML = `
-          <div class="flex flex-col gap-3 h-full">
-            <!-- 3 Aircraft Preview Strip -->
-            <div class="p-3.5 bg-slate-50/70 border border-slate-200/90 rounded-2xl space-y-2.5">
-              <div class="text-[10.5px] font-mono font-bold uppercase tracking-wider text-slate-500">3 Competing 2035 Aircraft Concepts</div>
-              <div class="grid grid-cols-3 gap-2">
-                <div class="rounded-lg border border-slate-200 overflow-hidden bg-white">
-                  <img src="images/aircraft_1_mit_dassault.jpg" alt="1) MIT/Dassault" class="w-full h-20 object-cover">
-                  <div class="px-1.5 py-1 text-[10px] font-bold text-slate-800 truncate">1. MIT/Dassault</div>
-                </div>
-                <div class="rounded-lg border border-slate-200 overflow-hidden bg-white">
-                  <img src="images/aircraft_2_northrop_grumman.jpg" alt="2) Northrop Grumman" class="w-full h-20 object-cover">
-                  <div class="px-1.5 py-1 text-[10px] font-bold text-slate-800 truncate">2. Northrop G.</div>
-                </div>
-                <div class="rounded-lg border border-slate-200 overflow-hidden bg-white">
-                  <img src="images/aircraft_3_boeing_sugar.jpg" alt="3) Boeing" class="w-full h-20 object-cover">
-                  <div class="px-1.5 py-1 text-[10px] font-bold text-slate-800 truncate">3. Boeing</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- GitHub PDF Download QR Code Card -->
-            <div class="p-4 bg-white border border-slate-200/90 rounded-2xl flex-1 flex items-center justify-between gap-4 shadow-2xs">
-              <div class="space-y-1.5 min-w-0">
-                <div class="text-[10.5px] font-mono font-bold uppercase tracking-wider text-orange-600">Scan to Download</div>
-                <h3 class="text-sm font-black text-slate-900">Session 5 Worksheet (PDF)</h3>
-                <p class="text-xs text-slate-600 leading-relaxed">
-                  Students can scan this QR code to download the single PDF worksheet directly from GitHub.
-                </p>
-                <button type="button" onclick="openQrLightbox()" class="inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 hover:text-orange-700 cursor-pointer pt-0.5">
-                  <span>Enlarge QR Code for Projector →</span>
-                </button>
-              </div>
-              <button type="button" onclick="openQrLightbox()" class="shrink-0 p-2 bg-white border border-slate-200 rounded-xl shadow-xs hover:border-orange-400 transition-all cursor-pointer" title="Click to enlarge QR code">
-                <img src="${SESSION_5_QR_PATH}" alt="QR Code to download Session 5 Worksheet PDF" class="w-24 h-24 sm:w-28 sm:h-28 block">
-              </button>
-            </div>
-          </div>
-        `;
-      }
-    }
-
     function renderCurrentPage() {
       const page = PAGES[currentIndex];
-      if (!page) return;
+      const container = document.getElementById('deck-card-view');
+      if (!page || !container) return;
 
-      const tagPill = document.getElementById('card-tag-pill');
-      const heading = document.getElementById('card-heading');
-      const desc = document.getElementById('card-desc');
-      const actions = document.getElementById('action-links-container');
-      const counter = document.getElementById('counter-badge');
-      const prevBtn = document.getElementById('prev-btn');
-      const nextBtn = document.getElementById('next-btn');
-      const footerStatus = document.getElementById('footer-status');
+      const headerBlock = `
+        <div class="space-y-2 border-b border-slate-200 pb-5">
+          <div class="font-mono text-xs uppercase tracking-wider text-slate-500">${page.kicker}</div>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">${page.title}</h2>
+          ${page.description ? `<p class="max-w-[65ch] text-sm sm:text-[15px] leading-relaxed text-slate-600 pt-1">${page.description}</p>` : ''}
+        </div>
+      `;
 
-      if (tagPill) {
-        tagPill.textContent = page.tag;
-        tagPill.style.backgroundColor = HUB_THEME.highlight;
-        tagPill.style.color = HUB_THEME.accentDark;
-        tagPill.style.borderColor = 'rgba(234, 88, 12, 0.35)';
+      let bodyBlock = '';
+
+      if (page.isWelcome) {
+        bodyBlock = `
+          <div class="space-y-3">
+            <div class="font-mono text-xs uppercase tracking-wider text-slate-500">Sessions</div>
+            <div class="max-w-2xl border border-slate-200 rounded-md divide-y divide-slate-200 bg-white">
+              ${PAGES.slice(1).map((p, idx) => `
+                <button type="button" onclick="goToPage(${idx + 1})" class="w-full text-left px-4 py-3 flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors cursor-pointer ${p.isEmpty ? 'opacity-50' : ''}">
+                  <div class="flex items-baseline gap-3 min-w-0">
+                    <span class="font-mono text-xs tabular-nums text-slate-400 shrink-0">${p.num}</span>
+                    <span class="text-sm font-medium text-slate-900 truncate">${p.title}</span>
+                  </div>
+                  <span class="font-mono text-xs text-slate-400 shrink-0">${p.isEmpty ? '—' : 'Open →'}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (page.isEmpty) {
+        bodyBlock = `
+          <div class="max-w-[65ch] border border-slate-200 rounded-md p-5 bg-slate-50/50 text-sm leading-relaxed text-slate-600">
+            Materials for this session have not been published yet.
+          </div>
+        `;
+      } else if (page.isSession4) {
+        bodyBlock = `
+          <div class="space-y-6">
+            <div>
+              <button type="button" onclick="openSession4Quiz()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-sm font-semibold text-white bg-[#ea580c] hover:bg-[#c2410c] transition-colors cursor-pointer">
+                <span>Launch Culture Quiz</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch max-w-4xl">
+              <div class="lg:col-span-7 rounded-md overflow-hidden border border-slate-200 bg-slate-100 aspect-video">
+                <img src="images/session4/s4_hero.jpg" alt="London and New York split" class="w-full h-full object-cover">
+              </div>
+              <div class="lg:col-span-5 border border-slate-200 rounded-md p-5 bg-slate-50/60 flex flex-col justify-between space-y-4">
+                <div class="space-y-3">
+                  <div class="font-mono text-xs uppercase tracking-wider text-slate-500">3 Rounds • 15 Questions</div>
+                  <ul class="space-y-2 text-sm text-slate-700 leading-relaxed">
+                    <li><span class="font-mono text-xs text-slate-400 mr-1.5">01–05</span> Everyday life, language &amp; food</li>
+                    <li><span class="font-mono text-xs text-slate-400 mr-1.5">06–10</span> Driving, units &amp; systems</li>
+                    <li><span class="font-mono text-xs text-slate-400 mr-1.5">11–15</span> Etiquette &amp; aviation terms</li>
+                  </ul>
+                </div>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                  Includes team scoreboard, revealable debriefs, and an optional 20-second timer.
+                </p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (page.isSession5) {
+        bodyBlock = `
+          <div class="space-y-6">
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" onclick="openSession5Drawer()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-sm font-semibold text-white bg-[#ea580c] hover:bg-[#c2410c] transition-colors cursor-pointer">
+                <span>Open Class Content</span>
+              </button>
+              <a href="${SESSION_5_PDF_PATH}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors shrink-0">
+                <span>Lesson Worksheet (PDF)</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch max-w-4xl">
+              <div class="lg:col-span-7 border border-slate-200 rounded-md p-4 bg-slate-50/50 space-y-3">
+                <div class="font-mono text-xs uppercase tracking-wider text-slate-500">Competing 2035 Concepts</div>
+                <div class="grid grid-cols-3 gap-2.5">
+                  <div class="rounded border border-slate-200 overflow-hidden bg-white">
+                    <img src="images/aircraft_1_mit_dassault.jpg" alt="1) MIT/Dassault" class="w-full h-24 object-cover">
+                    <div class="px-2 py-1.5 text-xs font-medium text-slate-800 truncate">1. MIT / Dassault</div>
+                  </div>
+                  <div class="rounded border border-slate-200 overflow-hidden bg-white">
+                    <img src="images/aircraft_2_northrop_grumman.jpg" alt="2) Northrop Grumman" class="w-full h-24 object-cover">
+                    <div class="px-2 py-1.5 text-xs font-medium text-slate-800 truncate">2. Northrop G.</div>
+                  </div>
+                  <div class="rounded border border-slate-200 overflow-hidden bg-white">
+                    <img src="images/aircraft_3_boeing_sugar.jpg" alt="3) Boeing" class="w-full h-24 object-cover">
+                    <div class="px-2 py-1.5 text-xs font-medium text-slate-800 truncate">3. Boeing</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 border border-slate-200 rounded-md p-4 bg-white flex items-center justify-between gap-4">
+                <div class="space-y-1.5 min-w-0">
+                  <div class="font-mono text-xs uppercase tracking-wider text-slate-500">GitHub Download</div>
+                  <div class="text-sm font-semibold text-slate-900">Worksheet QR Code</div>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    Scan to download the PDF worksheet directly.
+                  </p>
+                  <button type="button" onclick="openQrLightbox()" class="text-xs font-semibold text-[#c2410c] hover:text-[#9a3412] cursor-pointer pt-1">
+                    Enlarge for projector &rarr;
+                  </button>
+                </div>
+                <button type="button" onclick="openQrLightbox()" class="shrink-0 p-1.5 bg-white border border-slate-200 rounded hover:border-slate-400 transition-colors cursor-pointer" title="Click to enlarge QR code">
+                  <img src="${SESSION_5_QR_PATH}" alt="QR Code to download Session 5 Worksheet PDF" class="w-24 h-24 block">
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
       }
-      if (heading) heading.textContent = page.title;
-      if (desc) desc.innerHTML = page.description;
-      if (counter) counter.textContent = `${currentIndex + 1} of ${PAGES.length}`;
-      if (prevBtn) prevBtn.disabled = currentIndex === 0;
-      if (nextBtn) nextBtn.disabled = currentIndex === PAGES.length - 1;
-      if (footerStatus) footerStatus.textContent = page.menuLabel;
 
-      if (actions) {
-        if (page.isWelcome) {
-          actions.innerHTML = `
-            <button type="button" onclick="goToPage(5)" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-bold text-white bg-[#ea580c] hover:bg-[#c2410c] shadow-xs transition-all cursor-pointer">
-              <span>Go to Session 5</span>
-              <span aria-hidden="true">&rarr;</span>
-            </button>
-          `;
-        } else if (page.isSession4) {
-          actions.innerHTML = `
-            <button type="button" onclick="openSession4Quiz()" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-bold text-white bg-[#ea580c] hover:bg-[#c2410c] shadow-xs transition-all cursor-pointer">
-              <span>Launch Kahoot-Style Quiz</span>
-              <span aria-hidden="true">&rarr;</span>
-            </button>
-          `;
-        } else if (page.isSession5) {
-          actions.innerHTML = `
-            <button type="button" onclick="openSession5Drawer()" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-bold text-white bg-[#ea580c] hover:bg-[#c2410c] shadow-xs transition-all cursor-pointer">
-              <span>Open Class Content</span>
-            </button>
-            <a href="${SESSION_5_PDF_PATH}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 border border-blue-700 shadow-xs transition-all cursor-pointer shrink-0">
-              <span>Lesson Worksheet (PDF)</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
-          `;
-        } else {
-          actions.innerHTML = `<span class="text-xs font-mono text-slate-400">No actions available yet</span>`;
-        }
-      }
-
-      renderRightPanel(page);
+      container.innerHTML = headerBlock + bodyBlock;
       renderSidebarMenu();
     }
 
@@ -190,10 +151,6 @@
       if (index < 0 || index >= PAGES.length) return;
       currentIndex = index;
       renderCurrentPage();
-    }
-
-    function stepDeck(delta) {
-      goToPage(currentIndex + delta);
     }
 
     function openSession5Drawer() {
@@ -232,9 +189,9 @@
       document.querySelectorAll('.role-tab-btn').forEach(btn => {
         const isSelected = btn.getAttribute('data-role') === roleKey;
         if (isSelected) {
-          btn.className = 'role-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#ea580c] text-white cursor-pointer transition-all';
+          btn.className = 'role-tab-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-[#ea580c] text-white cursor-pointer transition-colors';
         } else {
-          btn.className = 'role-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer transition-all';
+          btn.className = 'role-tab-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer transition-colors';
         }
       });
     }
@@ -268,22 +225,16 @@
 
     function updateFullscreenIcons() {
       const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-      const exp = document.getElementById('deck-fs-icon-expand');
-      const cmp = document.getElementById('deck-fs-icon-compress');
-      if (exp && cmp) {
-        exp.classList.toggle('hidden', isFs);
-        cmp.classList.toggle('hidden', !isFs);
+      const label = document.getElementById('deck-fs-label');
+      if (label) {
+        label.textContent = isFs ? 'Exit Fullscreen' : 'Fullscreen';
       }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      const prevBtn = document.getElementById('prev-btn');
-      const nextBtn = document.getElementById('next-btn');
       const closeBtn = document.getElementById('modal-close-btn');
       const backdrop = document.getElementById('resource-modal-backdrop');
 
-      if (prevBtn) prevBtn.addEventListener('click', () => stepDeck(-1));
-      if (nextBtn) nextBtn.addEventListener('click', () => stepDeck(1));
       if (closeBtn) closeBtn.addEventListener('click', closeModalDrawer);
       if (backdrop) backdrop.addEventListener('click', closeModalDrawer);
 
@@ -316,17 +267,12 @@
           closeModalDrawer();
           return;
         }
-        if (resModal && resModal.classList.contains('hidden')) {
-          if (e.key === 'ArrowLeft') stepDeck(-1);
-          if (e.key === 'ArrowRight') stepDeck(1);
-        }
       });
 
       renderCurrentPage();
     });
 
     window.goToPage = goToPage;
-    window.stepDeck = stepDeck;
     window.openSession5Drawer = openSession5Drawer;
     window.closeModalDrawer = closeModalDrawer;
     window.switchRoleTab = switchRoleTab;
