@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IENAC26 — Session 5: Future Aircraft Design Simulation</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 10mm 12mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #0f172a;
+      font-size: 9pt;
+      line-height: 1.32;
+      margin: 0;
+      padding: 0;
+    }
+    .page {
+      page-break-after: always;
+      break-after: page;
+    }
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    .header-banner {
+      background: #1e293b;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border-left: 5px solid #ea580c;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .header-banner .kicker {
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fdba74;
+      margin-bottom: 2px;
+    }
+    .header-banner h1 {
+      font-size: 13pt;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .header-badge {
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f8fafc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 8pt;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    h2 {
+      font-size: 10.5pt;
+      font-weight: 800;
+      color: #1e293b;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 3px;
+      margin: 10px 0 6px 0;
+    }
+    h3 {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #c2410c;
+      margin: 8px 0 4px 0;
+    }
+    p {
+      margin: 0 0 6px 0;
+    }
+    ul, ol {
+      margin: 3px 0 6px 0;
+      padding-left: 18px;
+    }
+    li {
+      margin-bottom: 2.5px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 8px 0 10px 0;
+    }
+    .gallery-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .gallery-card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+      background: #0f172a;
+    }
+    .gallery-card .caption {
+      padding: 6px 8px;
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #1e293b;
+      border-top: 1px solid #e2e8f0;
+    }
+    .box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 11px;
+      margin-bottom: 8px;
+    }
+    .box-accent {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-left: 4px solid #ea580c;
+      border-radius: 8px;
+      padding: 8px 11px;
+      margin-bottom: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 8px;
+      font-size: 8.5pt;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 2.5px 5px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #1e293b;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .term-col {
+      width: 28%;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
+      align-items: start;
+      margin-bottom: 6px;
+    }
+    .team-photo-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .team-photo-box img {
+      width: 100%;
+      height: 105px;
+      object-fit: cover;
+      display: block;
+    }
+    .specs-list {
+      padding: 6px 8px;
+      font-size: 8.5pt;
+    }
+    .specs-list div {
+      margin-bottom: 2px;
+    }
+    .qr-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-top: 8px;
+    }
+    .qr-footer img {
+      width: 58px;
+      height: 58px;
+      display: block;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      background: #ffffff;
+    }
+    .notes-table td {
+      height: 26px;
+    }
+    .muted {
+      color: #475569;
+      font-size: 8.5pt;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: OVERVIEW & CONCEPT AIRCRAFT GALLERY -->
+  <section class="page">
+    <div class="header-banner">
+      <div>
+        <div class="kicker">ENAC • IENAC26 • First Year Aviation Issues</div>
+        <h1>Session 5: Future Aircraft Design Simulation</h1>
+      </div>
+      <div class="header-badge">SESSION 5 WORKSHEET</div>
+    </div>
+
+    <p>In this simulation, three aerospace design teams compete to win NASA funding for a next-generation commercial aircraft ready by 2035, while the <strong>NASA Team</strong> chairs the selection meeting, questions each team, and decides which project to fund.</p>
+
+    <h2>Concept Aircraft Gallery</h2>
+    <div class="gallery-grid">
+      <div class="gallery-card">
+        <img src="../images/aircraft_1_mit_dassault.jpg" alt="1) MIT / Dassault Double Bubble">
+        <div class="caption">1) MIT / Dassault — Double Bubble</div>
+      </div>
+      <div class="gallery-card">
+        <img src="../images/aircraft_2_northrop_grumman.jpg" alt="2) Northrop Grumman SELECT">
+        <div class="caption">2) Northrop Grumman — Silent Bird</div>
+      </div>
+      <div class="gallery-card">
+        <img src="../images/aircraft_3_boeing_sugar.jpg" alt="3) Boeing SUGAR Volt">
+        <div class="caption">3) Boeing — SUGAR Volt</div>
+      </div>
+    </div>
+
+    <h2>NASA's Objectives &amp; Decision Criteria (2035 Target)</h2>
+    <div class="box-accent">
+      <ol>
+        <li><strong>Make a "greener" aircraft</strong> — reach specific targets for reducing pollution and congestion:
+          <ul>
+            <li><strong>Noise reduction:</strong> 71 decibels less than today's ICAO standards <em>(Goal: reduce noise pollution for people who live near airports)</em></li>
+            <li><strong>Nitrogen Dioxide (NO₂) emissions:</strong> 75% less than today's ICAO standards <em>(Goal: improve air quality around airports)</em></li>
+            <li><strong>Fuel burn target:</strong> 70% less than today's A320/B737 <em>(Goal: reduce greenhouse gases and the cost of air travel)</em></li>
+            <li><strong>Traffic optimization:</strong> Must be able to take off and land on a 5,000-foot runway, to allow more use of small to medium-sized airports <em>(Goal: reduce air traffic congestion and delays)</em></li>
+          </ul>
+        </li>
+        <li><strong>Encourage the development of new aviation technologies.</strong></li>
+        <li><strong>Minimize the risk of delay</strong> in getting the technologies flight-ready by 2035, which is also necessary for NASA's budget.</li>
+      </ol>
+      <p class="muted" style="margin-top:4px; margin-bottom:0;"><strong>Note for all teams:</strong> No single aircraft achieves all of these targets—focus on your design's strengths and be ready to defend trade-offs.</p>
+    </div>
+
+    <h2>Worksheet Contents</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%;">Page</th>
+          <th style="width:32%;">Role / Team</th>
+          <th>Focus</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Page 2</td><td><strong>NASA Team</strong></td><td>Decision criteria, 5-stage meeting agenda, rules, and evaluation notes</td></tr>
+        <tr><td>Page 3</td><td><strong>Team 1: Dassault &amp; MIT</strong></td><td>Double-bubble D-series specs, tail engines, twin-aisle fuselage, 2025 ground tests</td></tr>
+        <tr><td>Page 4</td><td><strong>Team 2: Northrop-Grumman</strong></td><td>NG Silent Bird SELECT specs, ultra-efficient compressor, biofuel, 2030 flight tests</td></tr>
+        <tr><td>Page 5</td><td><strong>Team 3: Boeing</strong></td><td>SUGAR Volt hybrid specs, folding wings, battery challenge, 2025 ground tests</td></tr>
+      </tbody>
+    </table>
+
+    <div class="qr-footer">
+      <div>
+        <div style="font-weight:700; color:#0f172a; margin-bottom:2px;">Digital Download (GitHub)</div>
+        <div class="muted">Scan the QR code to download this PDF worksheet directly on your device.</div>
+      </div>
+      <img src="../images/session5_pdf_qr.svg" alt="QR Code for Session 5 Worksheet PDF">
+    </div>
+  </section>
+
+  <!-- PAGE 2: NASA TEAM -->
+  <section class="page">
+    <div class="header-banner">
+      <div>
+        <div class="kicker">Role Sheet • Selection Panel</div>
+        <h1>NASA Team</h1>
+      </div>
+      <div class="header-badge">PAGE 2 • NASA</div>
+    </div>
+
+    <h2>Vocabulary</h2>
+    <table>
+      <tbody>
+        <tr><td class="term-col">design</td><td>detailed plan for the construction of an aircraft</td></tr>
+        <tr><td class="term-col">to reach / to achieve a goal</td><td>to succeed in doing something that you set as an objective</td></tr>
+        <tr><td class="term-col">a delay</td><td>something that makes a flight or a project late</td></tr>
+        <tr><td class="term-col">NO2 (Nitrogen dioxide)</td><td>gas produced by aircraft and automobile engines</td></tr>
+        <tr><td class="term-col">requirements</td><td>list of specifications or performance characteristics</td></tr>
+        <tr><td class="term-col">target</td><td><em>cible</em> — can be for a gun or missile; here a specific performance result — environmental target</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box-accent">
+      <strong>Your role &amp; preparation time (10–15 minutes):</strong> Your role is to choose one of the aircraft designs. In evaluating the teams' designs, you will have to try to reconcile different considerations. Carefully read the decision criteria and the meeting agenda below and decide who among the members of your team will lead the different parts of the meeting (you may designate specific members of your team to ask questions, lead the meeting, and maintain order).
+    </div>
+
+    <h2>Decision Criteria</h2>
+    <div class="box">
+      <ol>
+        <li>You want an aircraft that will reduce pollution and noise, and also help reduce congestion and delays at airports:
+          <ul>
+            <li><strong>Noise reduction:</strong> 71 decibels less than today's ICAO standards <em>(reduce noise pollution near airports)</em></li>
+            <li><strong>Nitrogen Dioxide (NO₂) emissions:</strong> 75% less than today's ICAO standards <em>(improve air quality around airports)</em></li>
+            <li><strong>Fuel burn target:</strong> 70% less than today's A320/B737 <em>(reduce greenhouse gases and cost of air travel)</em></li>
+            <li><strong>Traffic optimization:</strong> Must be able to take off and land on a 5,000-foot runway, to allow more use of small to medium-sized airports <em>(reduce air traffic congestion and delays)</em></li>
+          </ul>
+        </li>
+        <li><strong>Encourage the development of new aviation technologies.</strong></li>
+        <li><strong>Minimize the risk of delay</strong> in getting the technologies flight-ready by 2035, which is also necessary for NASA's budget. Make sure you ask the teams what their target dates are for ground and flight testing of their aircraft. You want an aircraft that is safe to fly by 2035.</li>
+      </ol>
+      <p class="muted" style="margin-bottom:0;">No single aircraft will have all these characteristics, so you must decide which of the three criteria (1 — environmental protection; 2 — development of new technologies; 3 — limiting risk of delays and cost) is most important to you.</p>
+    </div>
+
+    <h2>The Meeting: Agenda &amp; Rules</h2>
+    <div class="two-col">
+      <div class="box" style="margin-bottom:0;">
+        <h3 style="margin-top:0;">Agenda for the Meeting</h3>
+        <ol style="list-style-type: upper-roman; margin-bottom:0;">
+          <li>Introduce yourselves and the three teams, explain the purpose of the meeting and how it will be conducted, including the rules.</li>
+          <li>Each team has <strong>two to three minutes</strong> to present its design. You may ask questions during this stage, but there is no interaction between the teams at this point.</li>
+          <li><strong>Discussion.</strong> Each team has an opportunity to give more arguments and explain why their design is superior. You may ask questions of any of the teams. Members of the different teams may respond to each other.</li>
+          <li><strong>Final arguments.</strong> Each team delivers a final statement that sums up its best arguments.</li>
+          <li><strong>Conclusion.</strong> You announce which project you have decided to fund and why.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box-accent">
+          <h3 style="margin-top:0;">Meeting Rules</h3>
+          <ol style="margin-bottom:0;">
+            <li>Design team members <strong>cannot interrupt each other</strong>.</li>
+            <li>Design team members <strong>must ask permission from NASA</strong> to speak or ask a question.</li>
+          </ol>
+        </div>
+        <table class="notes-table" style="margin-bottom:0;">
+          <thead>
+            <tr><th>Team</th><th>Notes &amp; Test Dates</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. MIT / Dassault</strong></td><td></td></tr>
+            <tr><td><strong>2. Northrop-Grumman</strong></td><td></td></tr>
+            <tr><td><strong>3. Boeing SUGAR Volt</strong></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: TEAM 1 — DASSAULT & MIT -->
+  <section class="page">
+    <div class="header-banner">
+      <div>
+        <div class="kicker">Role Sheet • Team 1</div>
+        <h1>Dassault &amp; MIT "Double Bubble" Design</h1>
+      </div>
+      <div class="header-badge">PAGE 3 • TEAM 1</div>
+    </div>
+
+    <h2>Vocabulary</h2>
+    <table>
+      <tbody>
+        <tr><td class="term-col">design</td><td>detailed plan for the construction of an aircraft</td></tr>
+        <tr><td class="term-col">to reach / to achieve a goal</td><td>to succeed in doing something that you set as an objective</td></tr>
+        <tr><td class="term-col">a delay</td><td>something that makes a flight late</td></tr>
+        <tr><td class="term-col">Greenhouse gases</td><td>Gases like CO₂ that cause global warming</td></tr>
+        <tr><td class="term-col">NO2 (Nitrogen dioxide)</td><td>gas produced by aircraft and automobile engines</td></tr>
+        <tr><td class="term-col">requirements</td><td>list of specifications or performance characteristics</td></tr>
+        <tr><td class="term-col">target</td><td><em>cible</em> — can be for a gun or missile; here a specific performance result — environmental target</td></tr>
+        <tr><td class="term-col">aisle (pron.)</td><td>corridor in an aircraft cabin where people can walk</td></tr>
+        <tr><td class="term-col">thrust</td><td>force provided by the engine, which pushes the aircraft forward</td></tr>
+        <tr><td class="term-col">To take in</td><td>The front of a jet engine <em>takes in</em> air</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box-accent">
+      <strong>During the preparation time (15–20 minutes):</strong>
+      <ul style="margin-bottom:0;">
+        <li>Read about NASA's requirements and objectives. Read about your design. Talk with your partner to make sure you both understand everything.</li>
+        <li>Prepare a <strong>2-minute presentation</strong> of your design. Prepare to answer questions and explain why NASA should choose your design.</li>
+      </ul>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h2>NASA's Objectives (Reference)</h2>
+        <div class="box" style="margin-bottom:0;">
+          <ol style="margin-bottom:0;">
+            <li><strong>Greener aircraft:</strong> Noise: −71 dB vs. ICAO; NO₂: −75% vs. ICAO; Fuel burn: −70% vs. A320/B737; Runway: 5,000-foot runway (small/medium airports).</li>
+            <li><strong>Encourage new aviation technologies.</strong></li>
+            <li><strong>Minimize delay risk:</strong> flight-ready by 2035 (NASA budget).</li>
+          </ol>
+          <p class="muted" style="margin-top:4px; margin-bottom:0;">You know that no aircraft will do all of these things, so focus on your design's strengths and hope for the best!</p>
+        </div>
+      </div>
+      <div class="team-photo-box">
+        <img src="../images/aircraft_1_mit_dassault.jpg" alt="Double-bubble D-series">
+        <div class="specs-list">
+          <div style="font-weight:800; color:#1e293b; border-bottom:1px solid #e2e8f0; padding-bottom:2px; margin-bottom:4px;">Your Aircraft: Double-bubble D-series</div>
+          <div><strong>Noise-reduction:</strong> 60-decibel reduction</div>
+          <div><strong>Nitrogen Oxide:</strong> 85% reduction</div>
+          <div><strong>Fuel Burn:</strong> 75% reduction</div>
+          <div><strong>Field length:</strong> 5,000 feet</div>
+        </div>
+      </div>
+    </div>
+
+    <h2>Design and Technologies</h2>
+    <div class="box">
+      <ul style="margin-bottom:0;">
+        <li><strong>Three engines positioned on the tail:</strong> positioned to take in slower-moving air present in the wake of the fuselage. Allows the engines to give the same thrust as engines on a wing while using less fuel.</li>
+        <li><strong>Fuselage design:</strong> extra-wide fuselage (resembles two cylinders placed side-by-side). This allows <strong>two aisles</strong> in the cabin for faster boarding and disembarking of passengers. By spending less time at the gate before departure and after arrival, this saves time and fuel: the aircraft can fly more slowly and burn less fuel without changing the total travel time.</li>
+      </ul>
+    </div>
+
+    <div class="box-accent" style="margin-bottom:0;">
+      <strong>Testing calendar:</strong> You estimate that your prototype aircraft will be ready for <strong>ground tests in 2025</strong>.
+    </div>
+  </section>
+
+  <!-- PAGE 4: TEAM 2 — NORTHROP-GRUMMAN -->
+  <section class="page">
+    <div class="header-banner">
+      <div>
+        <div class="kicker">Role Sheet • Team 2</div>
+        <h1>Northrop-Grumman SELECT Design</h1>
+      </div>
+      <div class="header-badge">PAGE 4 • TEAM 2</div>
+    </div>
+
+    <h2>Vocabulary</h2>
+    <table>
+      <tbody>
+        <tr><td class="term-col">design</td><td>detailed plan for the construction of an aircraft</td></tr>
+        <tr><td class="term-col">to reach / to achieve a goal</td><td>to succeed in doing something that you set as an objective</td></tr>
+        <tr><td class="term-col">a delay</td><td>something that makes a flight late</td></tr>
+        <tr><td class="term-col">Greenhouse gases</td><td>Gases like CO₂ that cause global warming</td></tr>
+        <tr><td class="term-col">NO2 (Nitrogen dioxide)</td><td>gas produced by aircraft and automobile engines</td></tr>
+        <tr><td class="term-col">requirements</td><td>list of specifications or performance characteristics</td></tr>
+        <tr><td class="term-col">target</td><td><em>cible</em> — can be for a gun or missile; here a specific performance result — environmental target</td></tr>
+        <tr><td class="term-col">drag</td><td>force that slows an aircraft in flight — caused by air resistance</td></tr>
+        <tr><td class="term-col">gear (pron.)</td><td>landing gear (pronunciation check)</td></tr>
+        <tr><td class="term-col">compressor</td><td>main component of a jet engine</td></tr>
+        <tr><td class="term-col">biofuel</td><td>Fuel produced from some kind of natural material, usually plants. Pollutes less than kerosene</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box-accent">
+      <strong>During the preparation time (15–20 minutes):</strong>
+      <ul style="margin-bottom:0;">
+        <li>Read about NASA's requirements and objectives. Read about your design. Talk with your partner to make sure you both understand everything.</li>
+        <li>Prepare a <strong>2-minute presentation</strong> of your design. Prepare to answer questions and explain why NASA should choose your design.</li>
+      </ul>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h2>NASA's Objectives (Reference)</h2>
+        <div class="box" style="margin-bottom:0;">
+          <ol style="margin-bottom:0;">
+            <li><strong>Greener aircraft:</strong> Noise: −71 dB vs. ICAO; NO₂: −75% vs. ICAO; Fuel burn: −70% vs. A320/B737; Runway: 5,000-foot runway (small/medium airports).</li>
+            <li><strong>Encourage new aviation technologies.</strong></li>
+            <li><strong>Minimize delay risk:</strong> flight-ready by 2035 (NASA budget).</li>
+          </ol>
+          <p class="muted" style="margin-top:4px; margin-bottom:0;">You know that no aircraft will do all of these things, so focus on your design's strengths and hope for the best!</p>
+        </div>
+      </div>
+      <div class="team-photo-box">
+        <img src="../images/aircraft_2_northrop_grumman.jpg" alt="NG silent bird">
+        <div class="specs-list">
+          <div style="font-weight:800; color:#1e293b; border-bottom:1px solid #e2e8f0; padding-bottom:2px; margin-bottom:4px;">Your Aircraft: NG Silent Bird</div>
+          <div><strong>Noise-reduction:</strong> 70-decibel reduction</div>
+          <div><strong>Nitrogen Oxide:</strong> 75% reduction</div>
+          <div><strong>Fuel Burn:</strong> 64% reduction</div>
+          <div><strong>Field length:</strong> 5,000 feet</div>
+        </div>
+      </div>
+    </div>
+
+    <h2>Technologies</h2>
+    <div class="box">
+      <ul style="margin-bottom:0;">
+        <li><strong>Ultra-efficient engine compressor:</strong> more advanced version of technology used on today's jet engines — needs less air, which reduces engine noise and fuel burn; three times quieter and more efficient than a current 737 engine. Future versions of the engine could use <strong>100% biofuel</strong>.</li>
+        <li><strong>Ultra-smooth wing surface:</strong> made with advanced materials, greatly reduces drag (thus noise and fuel burn).</li>
+        <li><strong>Advanced materials inside engine:</strong> used to construct the inside surface of the engine — reduces noise.</li>
+        <li><strong>Landing gear fairing:</strong> plate covering the front of the landing gear, making it more aerodynamic: reduces noise and fuel burn on takeoff and landing when gear is down.</li>
+      </ul>
+    </div>
+
+    <div class="box-accent" style="margin-bottom:0;">
+      <strong>Testing schedule:</strong> You estimate that your design will be ready for <strong>flight-testing in near-operational conditions by 2030</strong>. As your design simply pushes existing technologies further, your technology will be ready quickly.
+    </div>
+  </section>
+
+  <!-- PAGE 5: TEAM 3 — BOEING SUGAR VOLT -->
+  <section class="page">
+    <div class="header-banner">
+      <div>
+        <div class="kicker">Role Sheet • Team 3</div>
+        <h1>Boeing SUGAR Volt Design</h1>
+      </div>
+      <div class="header-badge">PAGE 5 • TEAM 3</div>
+    </div>
+
+    <h2>Vocabulary</h2>
+    <table>
+      <tbody>
+        <tr><td class="term-col">design</td><td>detailed plan for the construction of an aircraft</td></tr>
+        <tr><td class="term-col">to reach / to achieve a goal</td><td>to succeed in doing something that you set as an objective</td></tr>
+        <tr><td class="term-col">a delay</td><td>something that makes a flight late</td></tr>
+        <tr><td class="term-col">Greenhouse gases</td><td>Gases like CO₂ that cause global warming</td></tr>
+        <tr><td class="term-col">NO2 (Nitrogen dioxide)</td><td>gas produced by aircraft and automobile engines</td></tr>
+        <tr><td class="term-col">requirements</td><td>list of specifications or performance characteristics</td></tr>
+        <tr><td class="term-col">target</td><td><em>cible</em> — can be for a gun or missile; here a specific performance result — environmental target</td></tr>
+        <tr><td class="term-col">wingspan</td><td>distance between wingtips</td></tr>
+        <tr><td class="term-col">wingtip</td><td>extremity of the wing</td></tr>
+        <tr><td class="term-col">power</td><td>type of energy used to turn an engine — electricity, liquid fuel, etc.</td></tr>
+        <tr><td class="term-col">hybrid (pron.)</td><td>using two different sources of power (pronunciation check)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box-accent">
+      <strong>During the preparation time (10–15 minutes):</strong>
+      <ul style="margin-bottom:0;">
+        <li>Read about NASA's requirements and objectives. Read about your design. Talk with your partner to make sure you both understand everything.</li>
+        <li>Prepare a <strong>2-minute presentation</strong> of your design. Prepare to answer questions and explain why NASA should choose your design.</li>
+      </ul>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h2>NASA's Objectives (Reference)</h2>
+        <div class="box" style="margin-bottom:0;">
+          <ol style="margin-bottom:0;">
+            <li><strong>Greener aircraft:</strong> Noise: −71 dB vs. ICAO; NO₂: −75% vs. ICAO; Fuel burn: −70% vs. A320/B737; Runway: 5,000-foot runway (small/medium airports).</li>
+            <li><strong>Encourage new aviation technologies.</strong></li>
+            <li><strong>Minimize delay risk:</strong> flight-ready by 2035 (NASA budget).</li>
+          </ol>
+          <p class="muted" style="margin-top:4px; margin-bottom:0;">You know that no aircraft will do all of these things, so focus on your design's strengths and hope for the best!</p>
+        </div>
+      </div>
+      <div class="team-photo-box">
+        <img src="../images/aircraft_3_boeing_sugar.jpg" alt="Boeing SUGAR Volt">
+        <div class="specs-list">
+          <div style="font-weight:800; color:#1e293b; border-bottom:1px solid #e2e8f0; padding-bottom:2px; margin-bottom:4px;">Your Design: Boeing SUGAR Volt</div>
+          <div><strong>Noise-reduction:</strong> 40-decibel reduction</div>
+          <div><strong>Nitrogen Oxide:</strong> 81% reduction</div>
+          <div><strong>Fuel Burn:</strong> 90% reduction</div>
+          <div><strong>Field length:</strong> 5,200 feet</div>
+        </div>
+      </div>
+    </div>
+
+    <h2>Principal Means of Reaching the Targets</h2>
+    <div class="box">
+      <ul style="margin-bottom:0;">
+        <li><strong>Hybrid engine system (4 engines):</strong>
+          <ul>
+            <li>Two electric engines used for the majority of the flight. Batteries charged at the airport before the flight.</li>
+            <li>Two traditional jet engines for take-off and landing.</li>
+          </ul>
+        </li>
+        <li><strong>Longer wingspan, narrower wings:</strong> provide more lift and reduce fuel burn.</li>
+        <li><strong>Folding wings:</strong> wings fold to fit today's airport taxiways, stands, and terminals.</li>
+      </ul>
+    </div>
+
+    <div class="box-accent" style="margin-bottom:0;">
+      <strong>Possible problem with using electric power:</strong> Electric aircraft engines would need very light and powerful batteries, but you think these will exist by 2030.<br>
+      <strong>Test calendar:</strong> You estimate that your design will be ready for <strong>ground tests by 2025</strong>.
+    </div>
+  </section>
+
+</body>
+</html>

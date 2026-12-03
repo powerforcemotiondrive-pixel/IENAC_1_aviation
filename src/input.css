@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@layer utilities {
+  /* Fullscreen: Semester 1 portal dot-matrix canvas with perfect H & V centering */
+  #deck-fullscreen-root:fullscreen,
+  #deck-fullscreen-root:-webkit-full-screen {
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: 100vw !important;
+    max-height: 100vh !important;
+    overflow-y: auto !important;
+    background-color: #f1f5f9 !important;
+    background-image: radial-gradient(rgba(0, 0, 0, 0.085) 1.25px, transparent 1.25px) !important;
+    background-size: 20px 20px !important;
+    padding: 1.5rem !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+
+  #deck-fullscreen-root::backdrop {
+    background-color: #f1f5f9 !important;
+    background-image: radial-gradient(rgba(0, 0, 0, 0.085) 1.25px, transparent 1.25px) !important;
+    background-size: 20px 20px !important;
+  }
+}
