@@ -31,23 +31,6 @@
     function renderSession5LessonHtml() {
       return `
         <div class="space-y-5">
-          <!-- Top Action Bar -->
-          <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-white border border-slate-200 rounded-md ">
-            <div>
-              <div class="text-[10.5px] font-mono font-bold uppercase tracking-wider text-orange-600">Session 5 • Class Simulation</div>
-              <h3 class="text-base sm:text-lg font-black text-slate-900">Future Aircraft Design Simulation (NASA 2035)</h3>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" onclick="openQrLightbox()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer">
-                <span>Show QR Code</span>
-              </button>
-              <a href="${SESSION_5_PDF_PATH}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-md text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 border border-blue-700  transition-all cursor-pointer shrink-0">
-                <span>Lesson Worksheet (PDF)</span>
-                <span aria-hidden="true">&rarr;</span>
-              </a>
-            </div>
-          </div>
-
           <!-- 3-Aircraft Concept Gallery -->
           <div class="bg-white border border-slate-200 rounded-md p-4 space-y-3 ">
             <div class="flex items-center justify-between">

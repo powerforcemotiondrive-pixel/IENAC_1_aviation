@@ -40,18 +40,41 @@
 
       if (page.isWelcome) {
         bodyBlock = `
-          <div class="space-y-3">
-            <div class="font-mono text-xs uppercase tracking-wider text-slate-500">Sessions</div>
-            <div class="max-w-2xl border border-slate-200 rounded-md divide-y divide-slate-200 bg-white">
-              ${PAGES.slice(1).map((p, idx) => `
-                <button type="button" onclick="goToPage(${idx + 1})" class="w-full text-left px-4 py-3 flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors cursor-pointer ${p.isEmpty ? 'opacity-50' : ''}">
-                  <div class="flex items-baseline gap-3 min-w-0">
-                    <span class="font-mono text-xs tabular-nums text-slate-400 shrink-0">${p.num}</span>
-                    <span class="text-sm font-medium text-slate-900 truncate">${p.title}</span>
-                  </div>
-                  <span class="font-mono text-xs text-slate-400 shrink-0">${p.isEmpty ? '—' : 'Open →'}</span>
-                </button>
-              `).join('')}
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 space-y-3">
+              <div class="font-mono text-xs uppercase tracking-wider text-slate-500">Sessions</div>
+              <div class="w-full border border-slate-200 rounded-md divide-y divide-slate-200 bg-white">
+                ${PAGES.slice(1).map((p, idx) => `
+                  <button type="button" onclick="goToPage(${idx + 1})" class="w-full text-left px-4 py-3.5 flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors cursor-pointer ${p.isEmpty ? 'opacity-50' : ''}">
+                    <div class="flex items-baseline gap-3 min-w-0">
+                      <span class="font-mono text-xs tabular-nums text-slate-400 shrink-0">${p.num}</span>
+                      <span class="text-sm font-medium text-slate-900 truncate">${p.title}</span>
+                    </div>
+                    <span class="font-mono text-xs text-slate-400 shrink-0">${p.isEmpty ? '—' : 'Open →'}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="lg:col-span-5 space-y-3">
+              <div class="font-mono text-xs uppercase tracking-wider text-slate-500">Available now</div>
+              <button type="button" onclick="goToPage(4)" class="w-full text-left border border-slate-200 rounded-md overflow-hidden bg-white hover:border-slate-400 transition-colors cursor-pointer block">
+                <img src="images/session4/s4_hero.jpg" alt="London and New York" class="h-32 w-full object-cover">
+                <div class="p-4 space-y-1">
+                  <div class="font-mono text-xs uppercase tracking-wider text-slate-500">SESSION 04</div>
+                  <div class="text-sm font-semibold text-slate-900">British vs. American Culture Quiz</div>
+                  <p class="text-xs text-slate-600 leading-relaxed">Fifteen team questions on everyday life, systems and aviation English.</p>
+                  <div class="font-mono text-xs text-[#c2410c] pt-1">Open →</div>
+                </div>
+              </button>
+              <button type="button" onclick="goToPage(5)" class="w-full text-left border border-slate-200 rounded-md overflow-hidden bg-white hover:border-slate-400 transition-colors cursor-pointer block">
+                <img src="images/aircraft_2_northrop_grumman.jpg" alt="Concept aircraft" class="h-32 w-full object-cover">
+                <div class="p-4 space-y-1">
+                  <div class="font-mono text-xs uppercase tracking-wider text-slate-500">SESSION 05</div>
+                  <div class="text-sm font-semibold text-slate-900">Future Aircraft Design Simulation</div>
+                  <p class="text-xs text-slate-600 leading-relaxed">Team briefings, NASA decision criteria and a downloadable worksheet.</p>
+                  <div class="font-mono text-xs text-[#c2410c] pt-1">Open →</div>
+                </div>
+              </button>
             </div>
           </div>
         `;
@@ -62,6 +85,12 @@
           </div>
         `;
       } else if (page.isSession4) {
+        const kbd = (k) => `<kbd class="font-mono text-xs px-1.5 py-0.5 border border-slate-200 rounded bg-slate-50">${k}</kbd>`;
+        const rounds = [
+          { label: "ROUND 1 • Q01–05", title: "Everyday life, language & food", items: ["Building floors", "Car vocabulary", "Chips and crisps", "Date formats", "Pub and tipping habits"] },
+          { label: "ROUND 2 • Q06–10", title: "Driving, units & systems", items: ["Roundabouts", "Pints and units", "UK vs. Great Britain", "Plugs and voltage", "'Public' schools"] },
+          { label: "ROUND 3 • Q11–15", title: "Etiquette & aviation terms", items: ["British understatement", "Everyday greetings", "Spelling differences", "Airport vocabulary", "False friends"] }
+        ];
         bodyBlock = `
           <div class="space-y-6">
             <div>
@@ -71,65 +100,53 @@
               </button>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch max-w-4xl">
-              <div class="lg:col-span-7 rounded-md overflow-hidden border border-slate-200 bg-slate-100 aspect-video">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              <div class="lg:col-span-8 rounded-md overflow-hidden border border-slate-200 bg-slate-100 aspect-video">
                 <img src="images/session4/s4_hero.jpg" alt="London and New York split" class="w-full h-full object-cover">
               </div>
-              <div class="lg:col-span-5 border border-slate-200 rounded-md p-5 bg-slate-50/60 flex flex-col justify-between space-y-4">
-                <div class="space-y-3">
-                  <div class="font-mono text-xs uppercase tracking-wider text-slate-500">3 Rounds • 15 Questions</div>
-                  <ul class="space-y-2 text-sm text-slate-700 leading-relaxed">
-                    <li><span class="font-mono text-xs text-slate-400 mr-1.5">01–05</span> Everyday life, language &amp; food</li>
-                    <li><span class="font-mono text-xs text-slate-400 mr-1.5">06–10</span> Driving, units &amp; systems</li>
-                    <li><span class="font-mono text-xs text-slate-400 mr-1.5">11–15</span> Etiquette &amp; aviation terms</li>
+              <div class="lg:col-span-4 border border-slate-200 rounded-md p-5 bg-white space-y-3">
+                <div class="font-mono text-xs uppercase tracking-wider text-slate-500">How to run it</div>
+                <ul class="space-y-2 text-sm text-slate-700 leading-relaxed">
+                  <li>Teams of 3–5 students.</li>
+                  <li>Teams answer A, B, C or D.</li>
+                  <li>${kbd('Space')} reveals the answer.</li>
+                  <li>${kbd('←')} ${kbd('→')} change question.</li>
+                  <li>${kbd('Esc')} exits the quiz.</li>
+                  <li>Optional 20-second timer and scoreboard.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${rounds.map(r => `
+                <div class="border border-slate-200 rounded-md p-5 bg-white space-y-2.5">
+                  <div class="font-mono text-xs uppercase tracking-wider text-slate-500">${r.label}</div>
+                  <div class="text-sm font-semibold text-slate-900">${r.title}</div>
+                  <ul class="space-y-1 text-sm text-slate-600 leading-relaxed list-disc pl-4">
+                    ${r.items.map(i => `<li>${i}</li>`).join('')}
                   </ul>
                 </div>
-                <p class="text-xs text-slate-500 leading-relaxed">
-                  Includes team scoreboard, revealable debriefs, and an optional 20-second timer.
-                </p>
-              </div>
+              `).join('')}
             </div>
           </div>
         `;
       } else if (page.isSession5) {
         bodyBlock = `
           <div class="space-y-6">
-            <div class="flex flex-wrap items-center gap-3">
-              <button type="button" onclick="openSession5Drawer()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-sm font-semibold text-white bg-[#ea580c] hover:bg-[#c2410c] transition-colors cursor-pointer">
-                <span>Open Class Content</span>
-              </button>
-              <a href="${SESSION_5_PDF_PATH}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors shrink-0">
-                <span>Lesson Worksheet (PDF)</span>
-                <span aria-hidden="true">&rarr;</span>
-              </a>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch max-w-4xl">
-              <div class="lg:col-span-7 border border-slate-200 rounded-md p-4 bg-slate-50/50 space-y-3">
-                <div class="font-mono text-xs uppercase tracking-wider text-slate-500">Competing 2035 Concepts</div>
-                <div class="grid grid-cols-3 gap-2.5">
-                  <div class="rounded border border-slate-200 overflow-hidden bg-white">
-                    <img src="images/aircraft_1_mit_dassault.jpg" alt="1) MIT/Dassault" class="w-full h-24 object-cover">
-                    <div class="px-2 py-1.5 text-xs font-medium text-slate-800 truncate">1. MIT / Dassault</div>
-                  </div>
-                  <div class="rounded border border-slate-200 overflow-hidden bg-white">
-                    <img src="images/aircraft_2_northrop_grumman.jpg" alt="2) Northrop Grumman" class="w-full h-24 object-cover">
-                    <div class="px-2 py-1.5 text-xs font-medium text-slate-800 truncate">2. Northrop G.</div>
-                  </div>
-                  <div class="rounded border border-slate-200 overflow-hidden bg-white">
-                    <img src="images/aircraft_3_boeing_sugar.jpg" alt="3) Boeing" class="w-full h-24 object-cover">
-                    <div class="px-2 py-1.5 text-xs font-medium text-slate-800 truncate">3. Boeing</div>
-                  </div>
-                </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              <div class="lg:col-span-8 border border-slate-200 rounded-md p-5 bg-white space-y-4">
+                <p class="max-w-[65ch] text-sm leading-relaxed text-slate-700">
+                  Choose your team tab below, read your briefing, and prepare a 2-minute presentation for the NASA panel.
+                </p>
+                <a href="${SESSION_5_PDF_PATH}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors shrink-0">
+                  <span>Lesson Worksheet (PDF)</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
               </div>
-
-              <div class="lg:col-span-5 border border-slate-200 rounded-md p-4 bg-white flex items-center justify-between gap-4">
+              <div class="lg:col-span-4 border border-slate-200 rounded-md p-4 bg-white flex items-center justify-between gap-4">
                 <div class="space-y-1.5 min-w-0">
-                  <div class="font-mono text-xs uppercase tracking-wider text-slate-500">GitHub Download</div>
-                  <div class="text-sm font-semibold text-slate-900">Worksheet QR Code</div>
-                  <p class="text-xs text-slate-600 leading-relaxed">
-                    Scan to download the PDF worksheet directly.
-                  </p>
+                  <div class="font-mono text-xs uppercase tracking-wider text-slate-500">GitHub download</div>
+                  <div class="text-sm font-semibold text-slate-900">Worksheet QR code</div>
                   <button type="button" onclick="openQrLightbox()" class="text-xs font-semibold text-[#c2410c] hover:text-[#9a3412] cursor-pointer pt-1">
                     Enlarge for projector &rarr;
                   </button>
@@ -139,6 +156,7 @@
                 </button>
               </div>
             </div>
+            ${renderSession5LessonHtml()}
           </div>
         `;
       }
@@ -151,34 +169,6 @@
       if (index < 0 || index >= PAGES.length) return;
       currentIndex = index;
       renderCurrentPage();
-    }
-
-    function openSession5Drawer() {
-      const modal = document.getElementById('deck-resource-modal');
-      const backdrop = document.getElementById('resource-modal-backdrop');
-      const drawer = document.getElementById('deck-modal-drawer');
-      const body = document.getElementById('modal-body');
-      if (!modal || !drawer || !body) return;
-
-      body.innerHTML = renderSession5LessonHtml();
-      modal.classList.remove('hidden');
-      requestAnimationFrame(() => {
-        if (backdrop) backdrop.classList.remove('opacity-0');
-        drawer.classList.remove('translate-x-full');
-      });
-    }
-
-    function closeModalDrawer() {
-      const modal = document.getElementById('deck-resource-modal');
-      const backdrop = document.getElementById('resource-modal-backdrop');
-      const drawer = document.getElementById('deck-modal-drawer');
-      if (!modal || !drawer) return;
-
-      if (backdrop) backdrop.classList.add('opacity-0');
-      drawer.classList.add('translate-x-full');
-      setTimeout(() => {
-        modal.classList.add('hidden');
-      }, 280);
     }
 
     function switchRoleTab(roleKey) {
@@ -232,12 +222,6 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      const closeBtn = document.getElementById('modal-close-btn');
-      const backdrop = document.getElementById('resource-modal-backdrop');
-
-      if (closeBtn) closeBtn.addEventListener('click', closeModalDrawer);
-      if (backdrop) backdrop.addEventListener('click', closeModalDrawer);
-
       document.addEventListener('fullscreenchange', updateFullscreenIcons);
       document.addEventListener('webkitfullscreenchange', updateFullscreenIcons);
 
@@ -262,19 +246,12 @@
           closeQrLightbox();
           return;
         }
-        const resModal = document.getElementById('deck-resource-modal');
-        if (e.key === 'Escape' && resModal && !resModal.classList.contains('hidden')) {
-          closeModalDrawer();
-          return;
-        }
       });
 
       renderCurrentPage();
     });
 
     window.goToPage = goToPage;
-    window.openSession5Drawer = openSession5Drawer;
-    window.closeModalDrawer = closeModalDrawer;
     window.switchRoleTab = switchRoleTab;
     window.toggleSpecComparison = toggleSpecComparison;
     window.openQrLightbox = openQrLightbox;
