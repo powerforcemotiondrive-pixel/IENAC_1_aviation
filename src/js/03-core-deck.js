@@ -28,7 +28,22 @@
       const container = document.getElementById('deck-card-view');
       if (!page || !container) return;
 
-      const headerBlock = `
+      const headerBlock = page.isWelcome
+        ? `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center border-b border-slate-200 pb-6">
+          <div class="lg:col-span-7 space-y-2">
+            <div class="font-mono text-xs uppercase tracking-wider text-slate-500">${page.kicker}</div>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">${page.title}</h2>
+            ${page.description ? `<p class="max-w-[65ch] text-sm sm:text-[15px] leading-relaxed text-slate-600 pt-1">${page.description}</p>` : ''}
+          </div>
+          <div class="lg:col-span-5">
+            <div class="rounded-md overflow-hidden border border-slate-200 bg-[#1e293b]">
+              <img src="images/ienac26_badge.png" alt="IENAC 26 — First Year Aviation Issues" class="w-full h-32 object-cover block">
+            </div>
+          </div>
+        </div>
+      `
+        : `
         <div class="space-y-2 border-b border-slate-200 pb-5">
           <div class="font-mono text-xs uppercase tracking-wider text-slate-500">${page.kicker}</div>
           <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">${page.title}</h2>
