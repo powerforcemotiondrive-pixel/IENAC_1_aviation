@@ -52,9 +52,9 @@
         id: "session4",
         menuLabel: "04 • Session 4",
         tag: "Module 1 • Session 4",
-        title: "Session 4",
-        description: "Session 4 class content will be added here soon.",
-        isEmpty: true
+        title: "Session 4 - UK vs. US Culture Quiz",
+        description: "An interactive 15-question Kahoot-style classroom presentation comparing British and American culture across everyday life, driving &amp; systems, and communication &amp; aviation.<br><br>Launch the full-screen presenter to play in teams with colour-coded answer tiles, revealable cultural debriefs, an optional 20-second timer, and a live scoreboard.",
+        isSession4: true
       },
       {
         id: "session5",

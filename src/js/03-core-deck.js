@@ -15,7 +15,7 @@
           <button type="button" onclick="goToPage(${idx})" style="${activeStyle}" class="w-full text-left px-3 py-2 rounded-xl text-xs transition-all cursor-pointer flex items-center justify-between gap-2 ${baseClasses}">
             <span class="truncate">${page.menuLabel}</span>
             ${page.isEmpty ? '<span class="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-slate-200/80 text-slate-500 shrink-0">Empty</span>' : ''}
-            ${page.isSession5 ? '<span class="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-orange-100 text-orange-700 font-bold shrink-0">Live</span>' : ''}
+            ${(page.isSession4 || page.isSession5) ? '<span class="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-orange-100 text-orange-700 font-bold shrink-0">Live</span>' : ''}
           </button>
         `;
       }).join('');
@@ -38,7 +38,7 @@
                 ${PAGES.slice(1).map((p, idx) => `
                   <button type="button" onclick="goToPage(${idx + 1})" class="w-full text-left px-3 py-2 rounded-lg border border-slate-200 bg-white hover:border-orange-300 transition-all flex items-center justify-between text-xs cursor-pointer">
                     <span class="font-bold text-slate-800">${p.title}</span>
-                    <span class="text-[10px] font-mono ${p.isSession5 ? 'text-orange-600 font-bold' : 'text-slate-400'}">${p.isSession5 ? 'Available →' : 'TBC'}</span>
+                    <span class="text-[10px] font-mono ${(p.isSession4 || p.isSession5) ? 'text-orange-600 font-bold' : 'text-slate-400'}">${(p.isSession4 || p.isSession5) ? 'Available →' : 'TBC'}</span>
                   </button>
                 `).join('')}
               </div>
@@ -56,6 +56,28 @@
             </div>
             <div class="text-sm font-bold text-slate-700">${page.title}</div>
             <p class="text-xs text-slate-500 max-w-xs">No class materials have been published for this session yet.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (page.isSession4) {
+        rightEl.innerHTML = `
+          <div class="flex flex-col gap-3 h-full">
+            <div class="rounded-2xl overflow-hidden border border-slate-200/90 bg-slate-900 shadow-2xs aspect-video">
+              <img src="images/session4/s4_hero.jpg" alt="London and New York split" class="w-full h-full object-cover">
+            </div>
+            <div class="p-4 bg-slate-50/70 border border-slate-200/90 rounded-2xl flex-1 flex flex-col justify-between space-y-2">
+              <div class="text-[10.5px] font-mono font-bold uppercase tracking-wider text-orange-600">3 Rounds • 15 Questions</div>
+              <div class="space-y-1.5 text-xs text-slate-700">
+                <div><strong>Round 1 (Q1–Q5):</strong> Everyday Life, Language &amp; Food</div>
+                <div><strong>Round 2 (Q6–Q10):</strong> Driving, Units, Geography &amp; Systems</div>
+                <div><strong>Round 3 (Q11–Q15):</strong> Communication, Etiquette &amp; Aviation</div>
+              </div>
+              <button type="button" onclick="openSession4Quiz()" class="inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 hover:text-orange-700 cursor-pointer pt-1">
+                <span>Launch Presentation Mode &rarr;</span>
+              </button>
+            </div>
           </div>
         `;
         return;
@@ -135,6 +157,13 @@
           actions.innerHTML = `
             <button type="button" onclick="goToPage(5)" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-bold text-white bg-[#ea580c] hover:bg-[#c2410c] shadow-xs transition-all cursor-pointer">
               <span>Go to Session 5</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          `;
+        } else if (page.isSession4) {
+          actions.innerHTML = `
+            <button type="button" onclick="openSession4Quiz()" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-bold text-white bg-[#ea580c] hover:bg-[#c2410c] shadow-xs transition-all cursor-pointer">
+              <span>Launch Kahoot-Style Quiz</span>
               <span aria-hidden="true">&rarr;</span>
             </button>
           `;
@@ -262,6 +291,21 @@
       document.addEventListener('webkitfullscreenchange', updateFullscreenIcons);
 
       document.addEventListener('keydown', (e) => {
+        const s4Modal = document.getElementById('s4-quiz-modal');
+        if (s4Modal && !s4Modal.classList.contains('hidden')) {
+          if (e.key === 'Escape') { closeSession4Quiz(); return; }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); s4GoToSlide(s4State.slideIndex - 1); return; }
+          if (e.key === 'ArrowRight') { e.preventDefault(); s4GoToSlide(s4State.slideIndex + 1); return; }
+          if (e.key === ' ') {
+            e.preventDefault();
+            if (s4State.slideIndex >= 0 && s4State.slideIndex < SESSION4_QUIZ_QUESTIONS.length) {
+              s4RevealAnswer();
+            } else if (s4State.slideIndex === -1) {
+              s4GoToSlide(0);
+            }
+            return;
+          }
+        }
         const qrModal = document.getElementById('qr-lightbox-modal');
         if (e.key === 'Escape' && qrModal && !qrModal.classList.contains('hidden')) {
           closeQrLightbox();
