@@ -62,12 +62,18 @@
         html = `
           <div class="space-y-4 sm:space-y-5">
             <!-- Compact Arrival Banner -->
-            <div class="relative overflow-hidden border border-slate-200 rounded-none bg-[#1e293b] h-36 sm:h-44 md:h-48 flex items-end">
-              <img src="images/ienac26_badge.png" alt="IENAC 26 — First Year Aviation Issues" class="absolute inset-0 w-full h-full object-cover opacity-35 block">
-              <div class="relative z-10 p-4 sm:p-5 space-y-1 max-w-2xl">
+            <div class="textured-surface bg-[#1e293b] border border-slate-200 border-l-4 border-l-[#009FE3] rounded-none p-4 sm:p-6 flex items-center justify-between gap-6">
+              <div class="min-w-0 flex-1 space-y-1.5">
                 <div class="font-mono text-[11px] uppercase tracking-wider text-[#38bdf8]">${page.kicker} • ENAC FIRST YEAR</div>
                 <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">${page.title}</h2>
-                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed line-clamp-2">${page.description}</p>
+                <p class="max-w-[60ch] text-xs sm:text-sm text-slate-300 leading-relaxed">${page.description}</p>
+              </div>
+              <div class="hidden sm:flex flex-col items-end justify-between self-stretch shrink-0 pl-6 border-l border-white/10">
+                <img src="images/enac_logo_white.png" alt="ENAC" class="h-6 w-auto object-contain opacity-90 block">
+                <div class="text-right">
+                  <div class="font-mono text-3xl font-bold tracking-tight leading-none text-white">IENAC<span class="text-[#009FE3]">26</span></div>
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mt-1">AVIATION ISSUES • 5 SESSIONS</div>
+                </div>
               </div>
             </div>
 
