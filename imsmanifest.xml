@@ -14,6 +14,9 @@
       <item identifier="ITEM_WELCOME" identifierref="RESOURCE_1">
         <title>00 Welcome</title>
       </item>
+      <item identifier="ITEM_S1" identifierref="RESOURCE_1">
+        <title>01 Aviation Opinion Survey</title>
+      </item>
       <item identifier="ITEM_S4" identifierref="RESOURCE_1">
         <title>04 UK vs. US Culture Quiz</title>
       </item>
@@ -43,6 +46,7 @@
       <file href="images/aircraft_1_mit_dassault.jpg"/>
       <file href="images/aircraft_2_northrop_grumman.jpg"/>
       <file href="images/aircraft_3_boeing_sugar.jpg"/>
+      <file href="images/session1_pdf_qr.svg"/>
       <file href="images/session5_pdf_qr.svg"/>
 
       <!-- Session 4 Quiz Visuals -->
@@ -63,7 +67,8 @@
       <file href="images/session4/q14_airport.jpg"/>
       <file href="images/session4/q15_sports.jpg"/>
 
-      <!-- Printable Worksheet PDF -->
+      <!-- Printable Worksheet PDFs -->
+      <file href="docs/IENAC_1_Session_1_Aviation_Opinion_Survey_Worksheet.pdf"/>
       <file href="docs/IENAC_1_Session_5_Future_Aircraft_Worksheet.pdf"/>
     </resource>
   </resources>

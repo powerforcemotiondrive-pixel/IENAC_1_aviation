@@ -322,12 +322,12 @@
           </button>
         </div>
         <div class="bg-white p-3 rounded-none border border-slate-200 inline-block">
-          <img src="images/session5_pdf_qr.svg" alt="QR Code to download Session 5 Worksheet PDF" class="w-60 h-60 mx-auto">
+          <img id="qr-lightbox-img" src="images/session5_pdf_qr.svg" alt="QR Code to download Worksheet PDF" class="w-60 h-60 mx-auto">
         </div>
-        <p class="text-xs text-slate-600 leading-relaxed">
+        <p id="qr-lightbox-desc" class="text-xs text-slate-600 leading-relaxed">
           Scan with your phone camera to download the <strong>Session 5 Future Aircraft Worksheet (PDF)</strong> directly from GitHub.
         </p>
-        <a href="https://raw.githubusercontent.com/powerforcemotiondrive-pixel/IENAC_1_aviation/main/docs/IENAC_1_Session_5_Future_Aircraft_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors">
+        <a id="qr-lightbox-link" href="https://raw.githubusercontent.com/powerforcemotiondrive-pixel/IENAC_1_aviation/main/docs/IENAC_1_Session_5_Future_Aircraft_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors">
           <span>Open Direct GitHub PDF Link</span>
           <span aria-hidden="true">&rarr;</span>
         </a>
@@ -408,8 +408,12 @@
   </div>
 
   <script>
+    const SESSION_1_PDF_PATH = "docs/IENAC_1_Session_1_Aviation_Opinion_Survey_Worksheet.pdf";
+    const SESSION_1_QR_PATH = "images/session1_pdf_qr.svg";
+    const SESSION_1_GITHUB_URL = "https://raw.githubusercontent.com/powerforcemotiondrive-pixel/IENAC_1_aviation/main/docs/IENAC_1_Session_1_Aviation_Opinion_Survey_Worksheet.pdf";
     const SESSION_5_PDF_PATH = "docs/IENAC_1_Session_5_Future_Aircraft_Worksheet.pdf";
     const SESSION_5_QR_PATH = "images/session5_pdf_qr.svg";
+    const SESSION_5_GITHUB_URL = "https://raw.githubusercontent.com/powerforcemotiondrive-pixel/IENAC_1_aviation/main/docs/IENAC_1_Session_5_Future_Aircraft_Worksheet.pdf";
 
     const PAGES = [
       {
@@ -424,10 +428,29 @@
       {
         id: "session1",
         num: "01",
-        menuTitle: "Session 1",
+        menuTitle: "Aviation Opinion Survey",
         kicker: "SESSION 01",
-        title: "Session 1",
-        isEmpty: true
+        title: "Aviation and Air Travel Opinion Survey",
+        description: "Choose one of 20 aviation debate topics (or propose your own), interview 4 classmates or your teacher using a 5-point opinion scale, note down their reasons, and summarize your findings for the class.",
+        image: "images/session4/q14_airport.jpg",
+        imageAlt: "Airport terminal and air travel",
+        focus: "Field interviews, opinion scales, follow-up questioning & summarizing viewpoints",
+        targetLevel: "B1+ / B2",
+        duration: "120 Minutes",
+        speakingTask: "Conduct 4 structured mini-interviews around the classroom using the polite survey script, ask 'Could you explain why?' to probe each viewpoint, and report your findings to a small group or the whole class.",
+        vocab: [
+          ["safety briefing", "/ˈseɪf.ti ˈbriː.fɪŋ/", "Pre-flight instructions given by cabin crew on emergency procedures"],
+          ["low-cost carrier", "/ˌləʊ.kɒst ˈkær.i.ər/", "Budget airline offering lower fares with optional paid extras"],
+          ["compensation", "/ˌkɒm.penˈseɪ.ʃən/", "Money or support paid to passengers for delays, cancellations, or noise"],
+          ["security screening", "/sɪˈkjʊə.rə.ti ˈskriː.nɪŋ/", "Airport checks on passengers and baggage before entering the airside zone"],
+          ["sustainable fuel", "/səˈsteɪ.nə.bəl fjuːəl/", "Biofuel, hydrogen, or electric power designed to cut aviation emissions"],
+          ["legroom", "/ˈleɡ.ruːm/", "Space available for a passenger's legs in front of their seat"],
+          ["short-haul flight", "/ˌʃɔːt.hɔːl flaɪt/", "Short regional or domestic flight, often competing with rail travel"],
+          ["unruly passenger", "/ʌnˈruː.li ˈpæs.ɪn.dʒər/", "Passenger who behaves aggressively or refuses crew instructions"],
+          ["autonomous", "/ɔːˈtɒn.ə.məs/", "Flying automatically without direct human pilot control"],
+          ["supersonic", "/ˌsuː.pəˈsɒn.ɪk/", "Travelling faster than the speed of sound"]
+        ],
+        isSession1: true
       },
       {
         id: "session2",
@@ -980,6 +1003,186 @@
         </div>
       `;
     }
+
+    const SESSION1_SURVEY_TOPICS = [
+      { num: 1, title: "Pre-Flight Safety", statement: "Paying close attention to the cabin crew's safety briefing significantly improves your chances of surviving an aircraft emergency." },
+      { num: 2, title: "Space Tourism", statement: "Commercial space travel will soon become a mainstream vacation option for the general public." },
+      { num: 3, title: "Travel Comfort", statement: "Traveling by plane is the least comfortable mode of transportation available today." },
+      { num: 4, title: "Budget Carriers", statement: "Low-cost airlines provide the best overall value and way to fly." },
+      { num: 5, title: "Airport Noise Compensation", statement: "Households located near busy airports deserve government financial compensation for the aircraft noise they experience." },
+      { num: 6, title: "Seating Policies", statement: "Airlines should have the right to require passengers who cannot fit comfortably into a single seat to purchase two tickets." },
+      { num: 7, title: "Flight Delay Support", statement: "Airlines do not do enough to support and compensate passengers when flights are heavily delayed or canceled." },
+      { num: 8, title: "Airport Security", statement: "The strict airport security screening measures introduced after 9/11 remain both necessary and effective today." },
+      { num: 9, title: "Future Aviation Fuels", statement: "Sustainable biofuels, hydrogen, and solar-electric power will replace conventional jet fuel in future airliners." },
+      { num: 10, title: "Alcohol in Aviation", statement: "Alcoholic beverages should continue to be served in airport terminals and onboard commercial flights." },
+      { num: 11, title: "Cabin Crew Careers", statement: "Working as a flight attendant is an exciting and rewarding profession." },
+      { num: 12, title: "Superjumbo Aircraft", statement: "Double-decker airliners like the Airbus A380 were a major success for modern aviation." },
+      { num: 13, title: "Autonomous Flight", statement: "Commercial passenger planes will soon fly completely automatically without human pilots on board." },
+      { num: 14, title: "Cockpit Security", statement: "Commercial pilots should be permitted to carry weapons in the cockpit to defend against hijacking." },
+      { num: 15, title: "Economy Legroom", statement: "Aviation regulators should enforce a strict minimum legroom standard for economy-class seats." },
+      { num: 16, title: "Short-Haul Flight Taxes", statement: "Governments should place higher environmental taxes on short-haul flights to encourage travelers to take trains instead." },
+      { num: 17, title: "Hidden Airline Fees", statement: "Budget airlines should be banned from charging extra fees for standard carry-on bags and seat selection." },
+      { num: 18, title: "Unruly Passengers", statement: "Passengers who act aggressively or become intoxicated during a flight should receive permanent bans from flying." },
+      { num: 19, title: "Trust in Automation", statement: "Most travelers will never feel comfortable boarding a commercial flight controlled entirely by artificial intelligence." },
+      { num: 20, title: "Supersonic Travel", statement: "Faster-than-sound passenger jets will make a widespread comeback in commercial air travel." }
+    ];
+
+    let s1SelectedTopicNum = 1;
+
+    function selectS1Topic(num) {
+      const topic = SESSION1_SURVEY_TOPICS.find(t => t.num === num);
+      if (!topic) return;
+      s1SelectedTopicNum = num;
+
+      const promptBox = document.getElementById('s1-selected-prompt');
+      if (promptBox) {
+        promptBox.innerHTML = `
+          <div class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#0284c7]">
+            TOPIC ${String(topic.num).padStart(2, '0')} • ${topic.title} — LIVE INTERVIEW SCRIPT
+          </div>
+          <p class="text-xs sm:text-sm text-slate-900 leading-relaxed mt-1">
+            &ldquo;Good morning/afternoon. Would you mind answering a question for a survey on aviation and air travel? I would like your opinion on whether you think <strong>${topic.statement.charAt(0).toLowerCase() + topic.statement.slice(1).replace(/\.$/, '')}</strong>?&rdquo;
+          </p>
+        `;
+      }
+
+      document.querySelectorAll('.s1-topic-btn').forEach(btn => {
+        const btnNum = parseInt(btn.getAttribute('data-topic-num'), 10);
+        if (btnNum === num) {
+          btn.className = 's1-topic-btn text-left p-3 rounded-none border border-[#009FE3] bg-sky-50 transition-colors cursor-pointer';
+        } else {
+          btn.className = 's1-topic-btn text-left p-3 rounded-none border border-slate-200 bg-white hover:border-[#009FE3] transition-colors cursor-pointer';
+        }
+      });
+    }
+
+    function pickRandomS1Topic() {
+      const idx = Math.floor(Math.random() * SESSION1_SURVEY_TOPICS.length);
+      selectS1Topic(SESSION1_SURVEY_TOPICS[idx].num);
+    }
+
+    function renderSession1LessonHtml() {
+      const initial = SESSION1_SURVEY_TOPICS[0];
+      return `
+        <div class="space-y-5">
+          <!-- Field Research Protocol & Phone Download QR -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            <div class="lg:col-span-8 bg-white border border-slate-200 rounded-none p-4 sm:p-5 space-y-3">
+              <div class="font-mono text-xs font-semibold uppercase tracking-wider text-[#0284c7]">Field Research Activity • 4 Interviews</div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Choose one topic below (or suggest your own aviation-related topic) and interview <strong>4 other people</strong> — classmates or your teacher. Tick their response on the 5-point scale, ask <em>&ldquo;Could you explain why?&rdquo;</em>, and note down their reasons.
+              </p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-xs">
+                <div class="border border-slate-200 bg-slate-50 p-2.5 rounded-none">
+                  <div class="font-mono text-[10px] text-[#009FE3] font-semibold">STEP 01</div>
+                  <div class="font-semibold text-slate-900 mt-0.5">Pick 1 topic</div>
+                </div>
+                <div class="border border-slate-200 bg-slate-50 p-2.5 rounded-none">
+                  <div class="font-mono text-[10px] text-[#009FE3] font-semibold">STEP 02</div>
+                  <div class="font-semibold text-slate-900 mt-0.5">Interview 4 people</div>
+                </div>
+                <div class="border border-slate-200 bg-slate-50 p-2.5 rounded-none">
+                  <div class="font-mono text-[10px] text-[#009FE3] font-semibold">STEP 03</div>
+                  <div class="font-semibold text-slate-900 mt-0.5">Tick scale &amp; notes</div>
+                </div>
+                <div class="border border-slate-200 bg-slate-50 p-2.5 rounded-none">
+                  <div class="font-mono text-[10px] text-[#009FE3] font-semibold">STEP 04</div>
+                  <div class="font-semibold text-slate-900 mt-0.5">Summarize findings</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 bg-white border border-slate-200 rounded-none p-4 flex items-center justify-between gap-4">
+              <div class="space-y-1.5 min-w-0">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Phone Download</div>
+                <div class="text-sm font-bold text-slate-900">Survey PDF QR Code</div>
+                <p class="text-xs text-slate-600">Scan to open the 4-form PDF worksheet on your phone.</p>
+                <button type="button" onclick="openQrLightbox('s1')" class="text-xs font-semibold text-[#0284c7] hover:underline cursor-pointer pt-0.5">
+                  Enlarge for screen &rarr;
+                </button>
+              </div>
+              <button type="button" onclick="openQrLightbox('s1')" class="shrink-0 p-1.5 bg-white border border-slate-200 rounded-none hover:border-[#009FE3] transition-colors cursor-pointer" title="Click to enlarge QR code">
+                <img src="${SESSION_1_QR_PATH}" alt="QR Code to download Session 1 Survey Worksheet PDF" class="w-24 h-24 block">
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Survey Topic Picker (20 Topics) -->
+          <div class="bg-white border border-slate-200 rounded-none p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+              <div>
+                <div class="font-mono text-xs font-semibold uppercase tracking-wider text-[#0284c7]">Suggested Survey Topics (01–20)</div>
+                <p class="text-xs text-slate-500 mt-0.5">Click any topic card to preview your spoken interview question.</p>
+              </div>
+              <button type="button" onclick="pickRandomS1Topic()" class="px-3.5 py-2 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer">
+                Pick Random Topic
+              </button>
+            </div>
+
+            <!-- Live Selected Prompt -->
+            <div id="s1-selected-prompt" class="bg-sky-50 border border-sky-200 border-l-2 border-l-[#009FE3] rounded-none p-3.5">
+              <div class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#0284c7]">
+                TOPIC 01 • ${initial.title} — LIVE INTERVIEW SCRIPT
+              </div>
+              <p class="text-xs sm:text-sm text-slate-900 leading-relaxed mt-1">
+                &ldquo;Good morning/afternoon. Would you mind answering a question for a survey on aviation and air travel? I would like your opinion on whether you think <strong>${initial.statement.charAt(0).toLowerCase() + initial.statement.slice(1).replace(/\.$/, '')}</strong>?&rdquo;
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${SESSION1_SURVEY_TOPICS.map(t => `
+                <button type="button" data-topic-num="${t.num}" onclick="selectS1Topic(${t.num})" class="s1-topic-btn text-left p-3 rounded-none border ${t.num === 1 ? 'border-[#009FE3] bg-sky-50' : 'border-slate-200 bg-white hover:border-[#009FE3]'} transition-colors cursor-pointer">
+                  <div class="flex items-baseline gap-2">
+                    <span class="font-mono text-xs font-semibold text-[#009FE3] shrink-0">${String(t.num).padStart(2, '0')}</span>
+                    <span class="text-xs sm:text-sm font-bold text-slate-900">${t.title}</span>
+                  </div>
+                  <p class="text-xs text-slate-600 leading-relaxed mt-1">${t.statement}</p>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Response Scale & Reporting Frames -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white border border-slate-200 rounded-none p-4 space-y-3">
+              <div class="font-mono text-xs font-semibold uppercase tracking-wider text-[#0284c7]">5-Point Opinion Scale</div>
+              <table class="w-full text-xs border-collapse border border-slate-200">
+                <thead>
+                  <tr class="bg-sky-50 border-b border-slate-200">
+                    <th class="p-2 text-left font-mono uppercase text-[11px]">Response Scale</th>
+                    <th class="p-2 text-center font-mono uppercase text-[11px] w-16">Tick</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr><td class="p-2">Strongly agree</td><td class="p-2 text-center font-mono">[ ]</td></tr>
+                  <tr><td class="p-2">Agree</td><td class="p-2 text-center font-mono">[ ]</td></tr>
+                  <tr><td class="p-2">Neither agree nor disagree</td><td class="p-2 text-center font-mono">[ ]</td></tr>
+                  <tr><td class="p-2">Disagree</td><td class="p-2 text-center font-mono">[ ]</td></tr>
+                  <tr><td class="p-2">Strongly disagree</td><td class="p-2 text-center font-mono">[ ]</td></tr>
+                </tbody>
+              </table>
+              <p class="text-xs text-slate-600">Follow-up question: <strong>&ldquo;Could you explain why?&rdquo;</strong></p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-none p-4 space-y-3">
+              <div class="font-mono text-xs font-semibold uppercase tracking-wider text-[#0284c7]">Summarizing Your Findings</div>
+              <div class="space-y-2 text-xs text-slate-700 leading-relaxed">
+                <p>Use these natural frames when reporting back to your group or the class:</p>
+                <ul class="list-disc pl-4 space-y-1.5">
+                  <li><strong>Opening:</strong> &ldquo;I asked four people whether they think...&rdquo;</li>
+                  <li><strong>Majority view:</strong> &ldquo;Three out of four people agreed / strongly disagreed because...&rdquo;</li>
+                  <li><strong>Split opinions:</strong> &ldquo;Opinions were divided: two people felt that..., while one person argued...&rdquo;</li>
+                  <li><strong>Standout reason:</strong> &ldquo;The most interesting point came from [Name], who pointed out that...&rdquo;</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.selectS1Topic = selectS1Topic;
+    window.pickRandomS1Topic = pickRandomS1Topic;
 
     const SESSION4_QUIZ_QUESTIONS = [
       // Round 1 — Everyday Life, Language & Food
@@ -1602,8 +1805,16 @@
               <!-- Quick-Launch Published Sessions -->
               <div class="lg:col-span-5 space-y-3">
                 <div class="font-mono text-xs uppercase tracking-wider text-slate-500">Available Now</div>
+                <button type="button" onclick="goToPage(1)" class="w-full text-left border border-slate-200 rounded-none overflow-hidden bg-white hover:border-[#009FE3] transition-colors cursor-pointer block">
+                  <div class="p-3.5 space-y-1">
+                    <div class="font-mono text-[11px] uppercase tracking-wider text-[#0284c7]">SESSION 01</div>
+                    <div class="text-sm font-bold text-slate-900">Aviation and Air Travel Opinion Survey</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">20 debate topics, 4 field interviews, and downloadable A4 survey forms.</p>
+                    <div class="font-mono text-xs font-semibold text-[#0284c7] pt-0.5">Open Session &rarr;</div>
+                  </div>
+                </button>
                 <button type="button" onclick="goToPage(4)" class="w-full text-left border border-slate-200 rounded-none overflow-hidden bg-white hover:border-[#009FE3] transition-colors cursor-pointer block">
-                  <img src="images/session4/s4_hero.jpg" alt="London and New York" class="h-28 w-full object-cover block">
+                  <img src="images/session4/s4_hero.jpg" alt="London and New York" class="h-24 w-full object-cover block">
                   <div class="p-3.5 space-y-1 border-t border-slate-200">
                     <div class="font-mono text-[11px] uppercase tracking-wider text-[#0284c7]">SESSION 04</div>
                     <div class="text-sm font-bold text-slate-900">British vs. American Culture Quiz</div>
@@ -1612,7 +1823,7 @@
                   </div>
                 </button>
                 <button type="button" onclick="goToPage(5)" class="w-full text-left border border-slate-200 rounded-none overflow-hidden bg-white hover:border-[#009FE3] transition-colors cursor-pointer block">
-                  <img src="images/aircraft_2_northrop_grumman.jpg" alt="Concept aircraft" class="h-28 w-full object-cover block">
+                  <img src="images/aircraft_2_northrop_grumman.jpg" alt="Concept aircraft" class="h-24 w-full object-cover block">
                   <div class="p-3.5 space-y-1 border-t border-slate-200">
                     <div class="font-mono text-[11px] uppercase tracking-wider text-[#0284c7]">SESSION 05</div>
                     <div class="text-sm font-bold text-slate-900">Future Aircraft Design Simulation</div>
@@ -1725,8 +1936,9 @@
     }
 
     function renderLessonEditorialHeader(page) {
-      const worksheetButton = page.isSession5
-        ? `<a href="${SESSION_5_PDF_PATH}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-between px-3 py-2 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors no-underline">
+      const pdfHref = page.isSession1 ? SESSION_1_PDF_PATH : (page.isSession5 ? SESSION_5_PDF_PATH : null);
+      const worksheetButton = pdfHref
+        ? `<a href="${pdfHref}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-between px-3 py-2 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors no-underline">
             <span>Lesson Worksheet (PDF)</span>
             <span aria-hidden="true">&rarr;</span>
           </a>`
@@ -1783,7 +1995,12 @@
       if (!page || !body) return;
 
       if (activeResourceTab === 'content') {
-        if (page.isSession4) {
+        if (page.isSession1) {
+          body.innerHTML = `
+            ${renderLessonEditorialHeader(page)}
+            ${renderSession1LessonHtml()}
+          `;
+        } else if (page.isSession4) {
           const kbd = (k) => `<kbd class="font-mono text-xs px-1.5 py-0.5 border border-slate-200 rounded-none bg-slate-50">${k}</kbd>`;
           const rounds = [
             { label: "ROUND 1 • Q01–05", title: "Everyday life, language & food", items: ["Building floors", "Car vocabulary", "Chips and crisps", "Date formats", "Pub and tipping habits"] },
@@ -1892,7 +2109,32 @@
               <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#009FE3]">${page.kicker} • ADDITIONAL MATERIALS</div>
               <h3 class="text-base font-bold text-slate-900">Handouts, Links &amp; Classroom Support</h3>
             </div>
-            ${page.isSession5 ? `
+            ${page.isSession1 ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="border border-slate-200 rounded-none p-4 bg-slate-50 space-y-3">
+                  <div class="font-mono text-xs uppercase tracking-wider text-slate-500">Printable A4 Survey Forms</div>
+                  <div class="text-sm font-bold text-slate-900">Session 1 Aviation Opinion Survey (PDF)</div>
+                  <p class="text-xs text-slate-600 leading-relaxed">Includes instructions, all 20 suggested survey topics, and 4 printable mini-survey interview forms with 5-point response scales.</p>
+                  <a href="${SESSION_1_PDF_PATH}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors no-underline">
+                    <span>Download Worksheet PDF</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+                <div class="border border-slate-200 rounded-none p-4 bg-white flex items-center justify-between gap-4">
+                  <div class="space-y-1.5 min-w-0">
+                    <div class="font-mono text-xs uppercase tracking-wider text-slate-500">Classroom Projection</div>
+                    <div class="text-sm font-bold text-slate-900">Worksheet QR Code</div>
+                    <p class="text-xs text-slate-600">Project for students to scan and download the PDF on their phones.</p>
+                    <button type="button" onclick="openQrLightbox('s1')" class="text-xs font-semibold text-[#0284c7] hover:underline cursor-pointer pt-1">
+                      Enlarge for projector &rarr;
+                    </button>
+                  </div>
+                  <button type="button" onclick="openQrLightbox('s1')" class="shrink-0 p-1.5 bg-white border border-slate-200 rounded-none hover:border-[#009FE3] transition-colors cursor-pointer" title="Click to enlarge QR code">
+                    <img src="${SESSION_1_QR_PATH}" alt="QR Code to download Session 1 Worksheet PDF" class="w-24 h-24 block">
+                  </button>
+                </div>
+              </div>
+            ` : page.isSession5 ? `
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="border border-slate-200 rounded-none p-4 bg-slate-50 space-y-3">
                   <div class="font-mono text-xs uppercase tracking-wider text-slate-500">Printable A4 Role Sheets</div>
@@ -1908,11 +2150,11 @@
                     <div class="font-mono text-xs uppercase tracking-wider text-slate-500">Classroom Projection</div>
                     <div class="text-sm font-bold text-slate-900">Worksheet QR Code</div>
                     <p class="text-xs text-slate-600">Project for students to scan and download the PDF directly.</p>
-                    <button type="button" onclick="openQrLightbox()" class="text-xs font-semibold text-[#0284c7] hover:underline cursor-pointer pt-1">
+                    <button type="button" onclick="openQrLightbox('s5')" class="text-xs font-semibold text-[#0284c7] hover:underline cursor-pointer pt-1">
                       Enlarge for projector &rarr;
                     </button>
                   </div>
-                  <button type="button" onclick="openQrLightbox()" class="shrink-0 p-1.5 bg-white border border-slate-200 rounded-none hover:border-[#009FE3] transition-colors cursor-pointer" title="Click to enlarge QR code">
+                  <button type="button" onclick="openQrLightbox('s5')" class="shrink-0 p-1.5 bg-white border border-slate-200 rounded-none hover:border-[#009FE3] transition-colors cursor-pointer" title="Click to enlarge QR code">
                     <img src="${SESSION_5_QR_PATH}" alt="QR Code to download Session 5 Worksheet PDF" class="w-24 h-24 block">
                   </button>
                 </div>
@@ -2032,8 +2274,25 @@
       if (el) el.classList.toggle('hidden');
     }
 
-    function openQrLightbox() {
+    function openQrLightbox(sessionKey = 's5') {
       const el = document.getElementById('qr-lightbox-modal');
+      const titleEl = document.getElementById('qr-lightbox-title');
+      const imgEl = document.getElementById('qr-lightbox-img');
+      const descEl = document.getElementById('qr-lightbox-desc');
+      const linkEl = document.getElementById('qr-lightbox-link');
+
+      const isS1 = sessionKey === 's1';
+      if (titleEl) titleEl.textContent = isS1 ? 'Download Session 1 Survey Worksheet' : 'Download Session 5 Worksheet';
+      if (imgEl) {
+        imgEl.src = isS1 ? SESSION_1_QR_PATH : SESSION_5_QR_PATH;
+        imgEl.alt = isS1 ? 'QR Code to download Session 1 Survey Worksheet PDF' : 'QR Code to download Session 5 Worksheet PDF';
+      }
+      if (descEl) {
+        descEl.innerHTML = isS1
+          ? 'Scan with your phone camera to download the <strong>Session 1 Aviation Opinion Survey Worksheet (PDF)</strong> directly from GitHub.'
+          : 'Scan with your phone camera to download the <strong>Session 5 Future Aircraft Worksheet (PDF)</strong> directly from GitHub.';
+      }
+      if (linkEl) linkEl.href = isS1 ? SESSION_1_GITHUB_URL : SESSION_5_GITHUB_URL;
       if (el) el.classList.remove('hidden');
     }
 

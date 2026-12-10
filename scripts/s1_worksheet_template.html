@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IENAC26 — Session 1: Aviation and Air Travel Opinion Survey</title>
+  <style>
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-style: normal;
+      font-weight: 400;
+      src: url("../fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-style: normal;
+      font-weight: 500;
+      src: url("../fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-style: normal;
+      font-weight: 600;
+      src: url("../fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "IBM Plex Sans";
+      font-style: normal;
+      font-weight: 700;
+      src: url("../fonts/ibm-plex-sans-latin-700-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "IBM Plex Mono";
+      font-style: normal;
+      font-weight: 400;
+      src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "IBM Plex Mono";
+      font-style: normal;
+      font-weight: 600;
+      src: url("../fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2");
+    }
+
+    @page {
+      size: A4;
+      margin: 14mm 16mm 18mm 16mm;
+      @bottom-left {
+        content: "ENAC • IENAC26 First Year Aviation Issues • Session 1";
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 7.5pt;
+        color: #64748b;
+        border-top: 1px solid #cbd5e1;
+        padding-top: 5px;
+        vertical-align: top;
+      }
+      @bottom-center {
+        content: "";
+        border-top: 1px solid #cbd5e1;
+        padding-top: 5px;
+        vertical-align: top;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 7.5pt;
+        color: #64748b;
+        border-top: 1px solid #cbd5e1;
+        padding-top: 5px;
+        vertical-align: top;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0;
+    }
+
+    body {
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      font-size: 9pt;
+      line-height: 1.38;
+      margin: 0;
+      padding: 0;
+    }
+
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 2px solid #009FE3;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .kicker {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 7.5pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #0284c7;
+      margin-bottom: 2px;
+    }
+
+    h1 {
+      font-size: 14pt;
+      font-weight: 700;
+      margin: 0;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    .doc-logo {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+
+    h2 {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #0284c7;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 3px;
+      margin: 10px 0 6px 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 6px 0;
+    }
+
+    .orientation-note {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 3px solid #009FE3;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+      font-size: 8.5pt;
+      break-inside: avoid;
+    }
+
+    .prompt-callout {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 3px solid #009FE3;
+      padding: 7px 10px;
+      margin: 6px 0 8px 0;
+      font-weight: 600;
+      font-style: italic;
+      color: #0f172a;
+      break-inside: avoid;
+    }
+
+    .topics-list {
+      margin: 4px 0 8px 0;
+      padding-left: 18px;
+      font-size: 8.4pt;
+      line-height: 1.35;
+    }
+
+    .topics-list li {
+      margin-bottom: 3.5px;
+    }
+
+    .qr-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      padding: 7px 10px;
+      margin-top: 8px;
+      break-inside: avoid;
+    }
+
+    .qr-footer img {
+      width: 52px;
+      height: 52px;
+      display: block;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+    }
+
+    .muted {
+      color: #475569;
+      font-size: 8.3pt;
+    }
+
+    .survey-page-break {
+      break-before: page;
+      page-break-before: always;
+    }
+
+    .survey-card {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .survey-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1.5px solid #009FE3;
+      padding-bottom: 4px;
+      margin-bottom: 7px;
+    }
+
+    .survey-card-title {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: #0284c7;
+      letter-spacing: 0.04em;
+    }
+
+    .interviewee-line {
+      font-size: 8.5pt;
+      color: #334155;
+    }
+
+    .blank-line {
+      display: inline-block;
+      border-bottom: 1px solid #64748b;
+      min-width: 145px;
+      height: 12px;
+    }
+
+    .topic-blank-line {
+      display: block;
+      width: 100%;
+      border-bottom: 1px solid #475569;
+      height: 15px;
+      margin: 2px 0 6px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 7px 0;
+      font-size: 8.5pt;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 3.5px 7px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f0f9ff;
+      color: #0f172a;
+      font-family: "IBM Plex Mono", monospace;
+      font-weight: 600;
+      font-size: 7.8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tick-col {
+      width: 56px;
+      text-align: center;
+    }
+
+    .checkbox-square {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border: 1px solid #0f172a;
+      background: #ffffff;
+      vertical-align: middle;
+    }
+
+    .notes-lines {
+      margin-top: 4px;
+    }
+
+    .write-line {
+      border-bottom: 1px solid #94a3b8;
+      height: 18px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1–2: INSTRUCTIONS & 20 SUGGESTED SURVEY TOPICS -->
+  <section>
+    <div class="doc-header">
+      <div>
+        <div class="kicker">ENAC • IENAC26 • First Year Aviation Issues • Speaking &amp; Field Research Activity</div>
+        <h1>Session 1: Aviation and Air Travel Opinion Survey</h1>
+      </div>
+      <img src="../images/enac_rf_logo.png" alt="République Française • ENAC" class="doc-logo">
+    </div>
+
+    <div class="orientation-note">
+      <strong>How we work each lesson:</strong> In each class, we will go through the Lesson Worksheet (PDF), practise the recommended Vocabulary, and explore the Additional Materials.
+    </div>
+
+    <p>Please choose one topic and conduct a mini-survey by interviewing <strong>4 other people</strong> and noting down their viewpoints. Choose a topic from the list below or suggest your own aviation-related topic. Write your chosen topic in the appropriate space on the 4 survey forms below:</p>
+
+    <div class="prompt-callout">
+      (“I WOULD LIKE YOUR OPINION ON WHETHER YOU THINK [YOUR TOPIC]”)
+    </div>
+
+    <p>When you interview someone, tick the appropriate box to record the interviewee’s opinion and take notes about their reasons. You may interview your teacher as well as other members of the class. When everyone has finished, you will summarize your findings in pairs, small groups, or as a whole class.</p>
+
+    <h2>Suggested Survey Topics</h2>
+    <ol class="topics-list">
+      <li><strong>Pre-Flight Safety:</strong> Paying close attention to the cabin crew’s safety briefing significantly improves your chances of surviving an aircraft emergency.</li>
+      <li><strong>Space Tourism:</strong> Commercial space travel will soon become a mainstream vacation option for the general public.</li>
+      <li><strong>Travel Comfort:</strong> Traveling by plane is the least comfortable mode of transportation available today.</li>
+      <li><strong>Budget Carriers:</strong> Low-cost airlines provide the best overall value and way to fly.</li>
+      <li><strong>Airport Noise Compensation:</strong> Households located near busy airports deserve government financial compensation for the aircraft noise they experience.</li>
+      <li><strong>Seating Policies:</strong> Airlines should have the right to require passengers who cannot fit comfortably into a single seat to purchase two tickets.</li>
+      <li><strong>Flight Delay Support:</strong> Airlines do not do enough to support and compensate passengers when flights are heavily delayed or canceled.</li>
+      <li><strong>Airport Security:</strong> The strict airport security screening measures introduced after 9/11 remain both necessary and effective today.</li>
+      <li><strong>Future Aviation Fuels:</strong> Sustainable biofuels, hydrogen, and solar-electric power will replace conventional jet fuel in future airliners.</li>
+      <li><strong>Alcohol in Aviation:</strong> Alcoholic beverages should continue to be served in airport terminals and onboard commercial flights.</li>
+      <li><strong>Cabin Crew Careers:</strong> Working as a flight attendant is an exciting and rewarding profession.</li>
+      <li><strong>Superjumbo Aircraft:</strong> Double-decker airliners like the Airbus A380 were a major success for modern aviation.</li>
+      <li><strong>Autonomous Flight:</strong> Commercial passenger planes will soon fly completely automatically without human pilots on board.</li>
+      <li><strong>Cockpit Security:</strong> Commercial pilots should be permitted to carry weapons in the cockpit to defend against hijacking.</li>
+      <li><strong>Economy Legroom:</strong> Aviation regulators should enforce a strict minimum legroom standard for economy-class seats.</li>
+      <li><strong>Short-Haul Flight Taxes:</strong> Governments should place higher environmental taxes on short-haul flights to encourage travelers to take trains instead.</li>
+      <li><strong>Hidden Airline Fees:</strong> Budget airlines should be banned from charging extra fees for standard carry-on bags and seat selection.</li>
+      <li><strong>Unruly Passengers:</strong> Passengers who act aggressively or become intoxicated during a flight should receive permanent bans from flying.</li>
+      <li><strong>Trust in Automation:</strong> Most travelers will never feel comfortable boarding a commercial flight controlled entirely by artificial intelligence.</li>
+      <li><strong>Supersonic Travel:</strong> Faster-than-sound passenger jets will make a widespread comeback in commercial air travel.</li>
+    </ol>
+
+    <div class="qr-footer">
+      <div>
+        <div style="font-weight:700; color:#0f172a; margin-bottom:2px;">Digital Download (GitHub)</div>
+        <div class="muted">Scan the QR code to download this PDF worksheet directly on your phone.</div>
+      </div>
+      <img src="../images/session1_pdf_qr.svg" alt="QR Code for Session 1 Worksheet PDF">
+    </div>
+  </section>
+
+  <!-- MINI SURVEY FORMS 1 & 2 -->
+  <section class="survey-page-break">
+    <h2>Mini Survey Forms (4 Interviews)</h2>
+
+    <div class="survey-card">
+      <div class="survey-card-header">
+        <span class="survey-card-title">MINI SURVEY 1</span>
+        <span class="interviewee-line">Interviewee: <span class="blank-line"></span></span>
+      </div>
+      <p><strong>“Good morning/afternoon. Would you mind answering a question for a survey on aviation and air travel?</strong></p>
+      <p style="margin-bottom:2px;"><strong>I would like your opinion on whether you think</strong></p>
+      <div style="display:flex; align-items:flex-end; gap:6px; margin-bottom:6px;">
+        <span class="topic-blank-line" style="flex:1; margin:0;"></span>
+        <strong>?</strong>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:28%;">Do you…</th>
+            <th>Response Scale</th>
+            <th class="tick-col">Tick</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td></td><td>Strongly agree</td><td class="tick-col"><span class="checkbox-square"></span></td></tr>
+          <tr><td></td><td>Agree</td><td class="tick-col"><span class="checkbox-square"></span></td></tr>
+          <tr><td></td><td>Neither agree nor disagree</td><td class="tick-col"><span class="checkbox-square"></span></td></tr>
+          <tr><td></td><td>Disagree</td><td class="tick-col"><span class="checkbox-square"></span></td></tr>
+          <tr><td></td><td>Strongly disagree</td><td class="tick-col"><span class="checkbox-square"></span></td></tr>
+        </tbody>
+      </table>
+      <p style="margin-bottom:2px;"><strong>Could you explain why?”</strong></p>
+      <div style="font-size:8.3pt; font-weight:600; color:#0284c7;">Interviewee’s Reasons &amp; Notes:</div>
+      <div class="notes-lines">
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+      </div>
+    </div>
+
+    <div class="survey-card">
+      <div class="survey-card-header">
+        <span class="survey-card-title">MINI SURVEY 2</span>
+        <span class="interviewee-line">Interviewee: <span class="blank-line"></span></span>
+      </div>
+      <p><strong>“Good morning/afternoon. Would you mind answering a question for a survey on aviation and air travel?</strong></p>
+      <p style="margin-bottom:2px;"><strong>I would like your opinion on whether you think</strong></p>
+      <div style="display:flex; align-items:flex-end; gap:6px; margin-bottom:6px;">
+        <span class="topic-blank-line" style="flex:1; margin:0;"></span>
+        <strong>?</strong>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:28%;">Do you…</th>
+            <th>Response Scale</th>
+            <th class="tick-col">Tick</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td></td><td>Strongly agree</td><td class="tick-col"><span class="checkbox-square"></span></td></tr>
+          <tr><td></td><td>Agree</td><td class="tick-col"><span class="checkbox-square"></span></td></tr>
+          <tr><td></td><td>Neither agree nor disagree</td><td class="tick-col"><span class="checkbox-square"></span></td></tr>
+          <tr><td></td><td>Disagree</td><td class="tick-col"><span class="checkbox-square"></span></td></tr>
+          <tr><td></td><td>Strongly disagree</td><td class="tick-col"><span class="checkbox-square"></span></td></tr>
+        </tbody>
+      </table>
+      <p style="margin-bottom:2px;"><strong>Could you explain why?”</strong></p>
+      <div style="font-size:8.3pt; font-weight:600; color:#0284c7;">Interviewee’s Reasons &amp; Notes:</div>
+      <div class="notes-lines">
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MINI SURVEY FORMS 3 & 4 -->
+  <section class="survey-page-break">
+    <div class="survey-card">
+      <div class="survey-card-header">
+        <span class="survey-card-title">MINI SURVEY 3</span>
+        <span class="interviewee-line">Interviewee: <span class="blank-line"></span></span>
+      </div>
+      <p><strong>“Good morning/afternoon. Would you mind answering a question for a survey on aviation and air travel?</strong></p>
+      <p style="margin-bottom:2px;"><strong>I would like your opinion on whether you think</strong></p>
+      <div style="display:flex; align-items:flex-end; gap:6px; margin-bottom:6px;">
+        <span class="topic-blank-line" style="flex:1; margin:0;"></span>
+        <strong>?</strong>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:28%;">Do you…</th>
+            <th>Response Scale</th>
+            <th class="tick-col">Tick</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td></td><td>Strongly agree</td><td class="tick-col"><span class="checkbox-square"></span></td></tr>
+          <tr><td></td><td>Agree</td><td class="tick-col"><span class="checkbox-square"></span></td></tr>
+          <tr><td></td><td>Neither agree nor disagree</td><td class="tick-col"><span class="checkbox-square"></span></td></tr>
+          <tr><td></td><td>Disagree</td><td class="tick-col"><span class="checkbox-square"></span></td></tr>
+          <tr><td></td><td>Strongly disagree</td><td class="tick-col"><span class="checkbox-square"></span></td></tr>
+        </tbody>
+      </table>
+      <p style="margin-bottom:2px;"><strong>Could you explain why?”</strong></p>
+      <div style="font-size:8.3pt; font-weight:600; color:#0284c7;">Interviewee’s Reasons &amp; Notes:</div>
+      <div class="notes-lines">
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+      </div>
+    </div>
+
+    <div class="survey-card">
+      <div class="survey-card-header">
+        <span class="survey-card-title">MINI SURVEY 4</span>
+        <span class="interviewee-line">Interviewee: <span class="blank-line"></span></span>
+      </div>
+      <p><strong>“Good morning/afternoon. Would you mind answering a question for a survey on aviation and air travel?</strong></p>
+      <p style="margin-bottom:2px;"><strong>I would like your opinion on whether you think</strong></p>
+      <div style="display:flex; align-items:flex-end; gap:6px; margin-bottom:6px;">
+        <span class="topic-blank-line" style="flex:1; margin:0;"></span>
+        <strong>?</strong>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:28%;">Do you…</th>
+            <th>Response Scale</th>
+            <th class="tick-col">Tick</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td></td><td>Strongly agree</td><td class="tick-col"><span class="checkbox-square"></span></td></tr>
+          <tr><td></td><td>Agree</td><td class="tick-col"><span class="checkbox-square"></span></td></tr>
+          <tr><td></td><td>Neither agree nor disagree</td><td class="tick-col"><span class="checkbox-square"></span></td></tr>
+          <tr><td></td><td>Disagree</td><td class="tick-col"><span class="checkbox-square"></span></td></tr>
+          <tr><td></td><td>Strongly disagree</td><td class="tick-col"><span class="checkbox-square"></span></td></tr>
+        </tbody>
+      </table>
+      <p style="margin-bottom:2px;"><strong>Could you explain why?”</strong></p>
+      <div style="font-size:8.3pt; font-weight:600; color:#0284c7;">Interviewee’s Reasons &amp; Notes:</div>
+      <div class="notes-lines">
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

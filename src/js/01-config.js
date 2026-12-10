@@ -1,5 +1,9 @@
+    const SESSION_1_PDF_PATH = "docs/IENAC_1_Session_1_Aviation_Opinion_Survey_Worksheet.pdf";
+    const SESSION_1_QR_PATH = "images/session1_pdf_qr.svg";
+    const SESSION_1_GITHUB_URL = "https://raw.githubusercontent.com/powerforcemotiondrive-pixel/IENAC_1_aviation/main/docs/IENAC_1_Session_1_Aviation_Opinion_Survey_Worksheet.pdf";
     const SESSION_5_PDF_PATH = "docs/IENAC_1_Session_5_Future_Aircraft_Worksheet.pdf";
     const SESSION_5_QR_PATH = "images/session5_pdf_qr.svg";
+    const SESSION_5_GITHUB_URL = "https://raw.githubusercontent.com/powerforcemotiondrive-pixel/IENAC_1_aviation/main/docs/IENAC_1_Session_5_Future_Aircraft_Worksheet.pdf";
 
     const PAGES = [
       {
@@ -14,10 +18,29 @@
       {
         id: "session1",
         num: "01",
-        menuTitle: "Session 1",
+        menuTitle: "Aviation Opinion Survey",
         kicker: "SESSION 01",
-        title: "Session 1",
-        isEmpty: true
+        title: "Aviation and Air Travel Opinion Survey",
+        description: "Choose one of 20 aviation debate topics (or propose your own), interview 4 classmates or your teacher using a 5-point opinion scale, note down their reasons, and summarize your findings for the class.",
+        image: "images/session4/q14_airport.jpg",
+        imageAlt: "Airport terminal and air travel",
+        focus: "Field interviews, opinion scales, follow-up questioning & summarizing viewpoints",
+        targetLevel: "B1+ / B2",
+        duration: "120 Minutes",
+        speakingTask: "Conduct 4 structured mini-interviews around the classroom using the polite survey script, ask 'Could you explain why?' to probe each viewpoint, and report your findings to a small group or the whole class.",
+        vocab: [
+          ["safety briefing", "/ˈseɪf.ti ˈbriː.fɪŋ/", "Pre-flight instructions given by cabin crew on emergency procedures"],
+          ["low-cost carrier", "/ˌləʊ.kɒst ˈkær.i.ər/", "Budget airline offering lower fares with optional paid extras"],
+          ["compensation", "/ˌkɒm.penˈseɪ.ʃən/", "Money or support paid to passengers for delays, cancellations, or noise"],
+          ["security screening", "/sɪˈkjʊə.rə.ti ˈskriː.nɪŋ/", "Airport checks on passengers and baggage before entering the airside zone"],
+          ["sustainable fuel", "/səˈsteɪ.nə.bəl fjuːəl/", "Biofuel, hydrogen, or electric power designed to cut aviation emissions"],
+          ["legroom", "/ˈleɡ.ruːm/", "Space available for a passenger's legs in front of their seat"],
+          ["short-haul flight", "/ˌʃɔːt.hɔːl flaɪt/", "Short regional or domestic flight, often competing with rail travel"],
+          ["unruly passenger", "/ʌnˈruː.li ˈpæs.ɪn.dʒər/", "Passenger who behaves aggressively or refuses crew instructions"],
+          ["autonomous", "/ɔːˈtɒn.ə.məs/", "Flying automatically without direct human pilot control"],
+          ["supersonic", "/ˌsuː.pəˈsɒn.ɪk/", "Travelling faster than the speed of sound"]
+        ],
+        isSession1: true
       },
       {
         id: "session2",

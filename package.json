@@ -7,6 +7,8 @@
     "build:html": "node scripts/build-html.js",
     "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./output.css --minify",
     "build": "node scripts/build-html.js && npx @tailwindcss/cli -i ./src/input.css -o ./output.css --minify",
+    "pdf:s1": "node scripts/generate-s1-pdf.js",
+    "qr:s1": "node scripts/generate-s1-qr.js",
     "pdf:s5": "node scripts/generate-s5-pdf.js",
     "qr:s5": "node scripts/generate-s5-qr.js",
     "serve": "python3 -m http.server 8000",

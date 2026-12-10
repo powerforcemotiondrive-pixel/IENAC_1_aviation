@@ -94,8 +94,16 @@
               <!-- Quick-Launch Published Sessions -->
               <div class="lg:col-span-5 space-y-3">
                 <div class="font-mono text-xs uppercase tracking-wider text-slate-500">Available Now</div>
+                <button type="button" onclick="goToPage(1)" class="w-full text-left border border-slate-200 rounded-none overflow-hidden bg-white hover:border-[#009FE3] transition-colors cursor-pointer block">
+                  <div class="p-3.5 space-y-1">
+                    <div class="font-mono text-[11px] uppercase tracking-wider text-[#0284c7]">SESSION 01</div>
+                    <div class="text-sm font-bold text-slate-900">Aviation and Air Travel Opinion Survey</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">20 debate topics, 4 field interviews, and downloadable A4 survey forms.</p>
+                    <div class="font-mono text-xs font-semibold text-[#0284c7] pt-0.5">Open Session &rarr;</div>
+                  </div>
+                </button>
                 <button type="button" onclick="goToPage(4)" class="w-full text-left border border-slate-200 rounded-none overflow-hidden bg-white hover:border-[#009FE3] transition-colors cursor-pointer block">
-                  <img src="images/session4/s4_hero.jpg" alt="London and New York" class="h-28 w-full object-cover block">
+                  <img src="images/session4/s4_hero.jpg" alt="London and New York" class="h-24 w-full object-cover block">
                   <div class="p-3.5 space-y-1 border-t border-slate-200">
                     <div class="font-mono text-[11px] uppercase tracking-wider text-[#0284c7]">SESSION 04</div>
                     <div class="text-sm font-bold text-slate-900">British vs. American Culture Quiz</div>
@@ -104,7 +112,7 @@
                   </div>
                 </button>
                 <button type="button" onclick="goToPage(5)" class="w-full text-left border border-slate-200 rounded-none overflow-hidden bg-white hover:border-[#009FE3] transition-colors cursor-pointer block">
-                  <img src="images/aircraft_2_northrop_grumman.jpg" alt="Concept aircraft" class="h-28 w-full object-cover block">
+                  <img src="images/aircraft_2_northrop_grumman.jpg" alt="Concept aircraft" class="h-24 w-full object-cover block">
                   <div class="p-3.5 space-y-1 border-t border-slate-200">
                     <div class="font-mono text-[11px] uppercase tracking-wider text-[#0284c7]">SESSION 05</div>
                     <div class="text-sm font-bold text-slate-900">Future Aircraft Design Simulation</div>
@@ -217,8 +225,9 @@
     }
 
     function renderLessonEditorialHeader(page) {
-      const worksheetButton = page.isSession5
-        ? `<a href="${SESSION_5_PDF_PATH}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-between px-3 py-2 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors no-underline">
+      const pdfHref = page.isSession1 ? SESSION_1_PDF_PATH : (page.isSession5 ? SESSION_5_PDF_PATH : null);
+      const worksheetButton = pdfHref
+        ? `<a href="${pdfHref}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-between px-3 py-2 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors no-underline">
             <span>Lesson Worksheet (PDF)</span>
             <span aria-hidden="true">&rarr;</span>
           </a>`
@@ -275,7 +284,12 @@
       if (!page || !body) return;
 
       if (activeResourceTab === 'content') {
-        if (page.isSession4) {
+        if (page.isSession1) {
+          body.innerHTML = `
+            ${renderLessonEditorialHeader(page)}
+            ${renderSession1LessonHtml()}
+          `;
+        } else if (page.isSession4) {
           const kbd = (k) => `<kbd class="font-mono text-xs px-1.5 py-0.5 border border-slate-200 rounded-none bg-slate-50">${k}</kbd>`;
           const rounds = [
             { label: "ROUND 1 • Q01–05", title: "Everyday life, language & food", items: ["Building floors", "Car vocabulary", "Chips and crisps", "Date formats", "Pub and tipping habits"] },
@@ -384,7 +398,32 @@
               <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#009FE3]">${page.kicker} • ADDITIONAL MATERIALS</div>
               <h3 class="text-base font-bold text-slate-900">Handouts, Links &amp; Classroom Support</h3>
             </div>
-            ${page.isSession5 ? `
+            ${page.isSession1 ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="border border-slate-200 rounded-none p-4 bg-slate-50 space-y-3">
+                  <div class="font-mono text-xs uppercase tracking-wider text-slate-500">Printable A4 Survey Forms</div>
+                  <div class="text-sm font-bold text-slate-900">Session 1 Aviation Opinion Survey (PDF)</div>
+                  <p class="text-xs text-slate-600 leading-relaxed">Includes instructions, all 20 suggested survey topics, and 4 printable mini-survey interview forms with 5-point response scales.</p>
+                  <a href="${SESSION_1_PDF_PATH}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors no-underline">
+                    <span>Download Worksheet PDF</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+                <div class="border border-slate-200 rounded-none p-4 bg-white flex items-center justify-between gap-4">
+                  <div class="space-y-1.5 min-w-0">
+                    <div class="font-mono text-xs uppercase tracking-wider text-slate-500">Classroom Projection</div>
+                    <div class="text-sm font-bold text-slate-900">Worksheet QR Code</div>
+                    <p class="text-xs text-slate-600">Project for students to scan and download the PDF on their phones.</p>
+                    <button type="button" onclick="openQrLightbox('s1')" class="text-xs font-semibold text-[#0284c7] hover:underline cursor-pointer pt-1">
+                      Enlarge for projector &rarr;
+                    </button>
+                  </div>
+                  <button type="button" onclick="openQrLightbox('s1')" class="shrink-0 p-1.5 bg-white border border-slate-200 rounded-none hover:border-[#009FE3] transition-colors cursor-pointer" title="Click to enlarge QR code">
+                    <img src="${SESSION_1_QR_PATH}" alt="QR Code to download Session 1 Worksheet PDF" class="w-24 h-24 block">
+                  </button>
+                </div>
+              </div>
+            ` : page.isSession5 ? `
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="border border-slate-200 rounded-none p-4 bg-slate-50 space-y-3">
                   <div class="font-mono text-xs uppercase tracking-wider text-slate-500">Printable A4 Role Sheets</div>
@@ -400,11 +439,11 @@
                     <div class="font-mono text-xs uppercase tracking-wider text-slate-500">Classroom Projection</div>
                     <div class="text-sm font-bold text-slate-900">Worksheet QR Code</div>
                     <p class="text-xs text-slate-600">Project for students to scan and download the PDF directly.</p>
-                    <button type="button" onclick="openQrLightbox()" class="text-xs font-semibold text-[#0284c7] hover:underline cursor-pointer pt-1">
+                    <button type="button" onclick="openQrLightbox('s5')" class="text-xs font-semibold text-[#0284c7] hover:underline cursor-pointer pt-1">
                       Enlarge for projector &rarr;
                     </button>
                   </div>
-                  <button type="button" onclick="openQrLightbox()" class="shrink-0 p-1.5 bg-white border border-slate-200 rounded-none hover:border-[#009FE3] transition-colors cursor-pointer" title="Click to enlarge QR code">
+                  <button type="button" onclick="openQrLightbox('s5')" class="shrink-0 p-1.5 bg-white border border-slate-200 rounded-none hover:border-[#009FE3] transition-colors cursor-pointer" title="Click to enlarge QR code">
                     <img src="${SESSION_5_QR_PATH}" alt="QR Code to download Session 5 Worksheet PDF" class="w-24 h-24 block">
                   </button>
                 </div>
@@ -524,8 +563,25 @@
       if (el) el.classList.toggle('hidden');
     }
 
-    function openQrLightbox() {
+    function openQrLightbox(sessionKey = 's5') {
       const el = document.getElementById('qr-lightbox-modal');
+      const titleEl = document.getElementById('qr-lightbox-title');
+      const imgEl = document.getElementById('qr-lightbox-img');
+      const descEl = document.getElementById('qr-lightbox-desc');
+      const linkEl = document.getElementById('qr-lightbox-link');
+
+      const isS1 = sessionKey === 's1';
+      if (titleEl) titleEl.textContent = isS1 ? 'Download Session 1 Survey Worksheet' : 'Download Session 5 Worksheet';
+      if (imgEl) {
+        imgEl.src = isS1 ? SESSION_1_QR_PATH : SESSION_5_QR_PATH;
+        imgEl.alt = isS1 ? 'QR Code to download Session 1 Survey Worksheet PDF' : 'QR Code to download Session 5 Worksheet PDF';
+      }
+      if (descEl) {
+        descEl.innerHTML = isS1
+          ? 'Scan with your phone camera to download the <strong>Session 1 Aviation Opinion Survey Worksheet (PDF)</strong> directly from GitHub.'
+          : 'Scan with your phone camera to download the <strong>Session 5 Future Aircraft Worksheet (PDF)</strong> directly from GitHub.';
+      }
+      if (linkEl) linkEl.href = isS1 ? SESSION_1_GITHUB_URL : SESSION_5_GITHUB_URL;
       if (el) el.classList.remove('hidden');
     }
 
