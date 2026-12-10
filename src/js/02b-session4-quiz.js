@@ -215,10 +215,10 @@
     ];
 
     const S4_TILE_STYLES = [
-      { letter: "A", symbol: "▲", bg: "bg-rose-600 hover:bg-rose-500 border-rose-400/50" },
-      { letter: "B", symbol: "◆", bg: "bg-blue-600 hover:bg-blue-500 border-blue-400/50" },
-      { letter: "C", symbol: "●", bg: "bg-amber-500 hover:bg-amber-400 border-amber-300/50" },
-      { letter: "D", symbol: "■", bg: "bg-emerald-600 hover:bg-emerald-500 border-emerald-400/50" }
+      { letter: "A", symbol: "▲", bg: "bg-rose-700 hover:bg-rose-600 border-rose-400/50" },
+      { letter: "B", symbol: "◆", bg: "bg-[#009FE3] hover:bg-[#0284c7] border-sky-300/50" },
+      { letter: "C", symbol: "●", bg: "bg-amber-600 hover:bg-amber-500 border-amber-300/50" },
+      { letter: "D", symbol: "■", bg: "bg-emerald-700 hover:bg-emerald-600 border-emerald-400/50" }
     ];
 
     const s4State = {
@@ -258,7 +258,7 @@
         if (badge) {
           badge.textContent = `${s4State.timerSeconds}s`;
           if (s4State.timerSeconds <= 5) {
-            badge.className = 'px-2.5 py-1 rounded-lg font-mono text-xs font-black bg-rose-600 text-white animate-pulse';
+            badge.className = 'px-2.5 py-1 rounded-none font-mono text-xs font-bold bg-rose-700 text-white';
           }
         } else {
           renderS4QuizStage();
@@ -306,11 +306,11 @@
       return `
         <div class="flex flex-wrap items-center gap-1.5">
           ${names.map((name, i) => `
-            <div class="inline-flex items-center gap-1 bg-slate-900/80 border border-white/15 rounded-lg px-2 py-1 text-xs">
-              <span class="font-bold text-slate-300">${name}:</span>
-              <span class="font-mono font-black text-orange-400 min-w-[1.25rem] text-center">${s4State.scores[i]}</span>
-              <button type="button" onclick="s4AdjustScore(${i}, -1)" class="w-5 h-5 rounded bg-white/10 hover:bg-white/20 text-slate-200 font-bold cursor-pointer" title="Subtract 1 point">-</button>
-              <button type="button" onclick="s4AdjustScore(${i}, 1)" class="w-5 h-5 rounded bg-emerald-600/80 hover:bg-emerald-500 text-white font-bold cursor-pointer" title="Add 1 point">+</button>
+            <div class="inline-flex items-center gap-1 bg-slate-900/80 border border-white/15 rounded-none px-2 py-1 text-xs">
+              <span class="font-semibold text-slate-300">${name}:</span>
+              <span class="font-mono font-bold text-[#009FE3] min-w-[1.25rem] text-center">${s4State.scores[i]}</span>
+              <button type="button" onclick="s4AdjustScore(${i}, -1)" class="w-5 h-5 rounded-none bg-white/10 hover:bg-white/20 text-slate-200 font-semibold cursor-pointer" title="Subtract 1 point">-</button>
+              <button type="button" onclick="s4AdjustScore(${i}, 1)" class="w-5 h-5 rounded-none bg-emerald-700 hover:bg-emerald-600 text-white font-semibold cursor-pointer" title="Add 1 point">+</button>
             </div>
           `).join('')}
         </div>
@@ -328,21 +328,21 @@
       const headerHtml = `
         <header class="textured-surface bg-[#1e293b] border-b border-[#090d16] px-4 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div class="flex items-center gap-3">
-            <span class="px-2.5 py-1 rounded-md bg-[#ea580c] text-white font-mono text-xs font-black tracking-wider">IENAC26 • SESSION 4</span>
-            <span class="text-sm sm:text-base font-black text-white hidden sm:inline">UK vs. US Culture Quiz</span>
+            <span class="px-2.5 py-1 rounded-none bg-[#009FE3] text-white font-mono text-xs font-semibold tracking-wider">IENAC26 • SESSION 4</span>
+            <span class="text-sm sm:text-base font-bold text-white hidden sm:inline">UK vs. US Culture Quiz</span>
           </div>
 
           ${s4RenderScoreboardBar()}
 
           <div class="flex items-center gap-2">
             ${idx >= 0 && idx < total ? `
-              <button type="button" onclick="s4ToggleTimer()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-white/15 text-xs font-bold text-slate-200 cursor-pointer">
+              <button type="button" onclick="s4ToggleTimer()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-none bg-slate-900/80 hover:bg-slate-800 border border-white/15 text-xs font-semibold text-slate-200 cursor-pointer transition-colors">
                 <span>${s4State.timerRunning ? 'Stop' : '20s Timer'}</span>
-                <span id="s4-timer-badge" class="px-1.5 py-0.5 rounded font-mono text-[11px] font-black ${s4State.timerRunning ? 'bg-orange-500 text-white' : 'bg-white/10 text-slate-300'}">${s4State.timerSeconds}s</span>
+                <span id="s4-timer-badge" class="px-1.5 py-0.5 rounded-none font-mono text-[11px] font-bold ${s4State.timerRunning ? 'bg-[#009FE3] text-white' : 'bg-white/10 text-slate-300'}">${s4State.timerSeconds}s</span>
               </button>
             ` : ''}
-            <button type="button" onclick="s4ToggleFullscreen()" class="px-2.5 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-white/15 text-xs font-bold text-slate-200 cursor-pointer">Fullscreen</button>
-            <button type="button" onclick="closeSession4Quiz()" class="px-3 py-1.5 rounded-lg bg-rose-600/90 hover:bg-rose-500 text-white text-xs font-bold cursor-pointer">Exit (Esc)</button>
+            <button type="button" onclick="s4ToggleFullscreen()" class="px-2.5 py-1.5 rounded-none bg-slate-900/80 hover:bg-slate-800 border border-white/15 text-xs font-semibold text-slate-200 cursor-pointer transition-colors">Fullscreen</button>
+            <button type="button" onclick="closeSession4Quiz()" class="px-3 py-1.5 rounded-none bg-rose-700 hover:bg-rose-600 text-white text-xs font-semibold cursor-pointer transition-colors">Exit (Esc)</button>
           </div>
         </header>
       `;
@@ -352,26 +352,26 @@
         stage.innerHTML = `
           ${headerHtml}
           <div class="flex-1 flex items-center justify-center p-4 sm:p-8">
-            <div class="max-w-4xl w-full bg-[#1e293b] border border-white/15 rounded-lg overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2">
+            <div class="max-w-4xl w-full bg-[#1e293b] border border-white/15 rounded-none overflow-hidden grid grid-cols-1 md:grid-cols-2">
               <div class="p-6 sm:p-8 flex flex-col justify-between space-y-6">
                 <div class="space-y-3">
-                  <span class="inline-block px-2.5 py-1 rounded-md bg-orange-500/20 border border-orange-500/40 text-orange-300 font-mono text-xs font-bold uppercase">15-Question Classroom Quiz</span>
-                  <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight">British vs. American Culture Quiz</h2>
+                  <span class="inline-block px-2.5 py-1 rounded-none bg-[#009FE3]/20 border border-[#009FE3]/50 text-[#38bdf8] font-mono text-xs font-semibold uppercase">15-Question Classroom Quiz</span>
+                  <h2 class="text-2xl sm:text-3xl font-bold text-white leading-tight">British vs. American Culture Quiz</h2>
                   <p class="text-sm text-slate-300 leading-relaxed">
-                    Work in teams and choose the best answer (▲ A, ◆ B, ● C, or ■ D) for each question. Press <kbd class="px-1.5 py-0.5 bg-slate-900 rounded border border-white/20 font-mono text-xs">Space</kbd> to reveal the answer and <kbd class="px-1.5 py-0.5 bg-slate-900 rounded border border-white/20 font-mono text-xs">→</kbd> for the next slide.
+                    Work in teams and choose the best answer (▲ A, ◆ B, ● C, or ■ D) for each question. Press <kbd class="px-1.5 py-0.5 bg-slate-900 rounded-none border border-white/20 font-mono text-xs">Space</kbd> to reveal the answer and <kbd class="px-1.5 py-0.5 bg-slate-900 rounded-none border border-white/20 font-mono text-xs">→</kbd> for the next slide.
                   </p>
                 </div>
                 <div class="space-y-2 text-xs text-slate-300">
-                  <div class="p-2.5 rounded-lg bg-slate-900/70 border border-white/10"><strong>Round 1 (Q1–Q5):</strong> Everyday Life, Language &amp; Food</div>
-                  <div class="p-2.5 rounded-lg bg-slate-900/70 border border-white/10"><strong>Round 2 (Q6–Q10):</strong> Driving, Units, Geography &amp; Systems</div>
-                  <div class="p-2.5 rounded-lg bg-slate-900/70 border border-white/10"><strong>Round 3 (Q11–Q15):</strong> Communication, Etiquette &amp; Aviation</div>
+                  <div class="p-2.5 rounded-none bg-slate-900/70 border border-white/10"><strong>Round 1 (Q1–Q5):</strong> Everyday Life, Language &amp; Food</div>
+                  <div class="p-2.5 rounded-none bg-slate-900/70 border border-white/10"><strong>Round 2 (Q6–Q10):</strong> Driving, Units, Geography &amp; Systems</div>
+                  <div class="p-2.5 rounded-none bg-slate-900/70 border border-white/10"><strong>Round 3 (Q11–Q15):</strong> Communication, Etiquette &amp; Aviation</div>
                 </div>
-                <button type="button" onclick="s4GoToSlide(0)" class="w-full py-3 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] text-white font-black text-sm tracking-wide shadow-lg cursor-pointer transition-all">
+                <button type="button" onclick="s4GoToSlide(0)" class="w-full py-3 rounded-none bg-[#009FE3] hover:bg-[#0284c7] text-white font-semibold text-sm tracking-wide cursor-pointer transition-colors">
                   Start Quiz (Question 1) &rarr;
                 </button>
               </div>
               <div class="bg-slate-900 min-h-[260px]">
-                <img src="images/session4/s4_hero.jpg" alt="London and New York split" class="w-full h-full object-cover">
+                <img src="images/session4/s4_hero.jpg" alt="London and New York split" class="w-full h-full object-cover block">
               </div>
             </div>
           </div>
@@ -388,25 +388,25 @@
         stage.innerHTML = `
           ${headerHtml}
           <div class="flex-1 flex items-center justify-center p-4 sm:p-8">
-            <div class="max-w-2xl w-full bg-[#1e293b] border border-white/15 rounded-lg p-6 sm:p-8 text-center space-y-6 shadow-2xl">
+            <div class="max-w-2xl w-full bg-[#1e293b] border border-white/15 rounded-none p-6 sm:p-8 text-center space-y-6">
               <div class="space-y-2">
-                <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs font-bold uppercase">Quiz Complete</span>
-                <h2 class="text-3xl font-black text-white">Final Team Standings</h2>
+                <span class="inline-block px-3 py-1 rounded-none bg-emerald-700/30 border border-emerald-400/40 text-emerald-300 font-mono text-xs font-semibold uppercase">Quiz Complete</span>
+                <h2 class="text-3xl font-bold text-white">Final Team Standings</h2>
               </div>
               <div class="space-y-2.5 text-left">
                 ${ranked.map((t, rank) => `
-                  <div class="flex items-center justify-between p-4 rounded-xl ${rank === 0 ? 'bg-orange-500/20 border-2 border-orange-400' : 'bg-slate-900/70 border border-white/10'}">
+                  <div class="flex items-center justify-between p-4 rounded-none ${rank === 0 ? 'bg-[#009FE3]/20 border-2 border-[#009FE3]' : 'bg-slate-900/70 border border-white/10'}">
                     <div class="flex items-center gap-3">
-                      <span class="w-8 h-8 rounded-lg flex items-center justify-center font-mono font-black text-sm ${rank === 0 ? 'bg-orange-500 text-white' : 'bg-slate-800 text-slate-300'}">#${rank + 1}</span>
-                      <span class="font-black text-base text-white">${t.name}</span>
+                      <span class="w-8 h-8 rounded-none flex items-center justify-center font-mono font-bold text-sm ${rank === 0 ? 'bg-[#009FE3] text-white' : 'bg-slate-800 text-slate-300'}">#${rank + 1}</span>
+                      <span class="font-bold text-base text-white">${t.name}</span>
                     </div>
-                    <span class="font-mono font-black text-xl text-orange-400">${t.score} pts</span>
+                    <span class="font-mono font-bold text-xl text-[#38bdf8]">${t.score} pts</span>
                   </div>
                 `).join('')}
               </div>
               <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <button type="button" onclick="s4GoToSlide(-1)" class="px-5 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs cursor-pointer">Restart Quiz</button>
-                <button type="button" onclick="closeSession4Quiz()" class="px-5 py-2.5 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] text-white font-bold text-xs cursor-pointer">Return to Hub</button>
+                <button type="button" onclick="s4GoToSlide(-1)" class="px-5 py-2.5 rounded-none bg-slate-700 hover:bg-slate-600 text-white font-semibold text-xs cursor-pointer transition-colors">Restart Quiz</button>
+                <button type="button" onclick="closeSession4Quiz()" class="px-5 py-2.5 rounded-none bg-[#009FE3] hover:bg-[#0284c7] text-white font-semibold text-xs cursor-pointer transition-colors">Return to Hub</button>
               </div>
             </div>
           </div>
@@ -417,7 +417,7 @@
       // Question Slides (0..14)
       const q = SESSION4_QUIZ_QUESTIONS[idx];
       const slidePills = SESSION4_QUIZ_QUESTIONS.map((_, i) => `
-        <button type="button" onclick="s4GoToSlide(${i})" class="w-7 h-7 rounded-lg font-mono text-xs font-bold cursor-pointer transition-all ${i === idx ? 'bg-[#ea580c] text-white shadow-sm' : 'bg-slate-800 text-slate-400 hover:bg-slate-700 hover:text-white'}">${i + 1}</button>
+        <button type="button" onclick="s4GoToSlide(${i})" class="w-7 h-7 rounded-none font-mono text-xs font-semibold cursor-pointer transition-colors ${i === idx ? 'bg-[#009FE3] text-white' : 'bg-slate-800 text-slate-400 hover:bg-slate-700 hover:text-white'}">${i + 1}</button>
       `).join('');
 
       stage.innerHTML = `
@@ -427,19 +427,19 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
             <div class="lg:col-span-7 space-y-3">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-1 rounded-md bg-orange-500/20 border border-orange-500/40 text-orange-300 font-mono text-xs font-bold">${q.round}</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-white/10 text-slate-200 font-mono text-xs font-bold">Question ${idx + 1} of ${total}</span>
+                <span class="px-2.5 py-1 rounded-none bg-[#009FE3]/20 border border-[#009FE3]/40 text-[#38bdf8] font-mono text-xs font-semibold">${q.round}</span>
+                <span class="px-2.5 py-1 rounded-none bg-slate-800 border border-white/10 text-slate-200 font-mono text-xs font-semibold">Question ${idx + 1} of ${total}</span>
               </div>
-              <h2 class="text-xl sm:text-2xl lg:text-[26px] font-black text-white leading-snug">${q.question}</h2>
+              <h2 class="text-xl sm:text-2xl lg:text-[26px] font-bold text-white leading-snug">${q.question}</h2>
             </div>
             <div class="lg:col-span-5">
-              <div class="rounded-lg overflow-hidden border border-white/15 bg-slate-900 shadow-xl aspect-video">
-                <img src="${q.image}" alt="Question ${idx + 1} visual" class="w-full h-full object-cover">
+              <div class="rounded-none overflow-hidden border border-white/15 bg-slate-900 aspect-video">
+                <img src="${q.image}" alt="Question ${idx + 1} visual" class="w-full h-full object-cover block">
               </div>
             </div>
           </div>
 
-          <!-- 4 Kahoot-Style Answer Tiles -->
+          <!-- 4 Answer Tiles -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             ${q.options.map((opt, optIdx) => {
               const style = S4_TILE_STYLES[optIdx];
@@ -449,19 +449,19 @@
 
               if (s4State.revealed) {
                 if (isCorrect) {
-                  tileClass = 'bg-emerald-600 text-white border-2 border-white ring-4 ring-emerald-400/40 scale-[1.01]';
-                  badge = '<span class="ml-auto px-2 py-0.5 rounded bg-white text-emerald-800 font-mono text-[11px] font-black uppercase shrink-0">Correct</span>';
+                  tileClass = 'bg-emerald-700 text-white border-2 border-white';
+                  badge = '<span class="ml-auto px-2 py-0.5 rounded-none bg-white text-emerald-800 font-mono text-[11px] font-bold uppercase shrink-0">Correct</span>';
                 } else {
                   tileClass = 'bg-slate-800/70 text-slate-400 border border-white/10 opacity-50';
                 }
               }
 
               return `
-                <button type="button" onclick="s4RevealAnswer(${optIdx})" class="p-4 rounded-xl shadow-md transition-all text-left flex items-center gap-3.5 cursor-pointer ${tileClass}">
-                  <span class="w-10 h-10 rounded-lg bg-black/25 flex items-center justify-center font-black text-base shrink-0">${style.symbol}</span>
+                <button type="button" onclick="s4RevealAnswer(${optIdx})" class="p-4 rounded-none transition-colors text-left flex items-center gap-3.5 cursor-pointer ${tileClass}">
+                  <span class="w-10 h-10 rounded-none bg-black/25 flex items-center justify-center font-bold text-base shrink-0">${style.symbol}</span>
                   <div class="min-w-0 flex-1">
                     <div class="text-[10px] font-mono uppercase tracking-wider opacity-80">Option ${style.letter}</div>
-                    <div class="text-sm sm:text-base font-bold leading-snug">${opt}</div>
+                    <div class="text-sm sm:text-base font-semibold leading-snug">${opt}</div>
                   </div>
                   ${badge}
                 </button>
@@ -471,21 +471,21 @@
 
           <!-- Reveal Explanation Panel -->
           ${s4State.revealed ? `
-            <div class="p-4 rounded-xl bg-slate-800/90 border border-emerald-400/40 space-y-1.5 shadow-lg">
-              <div class="text-xs font-black uppercase tracking-wider text-emerald-400">Cultural Debrief</div>
+            <div class="p-4 rounded-none bg-slate-800/90 border border-emerald-400/40 space-y-1.5">
+              <div class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-400">Cultural Debrief</div>
               <p class="text-sm text-slate-100 leading-relaxed">${q.explanation}</p>
-              <p class="text-xs text-orange-300 font-semibold pt-0.5">Discussion: ${q.prompt}</p>
+              <p class="text-xs text-[#38bdf8] font-semibold pt-0.5">Discussion: ${q.prompt}</p>
             </div>
           ` : ''}
 
           <!-- Bottom Navigation Bar -->
           <div class="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2">
-              <button type="button" onclick="s4GoToSlide(${idx - 1})" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-white/15 text-xs font-bold text-white cursor-pointer">&larr; Previous</button>
-              <button type="button" onclick="s4RevealAnswer()" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black cursor-pointer">
-                ${s4State.revealed ? 'Answer Revealed ✓' : 'Reveal Answer (Space)'}
+              <button type="button" onclick="s4GoToSlide(${idx - 1})" class="px-4 py-2 rounded-none bg-slate-800 hover:bg-slate-700 border border-white/15 text-xs font-semibold text-white cursor-pointer transition-colors">&larr; Previous</button>
+              <button type="button" onclick="s4RevealAnswer()" class="px-4 py-2 rounded-none bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold cursor-pointer transition-colors">
+                ${s4State.revealed ? 'Answer Revealed' : 'Reveal Answer (Space)'}
               </button>
-              <button type="button" onclick="s4GoToSlide(${idx + 1})" class="px-4 py-2 rounded-lg bg-[#ea580c] hover:bg-[#c2410c] text-xs font-bold text-white cursor-pointer">
+              <button type="button" onclick="s4GoToSlide(${idx + 1})" class="px-4 py-2 rounded-none bg-[#009FE3] hover:bg-[#0284c7] text-xs font-semibold text-white cursor-pointer transition-colors">
                 ${idx === total - 1 ? 'Final Scoreboard →' : 'Next →'}
               </button>
             </div>

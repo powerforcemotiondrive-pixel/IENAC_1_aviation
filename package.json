@@ -1,6 +1,6 @@
 {
   "name": "ienac-1-aviation",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "ENAC IENAC26 First Year Aviation Issues Course Hub",
   "main": "index.html",
   "scripts": {
@@ -9,7 +9,11 @@
     "build": "node scripts/build-html.js && npx @tailwindcss/cli -i ./src/input.css -o ./output.css --minify",
     "pdf:s5": "node scripts/generate-s5-pdf.js",
     "qr:s5": "node scripts/generate-s5-qr.js",
-    "serve": "python3 -m http.server 8000"
+    "serve": "python3 -m http.server 8000",
+    "package:scorm": "node scripts/package-scorm.js",
+    "package:moodle": "node scripts/package-moodle.js",
+    "bug:check": "node scripts/bug-check.js",
+    "bug3": "node scripts/bug-check.js"
   },
   "repository": {
     "type": "git",

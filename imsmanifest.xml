@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="com.enac.ienac1.aviation" version="2.0.0"
+          xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+          xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+  <organizations default="IENAC_ORG">
+    <organization identifier="IENAC_ORG">
+      <title>IENAC First Year — Aviation Issues</title>
+      <item identifier="ITEM_WELCOME" identifierref="RESOURCE_1">
+        <title>00 Welcome</title>
+      </item>
+      <item identifier="ITEM_S4" identifierref="RESOURCE_1">
+        <title>04 UK vs. US Culture Quiz</title>
+      </item>
+      <item identifier="ITEM_S5" identifierref="RESOURCE_1">
+        <title>05 Future Aircraft Design</title>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="RESOURCE_1" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="index.html"/>
+      <file href="output.css"/>
+
+      <!-- Self-hosted IBM Plex Fonts -->
+      <file href="fonts/ibm-plex-mono-latin-400-normal.woff2"/>
+      <file href="fonts/ibm-plex-mono-latin-500-normal.woff2"/>
+      <file href="fonts/ibm-plex-mono-latin-600-normal.woff2"/>
+      <file href="fonts/ibm-plex-sans-latin-400-normal.woff2"/>
+      <file href="fonts/ibm-plex-sans-latin-500-normal.woff2"/>
+      <file href="fonts/ibm-plex-sans-latin-600-normal.woff2"/>
+      <file href="fonts/ibm-plex-sans-latin-700-normal.woff2"/>
+
+      <!-- Institutional & Course Images -->
+      <file href="images/enac_rf_logo.png"/>
+      <file href="images/enac_logo_white.png"/>
+      <file href="images/ienac26_badge.png"/>
+      <file href="images/aircraft_1_mit_dassault.jpg"/>
+      <file href="images/aircraft_2_northrop_grumman.jpg"/>
+      <file href="images/aircraft_3_boeing_sugar.jpg"/>
+      <file href="images/session5_pdf_qr.svg"/>
+
+      <!-- Session 4 Quiz Visuals -->
+      <file href="images/session4/s4_hero.jpg"/>
+      <file href="images/session4/q01_floors.jpg"/>
+      <file href="images/session4/q02_car.jpg"/>
+      <file href="images/session4/q03_chips.jpg"/>
+      <file href="images/session4/q04_boarding_pass.jpg"/>
+      <file href="images/session4/q05_pub_bar.jpg"/>
+      <file href="images/session4/q06_roundabout.jpg"/>
+      <file href="images/session4/q07_pints.jpg"/>
+      <file href="images/session4/q08_uk_map.jpg"/>
+      <file href="images/session4/q09_plugs.jpg"/>
+      <file href="images/session4/q10_school.jpg"/>
+      <file href="images/session4/q11_understatement.jpg"/>
+      <file href="images/session4/q12_greetings.jpg"/>
+      <file href="images/session4/q13_spelling.jpg"/>
+      <file href="images/session4/q14_airport.jpg"/>
+      <file href="images/session4/q15_sports.jpg"/>
+
+      <!-- Printable Worksheet PDF -->
+      <file href="docs/IENAC_1_Session_5_Future_Aircraft_Worksheet.pdf"/>
+    </resource>
+  </resources>
+</manifest>

@@ -17,6 +17,18 @@
   <title>IENAC First Year — Aviation Issues</title>
   <link rel="stylesheet" href="output.css">
   <style>
+    /* Subtle cockpit dot-matrix surface (Header & Footer Chassis Only) */
+    .textured-surface,
+    #deck-header {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0) !important;
+      background-size: 16px 16px !important;
+    }
+
+    button,
+    a[role="button"] {
+      background-image: none !important;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -34,82 +46,288 @@
     }
 
     @keyframes deckFadeIn {
-      from { opacity: 0.6; }
+      from { opacity: 0.5; }
       to { opacity: 1; }
     }
     .deck-card-fade {
-      animation: deckFadeIn 140ms ease-out forwards;
+      animation: deckFadeIn 160ms ease-out forwards;
     }
     @media (prefers-reduced-motion: reduce) {
       .deck-card-fade { animation: none !important; }
     }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Static Deck Geometry */
+    .moodle-deck-canvas {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+
+    .workspace-split {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 0%;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .sidebar-menu {
+      width: 100%;
+      background-color: #f1f5f9;
+      border-right: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .moodle-deck-canvas {
+        height: 690px;
+        min-height: 690px;
+        max-height: 690px;
+      }
+      .workspace-split {
+        flex-direction: row;
+        height: 100%;
+      }
+      .sidebar-menu {
+        width: 15rem;
+        height: 100%;
+        overflow-y: auto;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 10mm 12mm 10mm;
+      }
+
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        border-radius: 0 !important;
+      }
+
+      .no-print,
+      #deck-header,
+      #flight-deck-ribbon,
+      .sidebar-menu,
+      #deck-footer,
+      #modal-sticky-bar,
+      #deck-card-view,
+      button[onclick*="printLessonContent"] {
+        display: none !important;
+      }
+
+      html, body {
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        overflow: visible !important;
+        display: block !important;
+        font-size: 10pt !important;
+        line-height: 1.4 !important;
+      }
+
+      .moodle-deck-canvas,
+      .workspace-split,
+      .content-panel,
+      #deck-resource-modal,
+      #modal-body {
+        position: static !important;
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        overflow: visible !important;
+        transform: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-white text-slate-900 font-sans antialiased">
+<body class="min-h-screen flex items-center justify-center font-sans antialiased text-slate-900" style="background-color: #f1f5f9;">
 
-  <div id="deck-fullscreen-root" class="w-full min-h-screen flex flex-col rounded-none">
-    <!-- Single Full-Bleed Header Bar -->
-    <header id="deck-header" class="w-full bg-[#1e293b] text-white border-b border-[#0f172a] px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4 shrink-0 rounded-none">
-      <div class="flex items-center gap-3 min-w-0">
-        <h1 id="deck-main-title" class="text-base sm:text-lg font-semibold tracking-tight text-white truncate">IENAC First Year — Aviation Issues</h1>
-        <span class="font-mono text-xs uppercase tracking-wider text-slate-300 bg-white/10 px-2 py-0.5 rounded shrink-0">IENAC26</span>
+  <div id="deck-fullscreen-root" class="w-full sm:w-[96%] max-w-[1440px] mx-auto px-0 sm:px-4 py-0 sm:py-3 font-sans">
+    <!-- Main Deck Container -->
+    <div class="moodle-deck-canvas bg-white rounded-none border border-slate-300 shadow-sm flex flex-col overflow-hidden">
+
+      <!-- Top Header Bar -->
+      <header id="deck-header" class="textured-surface bg-[#374151] text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-[#1f2937] shrink-0 relative overflow-hidden font-sans rounded-none">
+        <div id="deck-header-info" class="flex items-center gap-3 min-w-0">
+          <a href="https://www.enac.fr/fr" target="_blank" rel="noopener noreferrer" class="bg-white px-2 py-1 rounded-none inline-flex items-center shrink-0" title="ENAC">
+            <img src="images/enac_rf_logo.png" alt="République Française • ENAC" class="h-7 sm:h-8 w-auto object-contain block">
+          </a>
+          <div class="border-l border-white/20 pl-3 flex items-center gap-3 min-w-0">
+            <h1 id="deck-main-title" class="text-base sm:text-lg font-semibold tracking-tight text-white font-sans truncate">IENAC First Year — Aviation Issues</h1>
+            <span id="deck-course-code" class="font-mono text-xs leading-tight uppercase tracking-wider text-slate-300 bg-white/10 border border-slate-500/40 px-2 py-0.5 rounded-none shrink-0">IENAC26</span>
+          </div>
+        </div>
+        <p id="deck-subtitle" class="font-mono text-xs text-slate-300 truncate">First Year &bull; Aviation Issues</p>
+      </header>
+
+      <!-- Navigation Ribbon -->
+      <nav id="flight-deck-ribbon" class="bg-[#1f2937] text-white px-2 sm:px-5 py-1.5 sm:py-2 border-b border-[#111827] flex items-center justify-between gap-2 sm:gap-3 shrink-0 z-10 overflow-x-auto no-scrollbar rounded-none">
+        <!-- Left: Track & Module Switchers grouped together -->
+        <div class="flex items-center gap-2.5 sm:gap-4 shrink-0 min-w-fit">
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mobile-hide">Track:</span>
+            <div class="inline-flex items-center gap-3" role="tablist" aria-label="Curriculum Track">
+              <button type="button" role="tab" aria-selected="true" onclick="goToPage(0)" class="px-1 py-1 rounded-none text-xs font-mono font-semibold border-b-2 border-[#009FE3] text-white cursor-pointer flex items-center gap-1.5 transition-colors">
+                <svg width="13" height="13" class="w-3.5 h-3.5 shrink-0 opacity-90" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+                <span>IENAC26</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0 border-l border-white/15 pl-2.5 sm:pl-4">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mobile-hide">Module:</span>
+            <div class="inline-flex items-center gap-3" role="tablist" aria-label="Course Module">
+              <button type="button" role="tab" aria-selected="true" onclick="goToPage(0)" class="px-1 py-1 rounded-none text-xs font-mono font-semibold border-b-2 border-[#009FE3] text-white cursor-pointer transition-colors">
+                Aviation Issues
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Program Hub Navigation Button -->
+        <div class="flex items-center justify-end shrink-0">
+          <a id="program-hub-btn"
+             href="https://e-campus.enac.fr"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none border border-slate-600/80 hover:border-[#009FE3] bg-white/5 hover:bg-white/10 font-mono text-[11px] font-semibold tracking-wider text-slate-200 hover:text-white transition-colors duration-200 whitespace-nowrap shrink-0 no-underline cursor-pointer"
+             title="Return to Program Hub (https://e-campus.enac.fr)">
+            <svg class="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="square" stroke-linejoin="miter" d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z"/></svg>
+            <span>Program Hub</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Workspace Body -->
+      <div class="flex-1 flex flex-col md:flex-row overflow-hidden workspace-split">
+        <!-- Left Sidebar Directory -->
+        <aside class="w-full md:w-60 bg-slate-100 border-b md:border-b-0 md:border-r border-slate-200 flex flex-col shrink-0 max-h-32 md:max-h-none overflow-y-auto overflow-x-hidden sidebar-menu">
+          <div class="px-3 py-2 text-[10px] font-mono uppercase tracking-wider text-slate-500 border-b border-slate-200 bg-slate-100">
+            Contents Menu
+          </div>
+          <nav id="deck-menu" class="py-1.5 flex flex-col" aria-label="Course Sessions">
+            <!-- Populated via script -->
+          </nav>
+        </aside>
+
+        <!-- Main Content Panel -->
+        <main class="flex-1 bg-white px-3 py-4 sm:p-6 overflow-y-auto content-panel">
+          <!-- Deck Landing / Briefing View -->
+          <div id="deck-card-view" class="space-y-4 sm:space-y-5 deck-card-fade">
+            <!-- Populated dynamically per session -->
+          </div>
+
+          <!-- Inline Resource Workspace (4-Tab Lesson Strip) -->
+          <div id="deck-resource-modal" class="hidden -mx-3 -mt-4 sm:-mx-6 sm:-mt-6 bg-white min-h-full flex flex-col">
+            <!-- Sticky White Editorial Sub-Bar -->
+            <div id="modal-sticky-bar" class="sticky -top-4 sm:-top-6 z-20 bg-white border-b border-slate-200 px-3 sm:px-6 pt-3">
+              <div class="flex items-center justify-between gap-3 pb-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <button type="button" onclick="closeResourceWorkspace()" class="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-[#009FE3] transition-colors cursor-pointer shrink-0">
+                    <span aria-hidden="true">&larr;</span>
+                    <span>Back</span>
+                  </button>
+                  <span class="text-slate-300 select-none">|</span>
+                  <span id="modal-tag" class="font-mono text-[11px] uppercase tracking-wider text-slate-500 truncate">SESSION</span>
+                </div>
+                <span class="font-mono text-[10px] text-slate-400 hidden sm:inline shrink-0">Esc to return</span>
+              </div>
+              <div class="flex items-center gap-3 sm:gap-5 overflow-x-auto no-scrollbar" role="tablist" aria-label="Lesson Workspace Tabs">
+                <button id="modal-tab-content" type="button" role="tab" onclick="switchResourceTab('content')" class="pb-2 text-xs font-semibold border-b-2 border-[#009FE3] text-slate-900 whitespace-nowrap cursor-pointer transition-colors">
+                  Lesson Content
+                </button>
+                <button id="modal-tab-vocab" type="button" role="tab" onclick="switchResourceTab('vocab')" class="pb-2 text-xs font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-900 whitespace-nowrap cursor-pointer transition-colors">
+                  Vocabulary
+                </button>
+                <button id="modal-tab-materials" type="button" role="tab" onclick="switchResourceTab('materials')" class="pb-2 text-xs font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-900 whitespace-nowrap cursor-pointer transition-colors">
+                  Additional Materials
+                </button>
+                <button id="modal-tab-criteria" type="button" role="tab" onclick="switchResourceTab('criteria')" class="pb-2 text-xs font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-900 whitespace-nowrap cursor-pointer transition-colors">
+                  Assessment Criteria
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline Workspace Body -->
+            <div id="modal-body" class="px-3 py-4 sm:p-6 bg-slate-50/50 flex-1 space-y-5">
+              <!-- Populated dynamically via renderResourceTab() -->
+            </div>
+          </div>
+        </main>
       </div>
 
-      <div class="flex items-center gap-3 shrink-0">
-        <button id="deck-fullscreen-btn" type="button" onclick="toggleDeckFullScreen()" class="px-2.5 py-1.5 rounded-md border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-medium text-slate-200 hover:text-white transition-colors cursor-pointer" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
-          <span id="deck-fs-label">Fullscreen</span>
-        </button>
-        <a href="https://www.enac.fr/fr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center shrink-0 focus:outline-none" title="Visit Official ENAC Website (https://www.enac.fr) ↗">
-          <img src="images/enac_logo_white.png" alt="ENAC" class="h-5 w-auto object-contain shrink-0 opacity-85 hover:opacity-100 transition-opacity cursor-pointer" height="20">
-        </a>
-      </div>
-    </header>
-
-    <!-- Full-Bleed Workspace Split -->
-    <div class="flex-1 flex flex-col md:flex-row w-full min-h-0">
-      <!-- Flat Left Sidebar -->
-      <aside class="w-full md:w-64 bg-slate-50 border-b md:border-b-0 md:border-r border-slate-200 flex flex-col shrink-0">
-        <div class="px-4 py-3 text-xs font-mono uppercase tracking-wider text-slate-500 border-b border-slate-200">
-          Contents
+      <!-- Bottom Status Footer -->
+      <footer id="deck-footer" class="textured-surface bg-[#1f2937] border-t border-[#111827] px-3.5 py-2 text-[11px] text-slate-300 flex justify-between items-center shrink-0 rounded-none">
+        <div class="flex items-center justify-start gap-2 min-w-0 sm:flex-1 shrink-0">
+          <span id="footer-status" class="font-mono text-xs text-slate-200 truncate mobile-hide">Ready</span>
         </div>
-        <nav id="deck-menu" class="py-2 flex flex-col" aria-label="Course Sessions">
-          <!-- Populated via script -->
-        </nav>
-      </aside>
 
-      <!-- Main Content Panel -->
-      <main class="flex-1 bg-white px-5 py-6 sm:px-10 sm:py-9 overflow-y-auto">
-        <div id="deck-card-view" class="max-w-6xl mx-auto space-y-6 deck-card-fade">
-          <!-- Populated dynamically per session -->
+        <div class="flex items-center justify-center shrink-0 px-2 mobile-hide">
+          <button id="deck-fullscreen-btn" type="button" onclick="toggleDeckFullScreen()" class="w-7 h-7 inline-flex items-center justify-center rounded-none bg-black/40 hover:bg-black/60 text-slate-300 hover:text-white border border-white/15 transition-colors duration-150 cursor-pointer select-none mobile-hide" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
+            <svg id="deck-fs-icon-expand" width="14" height="14" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+            <svg id="deck-fs-icon-compress" width="14" height="14" class="w-3.5 h-3.5 shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 4v4H4m0 0l5-5M16 4v4h4m0 0l-5-5M8 20v-4H4m0 0l5 5M16 20v-4h4m0 0l-5 5"/></svg>
+          </button>
         </div>
-      </main>
+
+        <div class="flex-1 flex items-center justify-end gap-2 sm:gap-3 min-w-0">
+          <span class="font-medium text-slate-300 sm:truncate">
+            <span class="mobile-hide">IENAC First Year • Aviation Issues • </span>
+            <span>Phil PARRIS <span class="text-slate-400 font-mono text-[10px]">(LH/LAN)</span></span>
+            <span class="text-slate-500">•</span>
+            <span class="font-mono text-slate-200 font-semibold bg-black/30 px-1.5 py-0.5 rounded-none border border-white/10 text-[10px]">IENAC26</span>
+            <span class="font-mono text-[#009FE3] font-semibold bg-black/40 px-1.5 py-0.5 rounded-none border border-white/10 text-[10px]">V2.0.0</span>
+          </span>
+          <a href="https://www.enac.fr/fr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center shrink-0 select-none focus:outline-none" title="Visit Official ENAC Website (https://www.enac.fr) ↗">
+            <img src="images/enac_logo_white.png" alt="ENAC" class="h-4.5 sm:h-5 w-auto object-contain shrink-0 opacity-80 hover:opacity-100 transition-opacity cursor-pointer" height="20">
+          </a>
+        </div>
+      </footer>
     </div>
-
-    <!-- Slim Full-Bleed Footer -->
-    <footer class="w-full bg-slate-50 border-t border-slate-200 px-4 sm:px-6 py-2.5 text-xs text-slate-500 flex items-center justify-between shrink-0">
-      <span class="font-mono text-xs">IENAC26 • First Year Aviation Issues</span>
-      <span>Phil PARRIS <span class="font-mono text-slate-400">(LH/LAN)</span></span>
-    </footer>
   </div>
 
   <!-- QR Code Lightbox Modal (for Classroom Projection) -->
   <div id="qr-lightbox-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="qr-lightbox-title" role="dialog" aria-modal="true">
     <div class="fixed inset-0 bg-slate-900/70" onclick="closeQrLightbox()"></div>
     <div class="min-h-full flex items-center justify-center p-4">
-      <div class="relative bg-white rounded-lg border border-slate-200 max-w-sm w-full p-6 text-center space-y-4">
+      <div class="relative bg-white rounded-none border border-slate-300 max-w-sm w-full p-6 text-center space-y-4">
         <div class="flex items-center justify-between border-b border-slate-200 pb-3">
           <h3 id="qr-lightbox-title" class="text-sm font-semibold tracking-tight text-slate-900">Download Session 5 Worksheet</h3>
-          <button type="button" onclick="closeQrLightbox()" class="text-slate-400 hover:text-slate-700 p-1 rounded cursor-pointer" aria-label="Close QR modal">
+          <button type="button" onclick="closeQrLightbox()" class="text-slate-400 hover:text-slate-700 p-1 rounded-none cursor-pointer" aria-label="Close QR modal">
             <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
-        <div class="bg-white p-3 rounded-md border border-slate-200 inline-block">
+        <div class="bg-white p-3 rounded-none border border-slate-200 inline-block">
           <img src="images/session5_pdf_qr.svg" alt="QR Code to download Session 5 Worksheet PDF" class="w-60 h-60 mx-auto">
         </div>
         <p class="text-xs text-slate-600 leading-relaxed">
           Scan with your phone camera to download the <strong>Session 5 Future Aircraft Worksheet (PDF)</strong> directly from GitHub.
         </p>
-        <a href="https://raw.githubusercontent.com/powerforcemotiondrive-pixel/IENAC_1_aviation/main/docs/IENAC_1_Session_5_Future_Aircraft_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2 rounded-md text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors">
+        <a href="https://raw.githubusercontent.com/powerforcemotiondrive-pixel/IENAC_1_aviation/main/docs/IENAC_1_Session_5_Future_Aircraft_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors">
           <span>Open Direct GitHub PDF Link</span>
           <span aria-hidden="true">&rarr;</span>
         </a>
@@ -117,7 +335,74 @@
     </div>
   </div>
 
-  <!-- Session 4: Full-Screen Kahoot-Style Quiz Presenter Modal -->
+  <!-- Centered Pop-Up Modal: Session Overview & Group Speaking Task -->
+  <div id="session-overview-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="overview-modal-title" role="dialog" aria-modal="true">
+    <div class="fixed inset-0 bg-slate-900/60" onclick="closeSessionOverviewModal()"></div>
+    <div class="min-h-full flex items-center justify-center p-3 sm:p-5 text-center">
+      <div class="relative w-full max-w-2xl bg-white rounded-none text-left overflow-hidden border border-slate-300 flex flex-col max-h-[85vh]">
+        <header class="px-4 py-3.5 sm:px-5 sm:py-4 bg-[#1f2937] text-white flex items-center justify-between border-b border-slate-800 shrink-0">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-none flex items-center justify-center font-bold text-xs text-white bg-[#009FE3] shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-none bg-white/10 text-slate-200 font-semibold">IENAC26</span>
+                <span id="overview-modal-session-num" class="text-[10px] font-mono text-slate-300 shrink-0">SESSION</span>
+              </div>
+              <h3 id="overview-modal-title" class="text-sm sm:text-base font-bold text-white tracking-tight truncate mt-0.5">Overview &amp; Speaking Task</h3>
+            </div>
+          </div>
+          <button type="button" onclick="closeSessionOverviewModal()" class="text-slate-400 hover:text-white bg-white/5 hover:bg-white/15 p-1.5 sm:p-2 rounded-none transition-colors cursor-pointer shrink-0 ml-2" aria-label="Close dialog">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </header>
+        <div id="overview-modal-body" class="p-4 sm:p-5 space-y-4 text-xs sm:text-sm text-slate-800 bg-slate-50 overflow-y-auto">
+          <!-- Populated dynamically -->
+        </div>
+        <footer class="px-4 py-2.5 sm:px-5 sm:py-3 bg-white border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 shrink-0">
+          <span class="text-[11px] font-mono text-slate-400">ENAC IENAC26 • Spoken Communicative Practice</span>
+          <button type="button" onclick="closeSessionOverviewModal()" class="px-3.5 py-1.5 rounded-none bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 font-semibold text-xs transition-colors cursor-pointer">
+            Close
+          </button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- Centered Pop-Up Modal: Vocabulary Activities (10 Classroom Games) -->
+  <div id="vocab-activities-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="vocab-modal-title" role="dialog" aria-modal="true">
+    <div class="fixed inset-0 bg-slate-900/60" onclick="closeVocabActivitiesModal()"></div>
+    <div class="min-h-full flex items-center justify-center p-3 sm:p-5 text-center">
+      <div class="relative w-full max-w-2xl bg-white rounded-none text-left overflow-hidden border border-slate-300 flex flex-col max-h-[85vh]">
+        <header class="px-4 py-3.5 sm:px-5 sm:py-4 bg-[#1f2937] text-white flex items-center justify-between border-b border-slate-800 shrink-0">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-none flex items-center justify-center font-bold text-xs text-white bg-[#009FE3] shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-slate-300">CLASSROOM VOCABULARY PRACTICE</div>
+              <h3 id="vocab-modal-title" class="text-sm sm:text-base font-bold text-white tracking-tight truncate mt-0.5">10 Student-Led Vocabulary Activities</h3>
+            </div>
+          </div>
+          <button type="button" onclick="closeVocabActivitiesModal()" class="text-slate-400 hover:text-white bg-white/5 hover:bg-white/15 p-1.5 sm:p-2 rounded-none transition-colors cursor-pointer shrink-0 ml-2" aria-label="Close dialog">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </header>
+        <div id="vocab-modal-body" class="p-4 sm:p-5 space-y-2.5 text-xs sm:text-sm text-slate-800 bg-slate-50 overflow-y-auto">
+          <!-- Populated dynamically -->
+        </div>
+        <footer class="px-4 py-2.5 sm:px-5 sm:py-3 bg-white border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 shrink-0">
+          <span class="text-[11px] font-mono text-slate-400">Pick one quick 5–10 min activity to recycle session vocabulary</span>
+          <button type="button" onclick="closeVocabActivitiesModal()" class="px-3.5 py-1.5 rounded-none bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 font-semibold text-xs transition-colors cursor-pointer">
+            Close
+          </button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- Session 4: Full-Screen Quiz Presenter Modal -->
   <div id="s4-quiz-modal" class="fixed inset-0 z-50 hidden bg-[#0f172a] text-white flex flex-col overflow-hidden" role="dialog" aria-modal="true" aria-label="Session 4 UK vs US Culture Quiz">
     <div id="s4-quiz-stage" class="flex-1 flex flex-col min-h-0 overflow-y-auto"></div>
   </div>
@@ -167,6 +452,20 @@
         kicker: "SESSION 04",
         title: "British vs. American Culture Quiz",
         description: "An interactive 15-question classroom quiz comparing British and American culture across everyday life, driving and measurement systems, and professional communication in aviation.",
+        image: "images/session4/s4_hero.jpg",
+        imageAlt: "London and New York split",
+        focus: "Cross-cultural awareness & aviation English varieties (UK vs. US)",
+        targetLevel: "B1+ / B2",
+        duration: "120 Minutes",
+        speakingTask: "Work in teams of 3–5 to debate each cultural question, justify your answer before the reveal, and discuss the debrief prompt on aviation communication.",
+        vocab: [
+          ["ground floor / 1st floor", "/ɡraʊnd flɔː/", "UK street level = ground floor; US street level = 1st floor"],
+          ["boot / trunk", "/buːt/ • /trʌŋk/", "Luggage compartment at the back of a car (UK boot, US trunk)"],
+          ["queue / line", "/kjuː/ • /laɪn/", "People waiting in order at an airport check-in or gate"],
+          ["return / round-trip", "/rɪˈtɜːn/", "A flight ticket covering both outbound and inbound journeys"],
+          ["understatement", "/ˌʌndəˈsteɪtmənt/", "Polite British hedging (e.g. 'a very brave idea' = risky)"],
+          ["tyre / tire", "/ˈtaɪə/", "Standard UK vs. US spelling on aircraft landing gear manuals"]
+        ],
         isSession4: true
       },
       {
@@ -175,17 +474,112 @@
         menuTitle: "Future Aircraft Design",
         kicker: "SESSION 05",
         title: "Future Aircraft Design Simulation",
-        description: "Three aerospace design teams (MIT / Dassault, Northrop-Grumman, and Boeing) present competing 2035 commercial aircraft concepts to the NASA Selection Team. Open the class content for team briefings, vocabulary, and NASA decision criteria, or download the worksheet.",
+        description: "Three aerospace design teams (MIT / Dassault, Northrop-Grumman, and Boeing) present competing 2035 commercial aircraft concepts to the NASA Selection Team. Open the resources for team briefings, vocabulary, and NASA decision criteria.",
+        image: "images/aircraft_2_northrop_grumman.jpg",
+        imageAlt: "Concept aircraft",
+        focus: "Technical pitching, trade-off negotiation & environmental targets (2035)",
+        targetLevel: "B1+ / B2",
+        duration: "120 Minutes",
+        speakingTask: "Prepare a 2-minute team pitch for the NASA Selection Panel, defend your aircraft's trade-offs against the 2035 targets, and respond to panel questions.",
+        vocab: [
+          ["design", "/dɪˈzaɪn/", "Detailed plan for the construction of an aircraft"],
+          ["to achieve a goal", "/əˈtʃiːv/", "To succeed in reaching a target or specification"],
+          ["requirements", "/rɪˈkwaɪəmənts/", "List of specifications or performance characteristics"],
+          ["target", "/ˈtɑːɡɪt/", "Specific performance result — e.g. environmental target"],
+          ["aisle", "/aɪl/", "Corridor in an aircraft cabin where passengers walk"],
+          ["thrust", "/θrʌst/", "Force provided by the engine pushing the aircraft forward"],
+          ["drag", "/dræɡ/", "Force that slows an aircraft in flight due to air resistance"],
+          ["compressor", "/kəmˈpresə/", "Main component of a jet engine that pressurises intake air"],
+          ["wingspan", "/ˈwɪŋspæn/", "Distance from one wingtip to the other"],
+          ["hybrid", "/ˈhaɪbrɪd/", "Using two different power sources (e.g. electric + jet fuel)"]
+        ],
         isSession5: true
       }
     ];
 
+    const CONTINUOUS_ASSESSMENT_CRITERIA = [
+      {
+        title: "Fluency",
+        ipa: "/ˈfluː.ən.si/",
+        summary: "Speak smoothly at a natural pace without long hesitations or restarting sentences.",
+        tip: "Use natural fillers ('let's look at...', 'the main point is...') while organising your next idea."
+      },
+      {
+        title: "Pronunciation",
+        ipa: "/prəˌnʌn.siˈeɪ.ʃən/",
+        summary: "Clear articulation of key aviation terms, word stress, and intelligible rhythm.",
+        tip: "Watch silent letters and tricky aviation words such as aisle, hybrid, gear, and fuel."
+      },
+      {
+        title: "Vocabulary Range",
+        ipa: "/vəˈkæb.jə.lər.i/",
+        summary: "Accurate use of session-specific aviation, engineering, and operational terms.",
+        tip: "Upgrade vague words ('thing', 'good') to exact terms ('fuselage', 'thrust', 'trade-off')."
+      },
+      {
+        title: "Grammar Control",
+        ipa: "/ˈɡræm.ə/",
+        summary: "Consistent tense choice, modals for proposals/risk, and clean comparisons.",
+        tip: "Use clear comparatives ('70% quieter than...', 'burns less fuel') when defending designs."
+      },
+      {
+        title: "Interaction",
+        ipa: "/ˌɪn.tərˈæk.ʃən/",
+        summary: "Active listening, turn-taking, and direct responses to questions from peers or the panel.",
+        tip: "Acknowledge the question first ('Good question — on the battery weight...') before answering."
+      },
+      {
+        title: "Comprehension",
+        ipa: "/ˌkɒm.prɪˈhen.ʃən/",
+        summary: "Understanding briefing sheets, partner arguments, and follow-up questions accurately.",
+        tip: "Confirm numbers and constraints aloud if a team's figure sounds unclear."
+      },
+      {
+        title: "Task Achievement",
+        ipa: "/tɑːsk əˈtʃiːv.mənt/",
+        summary: "Covering every required point of the briefing or quiz debrief within the time limit.",
+        tip: "Keep pitches structured: problem, key specs, strengths, and honest trade-offs."
+      },
+      {
+        title: "Persuasion & Register",
+        ipa: "/pəˈsweɪ.ʒən/",
+        summary: "Natural B1/B2 professional tone suitable for briefings, panels, and team discussions.",
+        tip: "Sound engaged and conversational — avoid reading word-for-word from notes."
+      },
+      {
+        title: "Cohesion & Signposting",
+        ipa: "/kəʊˈhiː.ʒən/",
+        summary: "Logical flow using clear signposts ('firstly', 'on the other hand', 'to sum up').",
+        tip: "Signal transitions clearly so your audience can follow technical comparisons."
+      },
+      {
+        title: "Active Participation",
+        ipa: "/pɑːˌtɪs.ɪˈpeɪ.ʃən/",
+        summary: "Consistent engagement in pair prep, team discussions, and class-wide debriefs.",
+        tip: "Volunteer examples, challenge claims politely, and help keep your group moving."
+      }
+    ];
+
+    const VOCAB_ACTIVITIES = [
+      { name: "01 • 60-Second Taboo", desc: "Explain a session term to your partner without saying the word itself or any root word." },
+      { name: "02 • Whiteboard Sketch Relay", desc: "One student draws the concept (e.g. double-bubble fuselage, folding wing) while the team guesses the exact English term." },
+      { name: "03 • Odd One Out", desc: "Groups pick 4 terms from the list and challenge another group to spot which word doesn't fit and explain why." },
+      { name: "04 • Pronunciation Ping-Pong", desc: "Pairs test each other on tricky words (aisle, hybrid, tyre, queue) and mark the stressed syllable." },
+      { name: "05 • UK vs. US Speed Switch", desc: "Call out a British term and race to give the American equivalent — and use it in an aviation sentence." },
+      { name: "06 • 3-Word Mini Pitch", desc: "Build a 20-second spoken pitch that naturally includes three random vocabulary items from the table." },
+      { name: "07 • Definition Bluff", desc: "Read one real definition and one invented definition for a technical word; the opposing team votes on which is real." },
+      { name: "08 • Back-to-the-Board", desc: "One team member sits facing away from the screen while teammates give clues to guess the projected term." },
+      { name: "09 • Spec Sheet Audit", desc: "Find which vocabulary items link directly to Noise, NO2, Fuel Burn, or Runway Length." },
+      { name: "10 • Exit Ticket Sentence", desc: "Before leaving, each pair shares one natural spoken sentence using a new term from today's lesson." }
+    ];
+
     let currentIndex = 0;
+    let activeResourceTab = 'content';
 
     function renderVocabRows(items) {
       return items.map(([term, def]) => `
         <tr class="border-b border-slate-100 last:border-b-0">
-          <td class="py-1.5 px-3 font-bold text-slate-900 w-1/3 align-top bg-slate-50/70">${term}</td>
+          <td class="py-1.5 px-3 font-semibold text-slate-900 w-1/3 align-top bg-slate-50/70">${term}</td>
           <td class="py-1.5 px-3 text-slate-700 align-top">${def}</td>
         </tr>
       `).join('');
@@ -193,13 +587,13 @@
 
     function renderNasaObjectivesBox(compact = false) {
       return `
-        <div class="p-4 rounded-md bg-orange-50/70 border border-orange-200 space-y-2">
-          <h4 class="text-xs font-black uppercase tracking-wider text-orange-800">NASA's Objectives &amp; 2035 Decision Criteria</h4>
+        <div class="p-4 rounded-none bg-sky-50 border border-sky-200 border-l-2 border-l-[#009FE3] space-y-2">
+          <h4 class="text-xs font-mono font-semibold uppercase tracking-wider text-[#0284c7]">NASA's Objectives &amp; 2035 Decision Criteria</h4>
           <ol class="list-decimal pl-5 text-xs sm:text-sm text-slate-800 space-y-1.5">
             <li><strong>Make a "greener" aircraft</strong> — reach specific targets for reducing pollution and congestion:
               <ul class="list-disc pl-5 mt-1 space-y-1 text-xs text-slate-700">
                 <li><strong>Noise reduction:</strong> 71 decibels less than today's ICAO standards <em>(Goal: reduce noise pollution for people who live near airports)</em></li>
-                <li><strong>Nitrogen Dioxide (NO₂) emissions:</strong> 75% less than today's ICAO standards <em>(Goal: improve air quality around airports)</em></li>
+                <li><strong>Nitrogen Dioxide (NO2) emissions:</strong> 75% less than today's ICAO standards <em>(Goal: improve air quality around airports)</em></li>
                 <li><strong>Fuel burn target:</strong> 70% less than today's A320/B737 <em>(Goal: reduce greenhouse gases and the cost of air travel)</em></li>
                 <li><strong>Traffic optimization:</strong> Must be able to take off and land on a 5,000-foot runway, to allow more use of small to medium-sized airports <em>(Goal: reduce air traffic congestion and delays)</em></li>
               </ul>
@@ -216,60 +610,60 @@
       return `
         <div class="space-y-5">
           <!-- 3-Aircraft Concept Gallery -->
-          <div class="bg-white border border-slate-200 rounded-md p-4 space-y-3 ">
-            <div class="flex items-center justify-between">
-              <h4 class="text-xs font-black uppercase tracking-wider text-slate-600">Concept Aircraft Gallery</h4>
-              <span class="text-[11px] text-slate-500">Click a team tab below to view its briefing</span>
+          <div class="bg-white border border-slate-200 rounded-none p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-600">Concept Aircraft Gallery</h4>
+              <span class="text-[11px] font-mono text-slate-500">Click a team card or tab below to view its briefing</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <button type="button" onclick="switchRoleTab('team1')" class="text-left rounded-md border border-slate-200 overflow-hidden bg-slate-50 hover:border-orange-400 transition-all cursor-pointer group">
-                <img src="images/aircraft_1_mit_dassault.jpg" alt="1) MIT / Dassault Double Bubble" class="w-full h-32 object-cover group-hover:scale-105 transition-transform duration-300">
+              <button type="button" onclick="switchRoleTab('team1')" class="text-left rounded-none border border-slate-200 overflow-hidden bg-slate-50 hover:border-[#009FE3] transition-colors cursor-pointer">
+                <img src="images/aircraft_1_mit_dassault.jpg" alt="1) MIT / Dassault Double Bubble" class="w-full h-32 object-cover block">
                 <div class="p-2.5 border-t border-slate-200 bg-white">
-                  <div class="text-xs font-black text-slate-900">1) MIT / Dassault</div>
+                  <div class="text-xs font-bold text-slate-900">1) MIT / Dassault</div>
                   <div class="text-[11px] text-slate-500">Double-bubble D-series</div>
                 </div>
               </button>
-              <button type="button" onclick="switchRoleTab('team2')" class="text-left rounded-md border border-slate-200 overflow-hidden bg-slate-50 hover:border-orange-400 transition-all cursor-pointer group">
-                <img src="images/aircraft_2_northrop_grumman.jpg" alt="2) Northrop Grumman SELECT" class="w-full h-32 object-cover group-hover:scale-105 transition-transform duration-300">
+              <button type="button" onclick="switchRoleTab('team2')" class="text-left rounded-none border border-slate-200 overflow-hidden bg-slate-50 hover:border-[#009FE3] transition-colors cursor-pointer">
+                <img src="images/aircraft_2_northrop_grumman.jpg" alt="2) Northrop Grumman SELECT" class="w-full h-32 object-cover block">
                 <div class="p-2.5 border-t border-slate-200 bg-white">
-                  <div class="text-xs font-black text-slate-900">2) Northrop Grumman</div>
+                  <div class="text-xs font-bold text-slate-900">2) Northrop Grumman</div>
                   <div class="text-[11px] text-slate-500">NG Silent Bird (SELECT)</div>
                 </div>
               </button>
-              <button type="button" onclick="switchRoleTab('team3')" class="text-left rounded-md border border-slate-200 overflow-hidden bg-slate-50 hover:border-orange-400 transition-all cursor-pointer group">
-                <img src="images/aircraft_3_boeing_sugar.jpg" alt="3) Boeing SUGAR Volt" class="w-full h-32 object-cover group-hover:scale-105 transition-transform duration-300">
+              <button type="button" onclick="switchRoleTab('team3')" class="text-left rounded-none border border-slate-200 overflow-hidden bg-slate-50 hover:border-[#009FE3] transition-colors cursor-pointer">
+                <img src="images/aircraft_3_boeing_sugar.jpg" alt="3) Boeing SUGAR Volt" class="w-full h-32 object-cover block">
                 <div class="p-2.5 border-t border-slate-200 bg-white">
-                  <div class="text-xs font-black text-slate-900">3) Boeing</div>
+                  <div class="text-xs font-bold text-slate-900">3) Boeing</div>
                   <div class="text-[11px] text-slate-500">SUGAR Volt Hybrid</div>
                 </div>
               </button>
             </div>
           </div>
 
-          <!-- Role Switcher Tabs -->
-          <div class="bg-white border border-slate-200 rounded-md overflow-hidden ">
-            <div class="bg-slate-900 px-3 py-2.5 flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Simulation Role Sheets">
-              <button type="button" data-role="nasa" onclick="switchRoleTab('nasa')" class="role-tab-btn px-3 py-1.5 rounded-md text-xs font-bold bg-[#ea580c] text-white cursor-pointer transition-all">NASA Team</button>
-              <button type="button" data-role="team1" onclick="switchRoleTab('team1')" class="role-tab-btn px-3 py-1.5 rounded-md text-xs font-bold text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer transition-all">Team 1: MIT / Dassault</button>
-              <button type="button" data-role="team2" onclick="switchRoleTab('team2')" class="role-tab-btn px-3 py-1.5 rounded-md text-xs font-bold text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer transition-all">Team 2: Northrop-Grumman</button>
-              <button type="button" data-role="team3" onclick="switchRoleTab('team3')" class="role-tab-btn px-3 py-1.5 rounded-md text-xs font-bold text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer transition-all">Team 3: Boeing SUGAR Volt</button>
+          <!-- Role Switcher Tabs (Clean V2 Underline Strip) -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="bg-slate-50 border-b border-slate-200 px-3 sm:px-5 pt-2.5 flex flex-wrap items-center gap-4" role="tablist" aria-label="Simulation Role Sheets">
+              <button type="button" data-role="nasa" onclick="switchRoleTab('nasa')" class="role-tab-btn pb-2 rounded-none text-xs font-semibold border-b-2 border-[#009FE3] text-slate-900 cursor-pointer transition-colors">NASA Team</button>
+              <button type="button" data-role="team1" onclick="switchRoleTab('team1')" class="role-tab-btn pb-2 rounded-none text-xs font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-900 cursor-pointer transition-colors">Team 1: MIT / Dassault</button>
+              <button type="button" data-role="team2" onclick="switchRoleTab('team2')" class="role-tab-btn pb-2 rounded-none text-xs font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-900 cursor-pointer transition-colors">Team 2: Northrop-Grumman</button>
+              <button type="button" data-role="team3" onclick="switchRoleTab('team3')" class="role-tab-btn pb-2 rounded-none text-xs font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-900 cursor-pointer transition-colors">Team 3: Boeing SUGAR Volt</button>
             </div>
 
             <!-- NASA TEAM PANE -->
             <div id="role-pane-nasa" class="role-pane p-4 sm:p-5 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
-                <h4 class="text-base font-black text-slate-900">NASA Team — Selection Panel</h4>
-                <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">Prep: 10–15 minutes</span>
+                <h4 class="text-base font-bold text-slate-900">NASA Team — Selection Panel</h4>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-200">Prep: 10–15 minutes</span>
               </div>
 
-              <div class="p-3.5 rounded-md bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-1.5">
+              <div class="p-3.5 rounded-none bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-1.5">
                 <p><strong>Your role:</strong> Choose one of the aircraft designs. In evaluating the teams' designs, you will have to try to reconcile different considerations.</p>
                 <p><strong>During preparation:</strong> Carefully read the decision criteria and meeting agenda below, and decide who among your team will lead the different parts of the meeting (ask questions, lead the meeting, and maintain order).</p>
               </div>
 
               <div>
-                <h5 class="text-xs font-black uppercase tracking-wider text-slate-600 mb-2">Vocabulary</h5>
-                <div class="border border-slate-200 rounded-md overflow-hidden text-xs">
+                <h5 class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-600 mb-2">Vocabulary</h5>
+                <div class="border border-slate-200 rounded-none overflow-hidden text-xs">
                   <table class="w-full border-collapse">
                     <tbody>
                       ${renderVocabRows([
@@ -287,14 +681,14 @@
 
               ${renderNasaObjectivesBox(false)}
 
-              <div class="p-3.5 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1">
-                <p class="font-bold text-slate-900">Make sure you ask the teams what their target dates are for ground and flight testing (safe to fly by 2035).</p>
+              <div class="p-3.5 rounded-none bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1">
+                <p class="font-semibold text-slate-900">Make sure you ask the teams what their target dates are for ground and flight testing (safe to fly by 2035).</p>
                 <p>No single aircraft will have all these characteristics, so you will have to decide which of the three criteria (1 — environmental protection; 2 — development of new technologies; 3 — limiting risk of delays and thus cost) is most important to you.</p>
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="p-4 rounded-md border border-slate-200 bg-white space-y-2">
-                  <h5 class="text-xs font-black uppercase tracking-wider text-slate-700">Agenda for the Meeting</h5>
+                <div class="p-4 rounded-none border border-slate-200 bg-white space-y-2">
+                  <h5 class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-700">Agenda for the Meeting</h5>
                   <ol class="list-[upper-roman] pl-5 text-xs text-slate-700 space-y-1.5">
                     <li>Introduce yourselves and the three teams, explain the purpose of the meeting and how it will be conducted, including the rules.</li>
                     <li>Each team has <strong>two to three minutes</strong> to present its design. You may ask questions during this stage, but there is no interaction between the teams at this point.</li>
@@ -303,8 +697,8 @@
                     <li><strong>Conclusion:</strong> Announce which project you have decided to fund and why.</li>
                   </ol>
                 </div>
-                <div class="p-4 rounded-md border border-orange-200 bg-orange-50/50 space-y-2">
-                  <h5 class="text-xs font-black uppercase tracking-wider text-orange-800">Meeting Rules</h5>
+                <div class="p-4 rounded-none border border-amber-200 bg-amber-50 space-y-2">
+                  <h5 class="text-xs font-mono font-semibold uppercase tracking-wider text-amber-800">Meeting Rules</h5>
                   <ol class="list-decimal pl-5 text-xs text-slate-800 space-y-1.5">
                     <li>Design team members <strong>cannot interrupt each other</strong>.</li>
                     <li>Design team members <strong>must ask permission from NASA</strong> to speak or ask a question.</li>
@@ -316,13 +710,13 @@
             <!-- TEAM 1 PANE -->
             <div id="role-pane-team1" class="role-pane p-4 sm:p-5 space-y-4 hidden">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
-                <h4 class="text-base font-black text-slate-900">Team 1: Dassault &amp; MIT "Double Bubble" Design</h4>
-                <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">Prep: 15–20 min • Pitch: 2 min</span>
+                <h4 class="text-base font-bold text-slate-900">Team 1: Dassault &amp; MIT "Double Bubble" Design</h4>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-200">Prep: 15–20 min • Pitch: 2 min</span>
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
                 <div class="md:col-span-2 space-y-3">
-                  <div class="p-3.5 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1">
+                  <div class="p-3.5 rounded-none bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1">
                     <p><strong>During preparation (15–20 minutes):</strong></p>
                     <ul class="list-disc pl-5 space-y-1">
                       <li>Read about NASA's requirements and objectives and your design. Talk with your partner to make sure you both understand everything.</li>
@@ -330,23 +724,23 @@
                     </ul>
                   </div>
 
-                  <div class="p-3.5 rounded-md bg-white border border-slate-200 space-y-2">
-                    <h5 class="text-xs font-black uppercase tracking-wider text-slate-700">Design &amp; Technologies</h5>
+                  <div class="p-3.5 rounded-none bg-white border border-slate-200 space-y-2">
+                    <h5 class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-700">Design &amp; Technologies</h5>
                     <ul class="list-disc pl-5 text-xs text-slate-700 space-y-1.5">
                       <li><strong>Three engines positioned on the tail:</strong> take in slower-moving air present in the wake of the fuselage, giving the same thrust as wing-mounted engines while using less fuel.</li>
                       <li><strong>Extra-wide fuselage:</strong> resembles two cylinders placed side-by-side, allowing <strong>two aisles</strong> in the cabin for faster boarding and disembarking. Less time at the gate saves time and fuel: the aircraft can fly more slowly and burn less fuel without changing total travel time.</li>
                     </ul>
                   </div>
 
-                  <div class="p-3 rounded-md bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                  <div class="p-3 rounded-none bg-emerald-50 border border-emerald-200 text-xs text-emerald-700">
                     <strong>Testing calendar:</strong> Prototype aircraft estimated ready for <strong>ground tests in 2025</strong>.
                   </div>
                 </div>
 
-                <div class="rounded-md border border-slate-200 overflow-hidden bg-slate-50">
-                  <img src="images/aircraft_1_mit_dassault.jpg" alt="Double-bubble D-series" class="w-full h-36 object-cover">
+                <div class="rounded-none border border-slate-200 overflow-hidden bg-slate-50">
+                  <img src="images/aircraft_1_mit_dassault.jpg" alt="Double-bubble D-series" class="w-full h-36 object-cover block">
                   <div class="p-3 space-y-1.5 text-xs bg-white border-t border-slate-200">
-                    <div class="font-black text-slate-900">Double-bubble D-series</div>
+                    <div class="font-bold text-slate-900">Double-bubble D-series</div>
                     <div><strong>Noise reduction:</strong> 60 dB</div>
                     <div><strong>Nitrogen Oxide:</strong> 85% reduction</div>
                     <div><strong>Fuel Burn:</strong> 75% reduction</div>
@@ -356,15 +750,15 @@
               </div>
 
               <div>
-                <h5 class="text-xs font-black uppercase tracking-wider text-slate-600 mb-2">Vocabulary</h5>
-                <div class="border border-slate-200 rounded-md overflow-hidden text-xs">
+                <h5 class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-600 mb-2">Vocabulary</h5>
+                <div class="border border-slate-200 rounded-none overflow-hidden text-xs">
                   <table class="w-full border-collapse">
                     <tbody>
                       ${renderVocabRows([
                         ["design", "detailed plan for the construction of an aircraft"],
                         ["to reach / to achieve a goal", "to succeed in doing something that you set as an objective"],
                         ["a delay", "something that makes a flight late"],
-                        ["Greenhouse gases", "Gases like CO₂ that cause global warming"],
+                        ["Greenhouse gases", "Gases like CO2 that cause global warming"],
                         ["NO2 (Nitrogen dioxide)", "gas produced by aircraft and automobile engines"],
                         ["requirements", "list of specifications or performance characteristics"],
                         ["target", "<em>cible</em> — can be for a gun or missile; here a specific performance result — environmental target"],
@@ -383,13 +777,13 @@
             <!-- TEAM 2 PANE -->
             <div id="role-pane-team2" class="role-pane p-4 sm:p-5 space-y-4 hidden">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
-                <h4 class="text-base font-black text-slate-900">Team 2: Northrop-Grumman SELECT Design</h4>
-                <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">Prep: 15–20 min • Pitch: 2 min</span>
+                <h4 class="text-base font-bold text-slate-900">Team 2: Northrop-Grumman SELECT Design</h4>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-200">Prep: 15–20 min • Pitch: 2 min</span>
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
                 <div class="md:col-span-2 space-y-3">
-                  <div class="p-3.5 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1">
+                  <div class="p-3.5 rounded-none bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1">
                     <p><strong>During preparation (15–20 minutes):</strong></p>
                     <ul class="list-disc pl-5 space-y-1">
                       <li>Read about NASA's requirements and objectives and your design. Talk with your partner to make sure you both understand everything.</li>
@@ -397,25 +791,25 @@
                     </ul>
                   </div>
 
-                  <div class="p-3.5 rounded-md bg-white border border-slate-200 space-y-2">
-                    <h5 class="text-xs font-black uppercase tracking-wider text-slate-700">Technologies</h5>
+                  <div class="p-3.5 rounded-none bg-white border border-slate-200 space-y-2">
+                    <h5 class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-700">Technologies</h5>
                     <ul class="list-disc pl-5 text-xs text-slate-700 space-y-1.5">
-                      <li><strong>Ultra-efficient engine compressor:</strong> needs less air, reducing noise and fuel burn; 3× quieter and more efficient than a current 737 engine. Future versions could use <strong>100% biofuel</strong>.</li>
+                      <li><strong>Ultra-efficient engine compressor:</strong> needs less air, reducing noise and fuel burn; 3x quieter and more efficient than a current 737 engine. Future versions could use <strong>100% biofuel</strong>.</li>
                       <li><strong>Ultra-smooth wing surface:</strong> made with advanced materials, greatly reduces drag (thus noise and fuel burn).</li>
                       <li><strong>Advanced materials inside engine:</strong> used to construct the inside surface of the engine — reduces noise.</li>
                       <li><strong>Landing gear fairing:</strong> plate covering the front of the landing gear, making it more aerodynamic and reducing noise and fuel burn on takeoff and landing when gear is down.</li>
                     </ul>
                   </div>
 
-                  <div class="p-3 rounded-md bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                  <div class="p-3 rounded-none bg-emerald-50 border border-emerald-200 text-xs text-emerald-700">
                     <strong>Testing schedule:</strong> Ready for <strong>flight-testing in near-operational conditions by 2030</strong>. Pushes existing technologies further, so technology will be ready quickly.
                   </div>
                 </div>
 
-                <div class="rounded-md border border-slate-200 overflow-hidden bg-slate-50">
-                  <img src="images/aircraft_2_northrop_grumman.jpg" alt="NG silent bird" class="w-full h-36 object-cover">
+                <div class="rounded-none border border-slate-200 overflow-hidden bg-slate-50">
+                  <img src="images/aircraft_2_northrop_grumman.jpg" alt="NG silent bird" class="w-full h-36 object-cover block">
                   <div class="p-3 space-y-1.5 text-xs bg-white border-t border-slate-200">
-                    <div class="font-black text-slate-900">NG Silent Bird</div>
+                    <div class="font-bold text-slate-900">NG Silent Bird</div>
                     <div><strong>Noise reduction:</strong> 70 dB</div>
                     <div><strong>Nitrogen Oxide:</strong> 75% reduction</div>
                     <div><strong>Fuel Burn:</strong> 64% reduction</div>
@@ -425,15 +819,15 @@
               </div>
 
               <div>
-                <h5 class="text-xs font-black uppercase tracking-wider text-slate-600 mb-2">Vocabulary</h5>
-                <div class="border border-slate-200 rounded-md overflow-hidden text-xs">
+                <h5 class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-600 mb-2">Vocabulary</h5>
+                <div class="border border-slate-200 rounded-none overflow-hidden text-xs">
                   <table class="w-full border-collapse">
                     <tbody>
                       ${renderVocabRows([
                         ["design", "detailed plan for the construction of an aircraft"],
                         ["to reach / to achieve a goal", "to succeed in doing something that you set as an objective"],
                         ["a delay", "something that makes a flight late"],
-                        ["Greenhouse gases", "Gases like CO₂ that cause global warming"],
+                        ["Greenhouse gases", "Gases like CO2 that cause global warming"],
                         ["NO2 (Nitrogen dioxide)", "gas produced by aircraft and automobile engines"],
                         ["requirements", "list of specifications or performance characteristics"],
                         ["target", "<em>cible</em> — can be for a gun or missile; here a specific performance result — environmental target"],
@@ -453,13 +847,13 @@
             <!-- TEAM 3 PANE -->
             <div id="role-pane-team3" class="role-pane p-4 sm:p-5 space-y-4 hidden">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
-                <h4 class="text-base font-black text-slate-900">Team 3: Boeing SUGAR Volt Design</h4>
-                <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">Prep: 10–15 min • Pitch: 2 min</span>
+                <h4 class="text-base font-bold text-slate-900">Team 3: Boeing SUGAR Volt Design</h4>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-200">Prep: 10–15 min • Pitch: 2 min</span>
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
                 <div class="md:col-span-2 space-y-3">
-                  <div class="p-3.5 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1">
+                  <div class="p-3.5 rounded-none bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1">
                     <p><strong>During preparation (10–15 minutes):</strong></p>
                     <ul class="list-disc pl-5 space-y-1">
                       <li>Read about NASA's requirements and objectives and your design. Talk with your partner to make sure you both understand everything.</li>
@@ -467,8 +861,8 @@
                     </ul>
                   </div>
 
-                  <div class="p-3.5 rounded-md bg-white border border-slate-200 space-y-2">
-                    <h5 class="text-xs font-black uppercase tracking-wider text-slate-700">Principal Means of Reaching Targets</h5>
+                  <div class="p-3.5 rounded-none bg-white border border-slate-200 space-y-2">
+                    <h5 class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-700">Principal Means of Reaching Targets</h5>
                     <ul class="list-disc pl-5 text-xs text-slate-700 space-y-1.5">
                       <li><strong>Hybrid engine system (4 engines):</strong> Two electric engines used for the majority of the flight (batteries charged at the airport before flight) + two traditional jet engines for take-off and landing.</li>
                       <li><strong>Longer wingspan, narrower wings:</strong> provide more lift and reduce fuel burn.</li>
@@ -476,16 +870,16 @@
                     </ul>
                   </div>
 
-                  <div class="p-3 rounded-md bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1">
+                  <div class="p-3 rounded-none bg-amber-50 border border-amber-200 text-xs text-amber-800 space-y-1">
                     <div><strong>Possible problem with electric power:</strong> Electric aircraft engines would need very light and powerful batteries, expected to exist by 2030.</div>
                     <div><strong>Test calendar:</strong> Design estimated ready for <strong>ground tests by 2025</strong>.</div>
                   </div>
                 </div>
 
-                <div class="rounded-md border border-slate-200 overflow-hidden bg-slate-50">
-                  <img src="images/aircraft_3_boeing_sugar.jpg" alt="Boeing SUGAR Volt" class="w-full h-36 object-cover">
+                <div class="rounded-none border border-slate-200 overflow-hidden bg-slate-50">
+                  <img src="images/aircraft_3_boeing_sugar.jpg" alt="Boeing SUGAR Volt" class="w-full h-36 object-cover block">
                   <div class="p-3 space-y-1.5 text-xs bg-white border-t border-slate-200">
-                    <div class="font-black text-slate-900">Boeing SUGAR Volt</div>
+                    <div class="font-bold text-slate-900">Boeing SUGAR Volt</div>
                     <div><strong>Noise reduction:</strong> 40 dB</div>
                     <div><strong>Nitrogen Oxide:</strong> 81% reduction</div>
                     <div><strong>Fuel Burn:</strong> 90% reduction</div>
@@ -495,15 +889,15 @@
               </div>
 
               <div>
-                <h5 class="text-xs font-black uppercase tracking-wider text-slate-600 mb-2">Vocabulary</h5>
-                <div class="border border-slate-200 rounded-md overflow-hidden text-xs">
+                <h5 class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-600 mb-2">Vocabulary</h5>
+                <div class="border border-slate-200 rounded-none overflow-hidden text-xs">
                   <table class="w-full border-collapse">
                     <tbody>
                       ${renderVocabRows([
                         ["design", "detailed plan for the construction of an aircraft"],
                         ["to reach / to achieve a goal", "to succeed in doing something that you set as an objective"],
                         ["a delay", "something that makes a flight late"],
-                        ["Greenhouse gases", "Gases like CO₂ that cause global warming"],
+                        ["Greenhouse gases", "Gases like CO2 that cause global warming"],
                         ["NO2 (Nitrogen dioxide)", "gas produced by aircraft and automobile engines"],
                         ["requirements", "list of specifications or performance characteristics"],
                         ["target", "<em>cible</em> — can be for a gun or missile; here a specific performance result — environmental target"],
@@ -522,58 +916,58 @@
           </div>
 
           <!-- Revealable Comparison Matrix for Debrief -->
-          <div class="bg-white border border-slate-200 rounded-md p-4 space-y-3 ">
+          <div class="bg-white border border-slate-200 rounded-none p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h4 class="text-xs font-black uppercase tracking-wider text-slate-700">NASA Decision Debrief — Specs Comparison</h4>
+                <h4 class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-700">NASA Decision Debrief — Specs Comparison</h4>
                 <p class="text-[11px] text-slate-500">Reveal after presentations to compare all three proposals against NASA's 2035 targets.</p>
               </div>
-              <button type="button" onclick="toggleSpecComparison()" class="px-3 py-1.5 rounded-md text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer transition-all">
+              <button type="button" onclick="toggleSpecComparison()" class="px-3 py-1.5 rounded-none text-xs font-semibold bg-[#009FE3] hover:bg-[#0284c7] text-white cursor-pointer transition-colors">
                 Toggle Comparison Matrix
               </button>
             </div>
             <div id="s5-comparison-matrix" class="hidden overflow-x-auto">
               <table class="w-full text-xs border-collapse border border-slate-200">
                 <thead>
-                  <tr class="bg-slate-900 text-white">
-                    <th class="p-2 text-left border border-slate-700">Criterion</th>
-                    <th class="p-2 text-left border border-slate-700">NASA Target</th>
-                    <th class="p-2 text-left border border-slate-700">1) MIT / Dassault</th>
-                    <th class="p-2 text-left border border-slate-700">2) Northrop-Grumman</th>
-                    <th class="p-2 text-left border border-slate-700">3) Boeing SUGAR Volt</th>
+                  <tr class="bg-sky-50 text-slate-900 border-b border-slate-200">
+                    <th class="p-2 text-left border border-slate-200 font-mono uppercase text-[11px]">Criterion</th>
+                    <th class="p-2 text-left border border-slate-200 font-mono uppercase text-[11px]">NASA Target</th>
+                    <th class="p-2 text-left border border-slate-200 font-mono uppercase text-[11px]">1) MIT / Dassault</th>
+                    <th class="p-2 text-left border border-slate-200 font-mono uppercase text-[11px]">2) Northrop-Grumman</th>
+                    <th class="p-2 text-left border border-slate-200 font-mono uppercase text-[11px]">3) Boeing SUGAR Volt</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr class="border-b border-slate-200">
-                    <td class="p-2 font-bold bg-slate-50">Noise Reduction</td>
+                    <td class="p-2 font-semibold bg-slate-50">Noise Reduction</td>
                     <td class="p-2 font-semibold">71 dB</td>
                     <td class="p-2">60 dB</td>
                     <td class="p-2 text-emerald-700 font-semibold">70 dB</td>
                     <td class="p-2">40 dB</td>
                   </tr>
                   <tr class="border-b border-slate-200">
-                    <td class="p-2 font-bold bg-slate-50">NO₂ Reduction</td>
+                    <td class="p-2 font-semibold bg-slate-50">NO2 Reduction</td>
                     <td class="p-2 font-semibold">75%</td>
                     <td class="p-2 text-emerald-700 font-semibold">85%</td>
                     <td class="p-2 text-emerald-700 font-semibold">75%</td>
                     <td class="p-2 text-emerald-700 font-semibold">81%</td>
                   </tr>
                   <tr class="border-b border-slate-200">
-                    <td class="p-2 font-bold bg-slate-50">Fuel Burn Reduction</td>
+                    <td class="p-2 font-semibold bg-slate-50">Fuel Burn Reduction</td>
                     <td class="p-2 font-semibold">70%</td>
                     <td class="p-2 text-emerald-700 font-semibold">75%</td>
                     <td class="p-2">64%</td>
                     <td class="p-2 text-emerald-700 font-semibold">90%</td>
                   </tr>
                   <tr class="border-b border-slate-200">
-                    <td class="p-2 font-bold bg-slate-50">Runway / Field Length</td>
+                    <td class="p-2 font-semibold bg-slate-50">Runway / Field Length</td>
                     <td class="p-2 font-semibold">5,000 ft</td>
                     <td class="p-2 text-emerald-700 font-semibold">5,000 ft</td>
                     <td class="p-2 text-emerald-700 font-semibold">5,000 ft</td>
                     <td class="p-2">5,200 ft</td>
                   </tr>
                   <tr>
-                    <td class="p-2 font-bold bg-slate-50">Testing Timeline</td>
+                    <td class="p-2 font-semibold bg-slate-50">Testing Timeline</td>
                     <td class="p-2 font-semibold">Flight-ready 2035</td>
                     <td class="p-2">Ground tests 2025</td>
                     <td class="p-2">Flight tests 2030</td>
@@ -804,10 +1198,10 @@
     ];
 
     const S4_TILE_STYLES = [
-      { letter: "A", symbol: "▲", bg: "bg-rose-600 hover:bg-rose-500 border-rose-400/50" },
-      { letter: "B", symbol: "◆", bg: "bg-blue-600 hover:bg-blue-500 border-blue-400/50" },
-      { letter: "C", symbol: "●", bg: "bg-amber-500 hover:bg-amber-400 border-amber-300/50" },
-      { letter: "D", symbol: "■", bg: "bg-emerald-600 hover:bg-emerald-500 border-emerald-400/50" }
+      { letter: "A", symbol: "▲", bg: "bg-rose-700 hover:bg-rose-600 border-rose-400/50" },
+      { letter: "B", symbol: "◆", bg: "bg-[#009FE3] hover:bg-[#0284c7] border-sky-300/50" },
+      { letter: "C", symbol: "●", bg: "bg-amber-600 hover:bg-amber-500 border-amber-300/50" },
+      { letter: "D", symbol: "■", bg: "bg-emerald-700 hover:bg-emerald-600 border-emerald-400/50" }
     ];
 
     const s4State = {
@@ -847,7 +1241,7 @@
         if (badge) {
           badge.textContent = `${s4State.timerSeconds}s`;
           if (s4State.timerSeconds <= 5) {
-            badge.className = 'px-2.5 py-1 rounded-lg font-mono text-xs font-black bg-rose-600 text-white animate-pulse';
+            badge.className = 'px-2.5 py-1 rounded-none font-mono text-xs font-bold bg-rose-700 text-white';
           }
         } else {
           renderS4QuizStage();
@@ -895,11 +1289,11 @@
       return `
         <div class="flex flex-wrap items-center gap-1.5">
           ${names.map((name, i) => `
-            <div class="inline-flex items-center gap-1 bg-slate-900/80 border border-white/15 rounded-lg px-2 py-1 text-xs">
-              <span class="font-bold text-slate-300">${name}:</span>
-              <span class="font-mono font-black text-orange-400 min-w-[1.25rem] text-center">${s4State.scores[i]}</span>
-              <button type="button" onclick="s4AdjustScore(${i}, -1)" class="w-5 h-5 rounded bg-white/10 hover:bg-white/20 text-slate-200 font-bold cursor-pointer" title="Subtract 1 point">-</button>
-              <button type="button" onclick="s4AdjustScore(${i}, 1)" class="w-5 h-5 rounded bg-emerald-600/80 hover:bg-emerald-500 text-white font-bold cursor-pointer" title="Add 1 point">+</button>
+            <div class="inline-flex items-center gap-1 bg-slate-900/80 border border-white/15 rounded-none px-2 py-1 text-xs">
+              <span class="font-semibold text-slate-300">${name}:</span>
+              <span class="font-mono font-bold text-[#009FE3] min-w-[1.25rem] text-center">${s4State.scores[i]}</span>
+              <button type="button" onclick="s4AdjustScore(${i}, -1)" class="w-5 h-5 rounded-none bg-white/10 hover:bg-white/20 text-slate-200 font-semibold cursor-pointer" title="Subtract 1 point">-</button>
+              <button type="button" onclick="s4AdjustScore(${i}, 1)" class="w-5 h-5 rounded-none bg-emerald-700 hover:bg-emerald-600 text-white font-semibold cursor-pointer" title="Add 1 point">+</button>
             </div>
           `).join('')}
         </div>
@@ -917,21 +1311,21 @@
       const headerHtml = `
         <header class="textured-surface bg-[#1e293b] border-b border-[#090d16] px-4 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div class="flex items-center gap-3">
-            <span class="px-2.5 py-1 rounded-md bg-[#ea580c] text-white font-mono text-xs font-black tracking-wider">IENAC26 • SESSION 4</span>
-            <span class="text-sm sm:text-base font-black text-white hidden sm:inline">UK vs. US Culture Quiz</span>
+            <span class="px-2.5 py-1 rounded-none bg-[#009FE3] text-white font-mono text-xs font-semibold tracking-wider">IENAC26 • SESSION 4</span>
+            <span class="text-sm sm:text-base font-bold text-white hidden sm:inline">UK vs. US Culture Quiz</span>
           </div>
 
           ${s4RenderScoreboardBar()}
 
           <div class="flex items-center gap-2">
             ${idx >= 0 && idx < total ? `
-              <button type="button" onclick="s4ToggleTimer()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-white/15 text-xs font-bold text-slate-200 cursor-pointer">
+              <button type="button" onclick="s4ToggleTimer()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-none bg-slate-900/80 hover:bg-slate-800 border border-white/15 text-xs font-semibold text-slate-200 cursor-pointer transition-colors">
                 <span>${s4State.timerRunning ? 'Stop' : '20s Timer'}</span>
-                <span id="s4-timer-badge" class="px-1.5 py-0.5 rounded font-mono text-[11px] font-black ${s4State.timerRunning ? 'bg-orange-500 text-white' : 'bg-white/10 text-slate-300'}">${s4State.timerSeconds}s</span>
+                <span id="s4-timer-badge" class="px-1.5 py-0.5 rounded-none font-mono text-[11px] font-bold ${s4State.timerRunning ? 'bg-[#009FE3] text-white' : 'bg-white/10 text-slate-300'}">${s4State.timerSeconds}s</span>
               </button>
             ` : ''}
-            <button type="button" onclick="s4ToggleFullscreen()" class="px-2.5 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-white/15 text-xs font-bold text-slate-200 cursor-pointer">Fullscreen</button>
-            <button type="button" onclick="closeSession4Quiz()" class="px-3 py-1.5 rounded-lg bg-rose-600/90 hover:bg-rose-500 text-white text-xs font-bold cursor-pointer">Exit (Esc)</button>
+            <button type="button" onclick="s4ToggleFullscreen()" class="px-2.5 py-1.5 rounded-none bg-slate-900/80 hover:bg-slate-800 border border-white/15 text-xs font-semibold text-slate-200 cursor-pointer transition-colors">Fullscreen</button>
+            <button type="button" onclick="closeSession4Quiz()" class="px-3 py-1.5 rounded-none bg-rose-700 hover:bg-rose-600 text-white text-xs font-semibold cursor-pointer transition-colors">Exit (Esc)</button>
           </div>
         </header>
       `;
@@ -941,26 +1335,26 @@
         stage.innerHTML = `
           ${headerHtml}
           <div class="flex-1 flex items-center justify-center p-4 sm:p-8">
-            <div class="max-w-4xl w-full bg-[#1e293b] border border-white/15 rounded-lg overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2">
+            <div class="max-w-4xl w-full bg-[#1e293b] border border-white/15 rounded-none overflow-hidden grid grid-cols-1 md:grid-cols-2">
               <div class="p-6 sm:p-8 flex flex-col justify-between space-y-6">
                 <div class="space-y-3">
-                  <span class="inline-block px-2.5 py-1 rounded-md bg-orange-500/20 border border-orange-500/40 text-orange-300 font-mono text-xs font-bold uppercase">15-Question Classroom Quiz</span>
-                  <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight">British vs. American Culture Quiz</h2>
+                  <span class="inline-block px-2.5 py-1 rounded-none bg-[#009FE3]/20 border border-[#009FE3]/50 text-[#38bdf8] font-mono text-xs font-semibold uppercase">15-Question Classroom Quiz</span>
+                  <h2 class="text-2xl sm:text-3xl font-bold text-white leading-tight">British vs. American Culture Quiz</h2>
                   <p class="text-sm text-slate-300 leading-relaxed">
-                    Work in teams and choose the best answer (▲ A, ◆ B, ● C, or ■ D) for each question. Press <kbd class="px-1.5 py-0.5 bg-slate-900 rounded border border-white/20 font-mono text-xs">Space</kbd> to reveal the answer and <kbd class="px-1.5 py-0.5 bg-slate-900 rounded border border-white/20 font-mono text-xs">→</kbd> for the next slide.
+                    Work in teams and choose the best answer (▲ A, ◆ B, ● C, or ■ D) for each question. Press <kbd class="px-1.5 py-0.5 bg-slate-900 rounded-none border border-white/20 font-mono text-xs">Space</kbd> to reveal the answer and <kbd class="px-1.5 py-0.5 bg-slate-900 rounded-none border border-white/20 font-mono text-xs">→</kbd> for the next slide.
                   </p>
                 </div>
                 <div class="space-y-2 text-xs text-slate-300">
-                  <div class="p-2.5 rounded-lg bg-slate-900/70 border border-white/10"><strong>Round 1 (Q1–Q5):</strong> Everyday Life, Language &amp; Food</div>
-                  <div class="p-2.5 rounded-lg bg-slate-900/70 border border-white/10"><strong>Round 2 (Q6–Q10):</strong> Driving, Units, Geography &amp; Systems</div>
-                  <div class="p-2.5 rounded-lg bg-slate-900/70 border border-white/10"><strong>Round 3 (Q11–Q15):</strong> Communication, Etiquette &amp; Aviation</div>
+                  <div class="p-2.5 rounded-none bg-slate-900/70 border border-white/10"><strong>Round 1 (Q1–Q5):</strong> Everyday Life, Language &amp; Food</div>
+                  <div class="p-2.5 rounded-none bg-slate-900/70 border border-white/10"><strong>Round 2 (Q6–Q10):</strong> Driving, Units, Geography &amp; Systems</div>
+                  <div class="p-2.5 rounded-none bg-slate-900/70 border border-white/10"><strong>Round 3 (Q11–Q15):</strong> Communication, Etiquette &amp; Aviation</div>
                 </div>
-                <button type="button" onclick="s4GoToSlide(0)" class="w-full py-3 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] text-white font-black text-sm tracking-wide shadow-lg cursor-pointer transition-all">
+                <button type="button" onclick="s4GoToSlide(0)" class="w-full py-3 rounded-none bg-[#009FE3] hover:bg-[#0284c7] text-white font-semibold text-sm tracking-wide cursor-pointer transition-colors">
                   Start Quiz (Question 1) &rarr;
                 </button>
               </div>
               <div class="bg-slate-900 min-h-[260px]">
-                <img src="images/session4/s4_hero.jpg" alt="London and New York split" class="w-full h-full object-cover">
+                <img src="images/session4/s4_hero.jpg" alt="London and New York split" class="w-full h-full object-cover block">
               </div>
             </div>
           </div>
@@ -977,25 +1371,25 @@
         stage.innerHTML = `
           ${headerHtml}
           <div class="flex-1 flex items-center justify-center p-4 sm:p-8">
-            <div class="max-w-2xl w-full bg-[#1e293b] border border-white/15 rounded-lg p-6 sm:p-8 text-center space-y-6 shadow-2xl">
+            <div class="max-w-2xl w-full bg-[#1e293b] border border-white/15 rounded-none p-6 sm:p-8 text-center space-y-6">
               <div class="space-y-2">
-                <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono text-xs font-bold uppercase">Quiz Complete</span>
-                <h2 class="text-3xl font-black text-white">Final Team Standings</h2>
+                <span class="inline-block px-3 py-1 rounded-none bg-emerald-700/30 border border-emerald-400/40 text-emerald-300 font-mono text-xs font-semibold uppercase">Quiz Complete</span>
+                <h2 class="text-3xl font-bold text-white">Final Team Standings</h2>
               </div>
               <div class="space-y-2.5 text-left">
                 ${ranked.map((t, rank) => `
-                  <div class="flex items-center justify-between p-4 rounded-xl ${rank === 0 ? 'bg-orange-500/20 border-2 border-orange-400' : 'bg-slate-900/70 border border-white/10'}">
+                  <div class="flex items-center justify-between p-4 rounded-none ${rank === 0 ? 'bg-[#009FE3]/20 border-2 border-[#009FE3]' : 'bg-slate-900/70 border border-white/10'}">
                     <div class="flex items-center gap-3">
-                      <span class="w-8 h-8 rounded-lg flex items-center justify-center font-mono font-black text-sm ${rank === 0 ? 'bg-orange-500 text-white' : 'bg-slate-800 text-slate-300'}">#${rank + 1}</span>
-                      <span class="font-black text-base text-white">${t.name}</span>
+                      <span class="w-8 h-8 rounded-none flex items-center justify-center font-mono font-bold text-sm ${rank === 0 ? 'bg-[#009FE3] text-white' : 'bg-slate-800 text-slate-300'}">#${rank + 1}</span>
+                      <span class="font-bold text-base text-white">${t.name}</span>
                     </div>
-                    <span class="font-mono font-black text-xl text-orange-400">${t.score} pts</span>
+                    <span class="font-mono font-bold text-xl text-[#38bdf8]">${t.score} pts</span>
                   </div>
                 `).join('')}
               </div>
               <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <button type="button" onclick="s4GoToSlide(-1)" class="px-5 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs cursor-pointer">Restart Quiz</button>
-                <button type="button" onclick="closeSession4Quiz()" class="px-5 py-2.5 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] text-white font-bold text-xs cursor-pointer">Return to Hub</button>
+                <button type="button" onclick="s4GoToSlide(-1)" class="px-5 py-2.5 rounded-none bg-slate-700 hover:bg-slate-600 text-white font-semibold text-xs cursor-pointer transition-colors">Restart Quiz</button>
+                <button type="button" onclick="closeSession4Quiz()" class="px-5 py-2.5 rounded-none bg-[#009FE3] hover:bg-[#0284c7] text-white font-semibold text-xs cursor-pointer transition-colors">Return to Hub</button>
               </div>
             </div>
           </div>
@@ -1006,7 +1400,7 @@
       // Question Slides (0..14)
       const q = SESSION4_QUIZ_QUESTIONS[idx];
       const slidePills = SESSION4_QUIZ_QUESTIONS.map((_, i) => `
-        <button type="button" onclick="s4GoToSlide(${i})" class="w-7 h-7 rounded-lg font-mono text-xs font-bold cursor-pointer transition-all ${i === idx ? 'bg-[#ea580c] text-white shadow-sm' : 'bg-slate-800 text-slate-400 hover:bg-slate-700 hover:text-white'}">${i + 1}</button>
+        <button type="button" onclick="s4GoToSlide(${i})" class="w-7 h-7 rounded-none font-mono text-xs font-semibold cursor-pointer transition-colors ${i === idx ? 'bg-[#009FE3] text-white' : 'bg-slate-800 text-slate-400 hover:bg-slate-700 hover:text-white'}">${i + 1}</button>
       `).join('');
 
       stage.innerHTML = `
@@ -1016,19 +1410,19 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
             <div class="lg:col-span-7 space-y-3">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-1 rounded-md bg-orange-500/20 border border-orange-500/40 text-orange-300 font-mono text-xs font-bold">${q.round}</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-white/10 text-slate-200 font-mono text-xs font-bold">Question ${idx + 1} of ${total}</span>
+                <span class="px-2.5 py-1 rounded-none bg-[#009FE3]/20 border border-[#009FE3]/40 text-[#38bdf8] font-mono text-xs font-semibold">${q.round}</span>
+                <span class="px-2.5 py-1 rounded-none bg-slate-800 border border-white/10 text-slate-200 font-mono text-xs font-semibold">Question ${idx + 1} of ${total}</span>
               </div>
-              <h2 class="text-xl sm:text-2xl lg:text-[26px] font-black text-white leading-snug">${q.question}</h2>
+              <h2 class="text-xl sm:text-2xl lg:text-[26px] font-bold text-white leading-snug">${q.question}</h2>
             </div>
             <div class="lg:col-span-5">
-              <div class="rounded-lg overflow-hidden border border-white/15 bg-slate-900 shadow-xl aspect-video">
-                <img src="${q.image}" alt="Question ${idx + 1} visual" class="w-full h-full object-cover">
+              <div class="rounded-none overflow-hidden border border-white/15 bg-slate-900 aspect-video">
+                <img src="${q.image}" alt="Question ${idx + 1} visual" class="w-full h-full object-cover block">
               </div>
             </div>
           </div>
 
-          <!-- 4 Kahoot-Style Answer Tiles -->
+          <!-- 4 Answer Tiles -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             ${q.options.map((opt, optIdx) => {
               const style = S4_TILE_STYLES[optIdx];
@@ -1038,19 +1432,19 @@
 
               if (s4State.revealed) {
                 if (isCorrect) {
-                  tileClass = 'bg-emerald-600 text-white border-2 border-white ring-4 ring-emerald-400/40 scale-[1.01]';
-                  badge = '<span class="ml-auto px-2 py-0.5 rounded bg-white text-emerald-800 font-mono text-[11px] font-black uppercase shrink-0">Correct</span>';
+                  tileClass = 'bg-emerald-700 text-white border-2 border-white';
+                  badge = '<span class="ml-auto px-2 py-0.5 rounded-none bg-white text-emerald-800 font-mono text-[11px] font-bold uppercase shrink-0">Correct</span>';
                 } else {
                   tileClass = 'bg-slate-800/70 text-slate-400 border border-white/10 opacity-50';
                 }
               }
 
               return `
-                <button type="button" onclick="s4RevealAnswer(${optIdx})" class="p-4 rounded-xl shadow-md transition-all text-left flex items-center gap-3.5 cursor-pointer ${tileClass}">
-                  <span class="w-10 h-10 rounded-lg bg-black/25 flex items-center justify-center font-black text-base shrink-0">${style.symbol}</span>
+                <button type="button" onclick="s4RevealAnswer(${optIdx})" class="p-4 rounded-none transition-colors text-left flex items-center gap-3.5 cursor-pointer ${tileClass}">
+                  <span class="w-10 h-10 rounded-none bg-black/25 flex items-center justify-center font-bold text-base shrink-0">${style.symbol}</span>
                   <div class="min-w-0 flex-1">
                     <div class="text-[10px] font-mono uppercase tracking-wider opacity-80">Option ${style.letter}</div>
-                    <div class="text-sm sm:text-base font-bold leading-snug">${opt}</div>
+                    <div class="text-sm sm:text-base font-semibold leading-snug">${opt}</div>
                   </div>
                   ${badge}
                 </button>
@@ -1060,21 +1454,21 @@
 
           <!-- Reveal Explanation Panel -->
           ${s4State.revealed ? `
-            <div class="p-4 rounded-xl bg-slate-800/90 border border-emerald-400/40 space-y-1.5 shadow-lg">
-              <div class="text-xs font-black uppercase tracking-wider text-emerald-400">Cultural Debrief</div>
+            <div class="p-4 rounded-none bg-slate-800/90 border border-emerald-400/40 space-y-1.5">
+              <div class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-400">Cultural Debrief</div>
               <p class="text-sm text-slate-100 leading-relaxed">${q.explanation}</p>
-              <p class="text-xs text-orange-300 font-semibold pt-0.5">Discussion: ${q.prompt}</p>
+              <p class="text-xs text-[#38bdf8] font-semibold pt-0.5">Discussion: ${q.prompt}</p>
             </div>
           ` : ''}
 
           <!-- Bottom Navigation Bar -->
           <div class="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2">
-              <button type="button" onclick="s4GoToSlide(${idx - 1})" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-white/15 text-xs font-bold text-white cursor-pointer">&larr; Previous</button>
-              <button type="button" onclick="s4RevealAnswer()" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black cursor-pointer">
-                ${s4State.revealed ? 'Answer Revealed ✓' : 'Reveal Answer (Space)'}
+              <button type="button" onclick="s4GoToSlide(${idx - 1})" class="px-4 py-2 rounded-none bg-slate-800 hover:bg-slate-700 border border-white/15 text-xs font-semibold text-white cursor-pointer transition-colors">&larr; Previous</button>
+              <button type="button" onclick="s4RevealAnswer()" class="px-4 py-2 rounded-none bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold cursor-pointer transition-colors">
+                ${s4State.revealed ? 'Answer Revealed' : 'Reveal Answer (Space)'}
               </button>
-              <button type="button" onclick="s4GoToSlide(${idx + 1})" class="px-4 py-2 rounded-lg bg-[#ea580c] hover:bg-[#c2410c] text-xs font-bold text-white cursor-pointer">
+              <button type="button" onclick="s4GoToSlide(${idx + 1})" class="px-4 py-2 rounded-none bg-[#009FE3] hover:bg-[#0284c7] text-xs font-semibold text-white cursor-pointer transition-colors">
                 ${idx === total - 1 ? 'Final Scoreboard →' : 'Next →'}
               </button>
             </div>
@@ -1112,29 +1506,57 @@
     window.s4ToggleTimer = s4ToggleTimer;
     window.s4ToggleFullscreen = s4ToggleFullscreen;
 
+    function speakTerm(text) {
+      if (!('speechSynthesis' in window) || !text) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-GB';
+        utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
     function renderSidebarMenu() {
       const menuEl = document.getElementById('deck-menu');
       if (!menuEl) return;
+
+      const isWorkspaceOpen = !document.getElementById('deck-resource-modal')?.classList.contains('hidden');
 
       menuEl.innerHTML = PAGES.map((page, idx) => {
         const isActive = idx === currentIndex;
         let stateClasses = '';
 
         if (isActive) {
-          stateClasses = 'border-l-2 border-[#ea580c] bg-orange-50/70 text-slate-900 font-semibold';
+          stateClasses = 'bg-white text-slate-900 font-semibold border-l-2 border-[#009FE3]';
         } else if (page.isEmpty) {
-          stateClasses = 'border-l-2 border-transparent text-slate-500 opacity-50 hover:opacity-75 hover:bg-slate-100/70';
+          stateClasses = 'border-l-2 border-transparent text-slate-500 opacity-50 hover:opacity-75 hover:bg-slate-200/70';
         } else {
-          stateClasses = 'border-l-2 border-transparent text-slate-700 hover:bg-slate-100 hover:text-slate-900';
+          stateClasses = 'border-l-2 border-transparent text-slate-700 hover:bg-slate-200/70 hover:text-slate-900';
         }
 
+        const sectionHeader = idx === 1
+          ? `<div class="px-3 pt-2.5 pb-1 mt-1 border-t border-slate-200/80 text-[10px] font-mono uppercase tracking-wider text-slate-400">Core Lessons</div>`
+          : '';
+
+        const cleanLabel = page.menuTitle.replace(/^Session\s+\d+\s*[-–:]\s*/i, '');
+
         return `
-          <button type="button" onclick="goToPage(${idx})" class="w-full text-left px-4 py-2.5 rounded-none flex items-baseline gap-3 text-sm transition-colors cursor-pointer ${stateClasses}">
-            <span class="font-mono text-xs tabular-nums shrink-0 ${isActive ? 'text-[#c2410c] font-semibold' : 'text-slate-400'}">${page.num}</span>
-            <span class="truncate">${page.menuTitle}</span>
+          ${sectionHeader}
+          <button type="button" onclick="goToPage(${idx})" class="w-full text-left px-3 py-1.5 rounded-none flex items-baseline gap-2.5 text-[13px] transition-colors cursor-pointer ${stateClasses}">
+            <span class="font-mono text-xs tabular-nums shrink-0 ${isActive ? 'text-[#009FE3] font-semibold' : 'text-slate-400'}">${page.num}</span>
+            <span class="truncate">${cleanLabel}</span>
           </button>
         `;
       }).join('');
+
+      const footerStatus = document.getElementById('footer-status');
+      if (footerStatus) {
+        const current = PAGES[currentIndex];
+        footerStatus.textContent = isWorkspaceOpen
+          ? `${current.kicker} • ${activeResourceTab.toUpperCase()}`
+          : `${current.num} • ${current.menuTitle}`;
+      }
     }
 
     function renderCurrentPage() {
@@ -1142,162 +1564,452 @@
       const container = document.getElementById('deck-card-view');
       if (!page || !container) return;
 
-      const headerBlock = page.isWelcome
-        ? `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center border-b border-slate-200 pb-6">
-          <div class="lg:col-span-7 space-y-2">
-            <div class="font-mono text-xs uppercase tracking-wider text-slate-500">${page.kicker}</div>
-            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">${page.title}</h2>
-            ${page.description ? `<p class="max-w-[65ch] text-sm sm:text-[15px] leading-relaxed text-slate-600 pt-1">${page.description}</p>` : ''}
-          </div>
-          <div class="lg:col-span-5">
-            <div class="rounded-md overflow-hidden border border-slate-200 bg-[#1e293b]">
-              <img src="images/ienac26_badge.png" alt="IENAC 26 — First Year Aviation Issues" class="w-full h-32 object-cover block">
-            </div>
-          </div>
-        </div>
-      `
-        : `
-        <div class="space-y-2 border-b border-slate-200 pb-5">
-          <div class="font-mono text-xs uppercase tracking-wider text-slate-500">${page.kicker}</div>
-          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">${page.title}</h2>
-          ${page.description ? `<p class="max-w-[65ch] text-sm sm:text-[15px] leading-relaxed text-slate-600 pt-1">${page.description}</p>` : ''}
-        </div>
-      `;
-
-      let bodyBlock = '';
+      let html = '';
 
       if (page.isWelcome) {
-        bodyBlock = `
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div class="lg:col-span-7 space-y-3">
-              <div class="font-mono text-xs uppercase tracking-wider text-slate-500">Sessions</div>
-              <div class="w-full border border-slate-200 rounded-md divide-y divide-slate-200 bg-white">
-                ${PAGES.slice(1).map((p, idx) => `
-                  <button type="button" onclick="goToPage(${idx + 1})" class="w-full text-left px-4 py-3.5 flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors cursor-pointer ${p.isEmpty ? 'opacity-50' : ''}">
-                    <div class="flex items-baseline gap-3 min-w-0">
-                      <span class="font-mono text-xs tabular-nums text-slate-400 shrink-0">${p.num}</span>
-                      <span class="text-sm font-medium text-slate-900 truncate">${p.title}</span>
-                    </div>
-                    <span class="font-mono text-xs text-slate-400 shrink-0">${p.isEmpty ? '—' : 'Open →'}</span>
-                  </button>
-                `).join('')}
+        html = `
+          <div class="space-y-4 sm:space-y-5">
+            <!-- Compact Arrival Banner -->
+            <div class="relative overflow-hidden border border-slate-200 rounded-none bg-[#1e293b] h-36 sm:h-44 md:h-48 flex items-end">
+              <img src="images/ienac26_badge.png" alt="IENAC 26 — First Year Aviation Issues" class="absolute inset-0 w-full h-full object-cover opacity-35 block">
+              <div class="relative z-10 p-4 sm:p-5 space-y-1 max-w-2xl">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-[#38bdf8]">${page.kicker} • ENAC FIRST YEAR</div>
+                <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">${page.title}</h2>
+                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed line-clamp-2">${page.description}</p>
               </div>
             </div>
-            <div class="lg:col-span-5 space-y-3">
-              <div class="font-mono text-xs uppercase tracking-wider text-slate-500">Available now</div>
-              <button type="button" onclick="goToPage(4)" class="w-full text-left border border-slate-200 rounded-md overflow-hidden bg-white hover:border-slate-400 transition-colors cursor-pointer block">
-                <img src="images/session4/s4_hero.jpg" alt="London and New York" class="h-32 w-full object-cover">
-                <div class="p-4 space-y-1">
-                  <div class="font-mono text-xs uppercase tracking-wider text-slate-500">SESSION 04</div>
-                  <div class="text-sm font-semibold text-slate-900">British vs. American Culture Quiz</div>
-                  <p class="text-xs text-slate-600 leading-relaxed">Fifteen team questions on everyday life, systems and aviation English.</p>
-                  <div class="font-mono text-xs text-[#c2410c] pt-1">Open →</div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <!-- Course Roadmap Card (Uniform 1px border-slate-200) -->
+              <div class="lg:col-span-7 bg-white border border-slate-200 rounded-none p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                  <div class="font-mono text-xs uppercase tracking-wider text-[#0284c7] font-semibold">Course Roadmap</div>
+                  <span class="font-mono text-[11px] text-slate-500">5 Sessions • IENAC26</span>
                 </div>
-              </button>
-              <button type="button" onclick="goToPage(5)" class="w-full text-left border border-slate-200 rounded-md overflow-hidden bg-white hover:border-slate-400 transition-colors cursor-pointer block">
-                <img src="images/aircraft_2_northrop_grumman.jpg" alt="Concept aircraft" class="h-32 w-full object-cover">
-                <div class="p-4 space-y-1">
-                  <div class="font-mono text-xs uppercase tracking-wider text-slate-500">SESSION 05</div>
-                  <div class="text-sm font-semibold text-slate-900">Future Aircraft Design Simulation</div>
-                  <p class="text-xs text-slate-600 leading-relaxed">Team briefings, NASA decision criteria and a downloadable worksheet.</p>
-                  <div class="font-mono text-xs text-[#c2410c] pt-1">Open →</div>
+                <div class="divide-y divide-slate-200">
+                  ${PAGES.slice(1).map((p, idx) => `
+                    <button type="button" onclick="goToPage(${idx + 1})" class="w-full text-left py-2.5 px-1 flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors cursor-pointer ${p.isEmpty ? 'opacity-50' : ''}">
+                      <div class="flex items-baseline gap-3 min-w-0">
+                        <span class="font-mono text-xs tabular-nums ${p.isEmpty ? 'text-slate-400' : 'text-[#009FE3] font-semibold'} shrink-0">${p.num}</span>
+                        <span class="text-sm font-medium text-slate-900 truncate">${p.title}</span>
+                      </div>
+                      <span class="font-mono text-xs ${p.isEmpty ? 'text-slate-400' : 'text-[#0284c7] font-semibold'} shrink-0">${p.isEmpty ? 'Pending' : 'Open →'}</span>
+                    </button>
+                  `).join('')}
                 </div>
-              </button>
+              </div>
+
+              <!-- Quick-Launch Published Sessions -->
+              <div class="lg:col-span-5 space-y-3">
+                <div class="font-mono text-xs uppercase tracking-wider text-slate-500">Available Now</div>
+                <button type="button" onclick="goToPage(4)" class="w-full text-left border border-slate-200 rounded-none overflow-hidden bg-white hover:border-[#009FE3] transition-colors cursor-pointer block">
+                  <img src="images/session4/s4_hero.jpg" alt="London and New York" class="h-28 w-full object-cover block">
+                  <div class="p-3.5 space-y-1 border-t border-slate-200">
+                    <div class="font-mono text-[11px] uppercase tracking-wider text-[#0284c7]">SESSION 04</div>
+                    <div class="text-sm font-bold text-slate-900">British vs. American Culture Quiz</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">Fifteen team questions on everyday life, systems and aviation English.</p>
+                    <div class="font-mono text-xs font-semibold text-[#0284c7] pt-0.5">Open Session &rarr;</div>
+                  </div>
+                </button>
+                <button type="button" onclick="goToPage(5)" class="w-full text-left border border-slate-200 rounded-none overflow-hidden bg-white hover:border-[#009FE3] transition-colors cursor-pointer block">
+                  <img src="images/aircraft_2_northrop_grumman.jpg" alt="Concept aircraft" class="h-28 w-full object-cover block">
+                  <div class="p-3.5 space-y-1 border-t border-slate-200">
+                    <div class="font-mono text-[11px] uppercase tracking-wider text-[#0284c7]">SESSION 05</div>
+                    <div class="text-sm font-bold text-slate-900">Future Aircraft Design Simulation</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">Team briefings, NASA decision criteria and downloadable A4 worksheet.</p>
+                    <div class="font-mono text-xs font-semibold text-[#0284c7] pt-0.5">Open Session &rarr;</div>
+                  </div>
+                </button>
+              </div>
             </div>
           </div>
         `;
       } else if (page.isEmpty) {
-        bodyBlock = `
-          <div class="max-w-[65ch] border border-slate-200 rounded-md p-5 bg-slate-50/50 text-sm leading-relaxed text-slate-600">
-            Materials for this session have not been published yet.
+        html = `
+          <div class="space-y-4">
+            <div class="space-y-1.5 border-b border-slate-200 pb-4">
+              <div class="font-mono text-xs uppercase tracking-wider text-slate-500">${page.kicker}</div>
+              <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">${page.title}</h2>
+            </div>
+            <div class="max-w-[65ch] border border-slate-200 rounded-none p-5 bg-slate-50/50 text-sm leading-relaxed text-slate-600">
+              Materials for this session have not been published yet.
+            </div>
           </div>
         `;
-      } else if (page.isSession4) {
-        const kbd = (k) => `<kbd class="font-mono text-xs px-1.5 py-0.5 border border-slate-200 rounded bg-slate-50">${k}</kbd>`;
-        const rounds = [
-          { label: "ROUND 1 • Q01–05", title: "Everyday life, language & food", items: ["Building floors", "Car vocabulary", "Chips and crisps", "Date formats", "Pub and tipping habits"] },
-          { label: "ROUND 2 • Q06–10", title: "Driving, units & systems", items: ["Roundabouts", "Pints and units", "UK vs. Great Britain", "Plugs and voltage", "'Public' schools"] },
-          { label: "ROUND 3 • Q11–15", title: "Etiquette & aviation terms", items: ["British understatement", "Everyday greetings", "Spelling differences", "Airport vocabulary", "False friends"] }
-        ];
-        bodyBlock = `
-          <div class="space-y-6">
-            <div>
-              <button type="button" onclick="openSession4Quiz()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-sm font-semibold text-white bg-[#ea580c] hover:bg-[#c2410c] transition-colors cursor-pointer">
-                <span>Launch Culture Quiz</span>
-                <span aria-hidden="true">&rarr;</span>
-              </button>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-              <div class="lg:col-span-8 rounded-md overflow-hidden border border-slate-200 bg-slate-100 aspect-video">
-                <img src="images/session4/s4_hero.jpg" alt="London and New York split" class="w-full h-full object-cover">
-              </div>
-              <div class="lg:col-span-4 border border-slate-200 rounded-md p-5 bg-white space-y-3">
-                <div class="font-mono text-xs uppercase tracking-wider text-slate-500">How to run it</div>
-                <ul class="space-y-2 text-sm text-slate-700 leading-relaxed">
-                  <li>Teams of 3–5 students.</li>
-                  <li>Teams answer A, B, C or D.</li>
-                  <li>${kbd('Space')} reveals the answer.</li>
-                  <li>${kbd('←')} ${kbd('→')} change question.</li>
-                  <li>${kbd('Esc')} exits the quiz.</li>
-                  <li>Optional 20-second timer and scoreboard.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              ${rounds.map(r => `
-                <div class="border border-slate-200 rounded-md p-5 bg-white space-y-2.5">
-                  <div class="font-mono text-xs uppercase tracking-wider text-slate-500">${r.label}</div>
-                  <div class="text-sm font-semibold text-slate-900">${r.title}</div>
-                  <ul class="space-y-1 text-sm text-slate-600 leading-relaxed list-disc pl-4">
-                    ${r.items.map(i => `<li>${i}</li>`).join('')}
-                  </ul>
+      } else {
+        // V2 Asymmetric 8/4 Session Briefing Card (No Continuous Assessment Criteria strip on overview)
+        html = `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-stretch">
+            <!-- Left: Briefing Card Tile (8 cols) -->
+            <div class="md:col-span-8 p-4 sm:p-5 bg-slate-50/60 border border-slate-200 rounded-none min-w-0 flex flex-col justify-between space-y-4">
+              <div class="space-y-2.5 sm:space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center text-[10px] sm:text-[10.5px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-none border bg-sky-50 border-sky-200 text-[#0284c7]">${page.kicker} • ACTIVE LESSON</span>
+                  <span class="font-mono text-[10.5px] text-slate-500">${page.duration || '120 Minutes'}</span>
                 </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      } else if (page.isSession5) {
-        bodyBlock = `
-          <div class="space-y-6">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-              <div class="lg:col-span-8 border border-slate-200 rounded-md p-5 bg-white space-y-4">
-                <p class="max-w-[65ch] text-sm leading-relaxed text-slate-700">
-                  Choose your team tab below, read your briefing, and prepare a 2-minute presentation for the NASA panel.
-                </p>
-                <a href="${SESSION_5_PDF_PATH}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors shrink-0">
-                  <span>Lesson Worksheet (PDF)</span>
+                <h2 class="text-xl sm:text-2xl font-bold tracking-tight leading-snug text-slate-900">${page.title}</h2>
+                <p class="max-w-[65ch] text-sm leading-relaxed text-slate-600">${page.description}</p>
+                ${page.focus ? `
+                  <div class="pt-1 text-xs text-slate-700">
+                    <span class="font-mono text-[10px] uppercase tracking-wider font-semibold text-[#0284c7]">FOCUS:</span>
+                    <span class="ml-1.5">${page.focus}</span>
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="pt-3 border-t border-slate-200/70 flex flex-wrap items-center gap-2.5">
+                <button type="button" onclick="openResourceWorkspace('content')" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] active:bg-[#0369a1] transition-colors cursor-pointer">
+                  <span>Open Resources</span>
                   <span aria-hidden="true">&rarr;</span>
-                </a>
-              </div>
-              <div class="lg:col-span-4 border border-slate-200 rounded-md p-4 bg-white flex items-center justify-between gap-4">
-                <div class="space-y-1.5 min-w-0">
-                  <div class="font-mono text-xs uppercase tracking-wider text-slate-500">GitHub download</div>
-                  <div class="text-sm font-semibold text-slate-900">Worksheet QR code</div>
-                  <button type="button" onclick="openQrLightbox()" class="text-xs font-semibold text-[#c2410c] hover:text-[#9a3412] cursor-pointer pt-1">
-                    Enlarge for projector &rarr;
-                  </button>
-                </div>
-                <button type="button" onclick="openQrLightbox()" class="shrink-0 p-1.5 bg-white border border-slate-200 rounded hover:border-slate-400 transition-colors cursor-pointer" title="Click to enlarge QR code">
-                  <img src="${SESSION_5_QR_PATH}" alt="QR Code to download Session 5 Worksheet PDF" class="w-24 h-24 block">
                 </button>
               </div>
             </div>
-            ${renderSession5LessonHtml()}
+
+            <!-- Right: 4:3 Photo Anchor (4 cols) -->
+            <div class="md:col-span-4 aspect-[4/3] min-h-[200px] max-h-[260px] rounded-none border border-slate-200 overflow-hidden bg-slate-100">
+              <img src="${page.image}" alt="${page.imageAlt || page.title}" class="w-full h-full object-cover block">
+            </div>
           </div>
         `;
       }
 
-      container.innerHTML = headerBlock + bodyBlock;
+      container.innerHTML = html;
       renderSidebarMenu();
     }
 
     function goToPage(index) {
       if (index < 0 || index >= PAGES.length) return;
       currentIndex = index;
+      closeResourceWorkspace(true);
       renderCurrentPage();
+    }
+
+    function openResourceWorkspace(tab = 'content') {
+      const page = PAGES[currentIndex];
+      if (!page || page.isWelcome || page.isEmpty) return;
+
+      const cardView = document.getElementById('deck-card-view');
+      const modal = document.getElementById('deck-resource-modal');
+      const modalTag = document.getElementById('modal-tag');
+
+      if (cardView) cardView.classList.add('hidden');
+      if (modal) modal.classList.remove('hidden');
+      if (modalTag) modalTag.textContent = `${page.kicker} • ${page.menuTitle.toUpperCase()}`;
+
+      switchResourceTab(tab);
+    }
+
+    function closeResourceWorkspace(silent = false) {
+      const cardView = document.getElementById('deck-card-view');
+      const modal = document.getElementById('deck-resource-modal');
+      if (modal) modal.classList.add('hidden');
+      if (cardView) cardView.classList.remove('hidden');
+      if (!silent) renderSidebarMenu();
+    }
+
+    function switchResourceTab(tabKey) {
+      activeResourceTab = tabKey;
+      const tabs = ['content', 'vocab', 'materials', 'criteria'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`modal-tab-${t}`);
+        if (!btn) return;
+        if (t === tabKey) {
+          btn.className = 'pb-2 text-xs font-semibold border-b-2 border-[#009FE3] text-slate-900 whitespace-nowrap cursor-pointer transition-colors';
+        } else {
+          btn.className = 'pb-2 text-xs font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-900 whitespace-nowrap cursor-pointer transition-colors';
+        }
+      });
+
+      renderResourceTab();
+      renderSidebarMenu();
+    }
+
+    function renderLessonEditorialHeader(page) {
+      const worksheetButton = page.isSession5
+        ? `<a href="${SESSION_5_PDF_PATH}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-between px-3 py-2 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors no-underline">
+            <span>Lesson Worksheet (PDF)</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>`
+        : `<button type="button" onclick="window.print()" class="w-full inline-flex items-center justify-between px-3 py-2 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer">
+            <span>Print / Save Lesson PDF</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>`;
+
+      return `
+        <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 bg-white">
+            <div class="min-w-0 space-y-1">
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#009FE3]">${page.kicker} • CLASSROOM WORKSPACE</div>
+              <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">${page.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 max-w-[65ch]">${page.description}</p>
+            </div>
+
+            <!-- 3-Button Stacked Blue Action Column -->
+            <div class="flex flex-col gap-1.5 w-full sm:w-56 shrink-0">
+              ${worksheetButton}
+              <button type="button" onclick="openSessionOverviewModal()" class="w-full inline-flex items-center justify-between px-3 py-2 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer">
+                <span>Overview &amp; Speaking Task</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+              <button type="button" onclick="openVocabActivitiesModal()" class="w-full inline-flex items-center justify-between px-3 py-2 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer">
+                <span>Vocabulary Activities</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Metadata Footer Bar -->
+          <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-600">
+            <div class="flex flex-wrap items-center gap-3">
+              <span>Target Level: <strong class="text-slate-900">${page.targetLevel || 'B1+ / B2'}</strong></span>
+              <span class="text-slate-300">|</span>
+              <span>Role Context: <strong class="text-slate-900">IENAC26</strong></span>
+            </div>
+            <span>Total Duration: <strong class="text-slate-900">${page.duration || '120 Minutes'}</strong></span>
+          </div>
+        </div>
+
+        <!-- Session Briefing Orientation Note -->
+        <div class="bg-sky-50 border border-sky-200 border-l-2 border-l-[#009FE3] rounded-none p-3.5 text-xs text-slate-700 leading-relaxed">
+          <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#0284c7] block mb-0.5">SESSION BRIEFING &bull; OPERATIONAL CONTEXT</span>
+          <strong>How we work each lesson:</strong> In each class, we will go through the Lesson Worksheet (PDF), practise the recommended Vocabulary, and explore the Additional Materials.
+        </div>
+      `;
+    }
+
+    function renderResourceTab() {
+      const page = PAGES[currentIndex];
+      const body = document.getElementById('modal-body');
+      if (!page || !body) return;
+
+      if (activeResourceTab === 'content') {
+        if (page.isSession4) {
+          const kbd = (k) => `<kbd class="font-mono text-xs px-1.5 py-0.5 border border-slate-200 rounded-none bg-slate-50">${k}</kbd>`;
+          const rounds = [
+            { label: "ROUND 1 • Q01–05", title: "Everyday life, language & food", items: ["Building floors", "Car vocabulary", "Chips and crisps", "Date formats", "Pub and tipping habits"] },
+            { label: "ROUND 2 • Q06–10", title: "Driving, units & systems", items: ["Roundabouts", "Pints and units", "UK vs. Great Britain", "Plugs and voltage", "'Public' schools"] },
+            { label: "ROUND 3 • Q11–15", title: "Etiquette & aviation terms", items: ["British understatement", "Everyday greetings", "Spelling differences", "Airport vocabulary", "False friends"] }
+          ];
+          body.innerHTML = `
+            ${renderLessonEditorialHeader(page)}
+            <div class="bg-white border border-slate-200 rounded-none p-4 sm:p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div class="font-mono text-xs uppercase tracking-wider text-[#0284c7] font-semibold">Interactive Presenter Mode</div>
+                  <h4 class="text-base font-bold text-slate-900 mt-0.5">15-Question Classroom Culture Quiz</h4>
+                </div>
+                <button type="button" onclick="openSession4Quiz()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer">
+                  <span>Launch Culture Quiz</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                <div class="lg:col-span-8 rounded-none overflow-hidden border border-slate-200 bg-slate-100 aspect-video">
+                  <img src="images/session4/s4_hero.jpg" alt="London and New York split" class="w-full h-full object-cover block">
+                </div>
+                <div class="lg:col-span-4 border border-slate-200 rounded-none p-4 bg-slate-50 space-y-2.5">
+                  <div class="font-mono text-xs uppercase tracking-wider text-slate-500 font-semibold">How to run it</div>
+                  <ul class="space-y-1.5 text-xs text-slate-700 leading-relaxed">
+                    <li>Teams of 3–5 students.</li>
+                    <li>Teams answer A, B, C or D.</li>
+                    <li>${kbd('Space')} reveals the answer.</li>
+                    <li>${kbd('←')} ${kbd('→')} change question.</li>
+                    <li>${kbd('Esc')} exits the quiz.</li>
+                    <li>Optional 20-second timer and scoreboard.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                ${rounds.map(r => `
+                  <div class="border border-slate-200 rounded-none p-4 bg-white space-y-2">
+                    <div class="font-mono text-[11px] uppercase tracking-wider text-[#0284c7] font-semibold">${r.label}</div>
+                    <div class="text-sm font-bold text-slate-900">${r.title}</div>
+                    <ul class="space-y-1 text-xs text-slate-600 leading-relaxed list-disc pl-4">
+                      ${r.items.map(i => `<li>${i}</li>`).join('')}
+                    </ul>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else if (page.isSession5) {
+          body.innerHTML = `
+            ${renderLessonEditorialHeader(page)}
+            ${renderSession5LessonHtml()}
+          `;
+        }
+        return;
+      }
+
+      if (activeResourceTab === 'vocab') {
+        const vocabList = page.vocab || [];
+        body.innerHTML = `
+          <div class="bg-white border border-slate-200 rounded-none p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+              <div>
+                <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#009FE3]">${page.kicker} • KEY LEXIS</div>
+                <h3 class="text-base font-bold text-slate-900">Session Vocabulary &amp; Pronunciation</h3>
+              </div>
+              <button type="button" onclick="openVocabActivitiesModal()" class="px-3 py-1.5 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer">
+                Vocabulary Activities &rarr;
+              </button>
+            </div>
+            <div class="border border-slate-200 rounded-none overflow-x-auto">
+              <table class="w-full text-xs border-collapse">
+                <thead>
+                  <tr class="bg-sky-50 border-b border-slate-200 text-slate-900">
+                    <th class="p-2.5 text-left font-mono uppercase text-[11px]">Term</th>
+                    <th class="p-2.5 text-left font-mono uppercase text-[11px]">IPA</th>
+                    <th class="p-2.5 text-left font-mono uppercase text-[11px]">Meaning in Context</th>
+                    <th class="p-2.5 text-right font-mono uppercase text-[11px]">Audio</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${vocabList.map(([term, ipa, def]) => `
+                    <tr>
+                      <td class="p-2.5 font-semibold text-slate-900 bg-slate-50/60">${term}</td>
+                      <td class="p-2.5 font-mono text-slate-500 whitespace-nowrap">${ipa}</td>
+                      <td class="p-2.5 text-slate-700">${def}</td>
+                      <td class="p-2.5 text-right">
+                        <button type="button" onclick="speakTerm('${term.replace(/'/g, "\\'")}')" class="px-2 py-1 rounded-none border border-slate-200 bg-white hover:border-[#009FE3] hover:text-[#0284c7] text-[11px] font-mono cursor-pointer transition-colors">
+                          Listen
+                        </button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (activeResourceTab === 'materials') {
+        body.innerHTML = `
+          <div class="bg-white border border-slate-200 rounded-none p-4 sm:p-5 space-y-4">
+            <div class="border-b border-slate-200 pb-3">
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#009FE3]">${page.kicker} • ADDITIONAL MATERIALS</div>
+              <h3 class="text-base font-bold text-slate-900">Handouts, Links &amp; Classroom Support</h3>
+            </div>
+            ${page.isSession5 ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="border border-slate-200 rounded-none p-4 bg-slate-50 space-y-3">
+                  <div class="font-mono text-xs uppercase tracking-wider text-slate-500">Printable A4 Role Sheets</div>
+                  <div class="text-sm font-bold text-slate-900">Session 5 Future Aircraft Worksheet (PDF)</div>
+                  <p class="text-xs text-slate-600 leading-relaxed">Includes the overview, NASA decision criteria, meeting rules, and all 4 role sheets ready for classroom printing.</p>
+                  <a href="${SESSION_5_PDF_PATH}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors no-underline">
+                    <span>Download Worksheet PDF</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+                <div class="border border-slate-200 rounded-none p-4 bg-white flex items-center justify-between gap-4">
+                  <div class="space-y-1.5 min-w-0">
+                    <div class="font-mono text-xs uppercase tracking-wider text-slate-500">Classroom Projection</div>
+                    <div class="text-sm font-bold text-slate-900">Worksheet QR Code</div>
+                    <p class="text-xs text-slate-600">Project for students to scan and download the PDF directly.</p>
+                    <button type="button" onclick="openQrLightbox()" class="text-xs font-semibold text-[#0284c7] hover:underline cursor-pointer pt-1">
+                      Enlarge for projector &rarr;
+                    </button>
+                  </div>
+                  <button type="button" onclick="openQrLightbox()" class="shrink-0 p-1.5 bg-white border border-slate-200 rounded-none hover:border-[#009FE3] transition-colors cursor-pointer" title="Click to enlarge QR code">
+                    <img src="${SESSION_5_QR_PATH}" alt="QR Code to download Session 5 Worksheet PDF" class="w-24 h-24 block">
+                  </button>
+                </div>
+              </div>
+            ` : `
+              <div class="border border-slate-200 rounded-none p-4 bg-slate-50 space-y-2.5">
+                <div class="font-mono text-xs uppercase tracking-wider text-slate-500">Classroom Quiz Mode</div>
+                <div class="text-sm font-bold text-slate-900">Full-Screen Interactive Presenter</div>
+                <p class="text-xs text-slate-600 leading-relaxed">Launch the full-screen quiz presenter with team scoreboard, 20-second countdown timer, and keyboard navigation (<kbd class="font-mono px-1 border border-slate-200 bg-white">Space</kbd> / <kbd class="font-mono px-1 border border-slate-200 bg-white">&larr;</kbd> <kbd class="font-mono px-1 border border-slate-200 bg-white">&rarr;</kbd>).</p>
+                <button type="button" onclick="openSession4Quiz()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer">
+                  <span>Launch Culture Quiz</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            `}
+          </div>
+        `;
+        return;
+      }
+
+      if (activeResourceTab === 'criteria') {
+        body.innerHTML = `
+          <div class="bg-white border border-slate-200 rounded-none p-4 sm:p-5 space-y-4">
+            <div class="border-b border-slate-200 pb-3">
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#009FE3]">ENAC CONTINUOUS ASSESSMENT</div>
+              <h3 class="text-base font-bold text-slate-900">10 Spoken Assessment Criteria</h3>
+              <p class="text-xs text-slate-600 mt-0.5">Click any criterion to expand details or listen to its pronunciation.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${CONTINUOUS_ASSESSMENT_CRITERIA.map((c, idx) => `
+                <details class="border border-slate-200 rounded-none bg-slate-50/60 open:bg-white">
+                  <summary class="px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer list-none">
+                    <div class="flex items-baseline gap-2.5 min-w-0">
+                      <span class="font-mono text-xs text-[#009FE3] font-semibold shrink-0">${String(idx + 1).padStart(2, '0')}</span>
+                      <span class="text-xs sm:text-sm font-semibold text-slate-900 truncate">${c.title}</span>
+                      <span class="font-mono text-[11px] text-slate-400 hidden sm:inline">${c.ipa}</span>
+                    </div>
+                    <button type="button" onclick="event.preventDefault(); speakTerm('${c.title.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded-none border border-slate-200 bg-white hover:border-[#009FE3] text-[10px] font-mono text-slate-600 hover:text-[#0284c7] cursor-pointer shrink-0">
+                      Listen
+                    </button>
+                  </summary>
+                  <div class="px-3.5 pb-3 pt-1 border-t border-slate-200/70 space-y-1 text-xs text-slate-700">
+                    <p>${c.summary}</p>
+                    <p class="text-[#0284c7]"><strong>Tip:</strong> ${c.tip}</p>
+                  </div>
+                </details>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function openSessionOverviewModal() {
+      const page = PAGES[currentIndex];
+      const modal = document.getElementById('session-overview-modal');
+      const numEl = document.getElementById('overview-modal-session-num');
+      const bodyEl = document.getElementById('overview-modal-body');
+      if (!page || !modal || !bodyEl) return;
+
+      if (numEl) numEl.textContent = page.kicker;
+      bodyEl.innerHTML = `
+        <div class="bg-white border border-slate-200 rounded-none p-4 space-y-2">
+          <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#009FE3]">SESSION OVERVIEW</div>
+          <h4 class="text-base font-bold text-slate-900">${page.title}</h4>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${page.description}</p>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 border-l-2 border-l-[#009FE3] rounded-none p-4 space-y-1.5">
+          <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0284c7]">GROUP SPEAKING TASK</div>
+          <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${page.speakingTask || ''}</p>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+    }
+
+    function closeSessionOverviewModal() {
+      const modal = document.getElementById('session-overview-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function openVocabActivitiesModal() {
+      const modal = document.getElementById('vocab-activities-modal');
+      const bodyEl = document.getElementById('vocab-modal-body');
+      if (!modal || !bodyEl) return;
+
+      bodyEl.innerHTML = VOCAB_ACTIVITIES.map(act => `
+        <div class="bg-white border border-slate-200 rounded-none p-3 space-y-0.5">
+          <div class="font-mono text-xs font-semibold text-[#0284c7]">${act.name}</div>
+          <p class="text-xs text-slate-700 leading-relaxed">${act.desc}</p>
+        </div>
+      `).join('');
+      modal.classList.remove('hidden');
+    }
+
+    function closeVocabActivitiesModal() {
+      const modal = document.getElementById('vocab-activities-modal');
+      if (modal) modal.classList.add('hidden');
     }
 
     function switchRoleTab(roleKey) {
@@ -1308,9 +2020,9 @@
       document.querySelectorAll('.role-tab-btn').forEach(btn => {
         const isSelected = btn.getAttribute('data-role') === roleKey;
         if (isSelected) {
-          btn.className = 'role-tab-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-[#ea580c] text-white cursor-pointer transition-colors';
+          btn.className = 'role-tab-btn pb-2 rounded-none text-xs font-semibold border-b-2 border-[#009FE3] text-slate-900 cursor-pointer transition-colors';
         } else {
-          btn.className = 'role-tab-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer transition-colors';
+          btn.className = 'role-tab-btn pb-2 rounded-none text-xs font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-900 cursor-pointer transition-colors';
         }
       });
     }
@@ -1344,10 +2056,10 @@
 
     function updateFullscreenIcons() {
       const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-      const label = document.getElementById('deck-fs-label');
-      if (label) {
-        label.textContent = isFs ? 'Exit Fullscreen' : 'Fullscreen';
-      }
+      const expandIcon = document.getElementById('deck-fs-icon-expand');
+      const compressIcon = document.getElementById('deck-fs-icon-compress');
+      if (expandIcon) expandIcon.classList.toggle('hidden', isFs);
+      if (compressIcon) compressIcon.classList.toggle('hidden', !isFs);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -1370,10 +2082,15 @@
             return;
           }
         }
-        const qrModal = document.getElementById('qr-lightbox-modal');
-        if (e.key === 'Escape' && qrModal && !qrModal.classList.contains('hidden')) {
-          closeQrLightbox();
-          return;
+        if (e.key === 'Escape') {
+          const qrModal = document.getElementById('qr-lightbox-modal');
+          if (qrModal && !qrModal.classList.contains('hidden')) { closeQrLightbox(); return; }
+          const ovModal = document.getElementById('session-overview-modal');
+          if (ovModal && !ovModal.classList.contains('hidden')) { closeSessionOverviewModal(); return; }
+          const vocModal = document.getElementById('vocab-activities-modal');
+          if (vocModal && !vocModal.classList.contains('hidden')) { closeVocabActivitiesModal(); return; }
+          const resModal = document.getElementById('deck-resource-modal');
+          if (resModal && !resModal.classList.contains('hidden')) { closeResourceWorkspace(); return; }
         }
       });
 
@@ -1381,6 +2098,14 @@
     });
 
     window.goToPage = goToPage;
+    window.openResourceWorkspace = openResourceWorkspace;
+    window.closeResourceWorkspace = closeResourceWorkspace;
+    window.switchResourceTab = switchResourceTab;
+    window.openSessionOverviewModal = openSessionOverviewModal;
+    window.closeSessionOverviewModal = closeSessionOverviewModal;
+    window.openVocabActivitiesModal = openVocabActivitiesModal;
+    window.closeVocabActivitiesModal = closeVocabActivitiesModal;
+    window.speakTerm = speakTerm;
     window.switchRoleTab = switchRoleTab;
     window.toggleSpecComparison = toggleSpecComparison;
     window.openQrLightbox = openQrLightbox;

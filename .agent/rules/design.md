@@ -1,18 +1,8 @@
-# IENAC_1_aviation — Design & Typography Rules
+# IENAC_1_aviation — ENAC V2 Gold Standard Design & Engineering Rules
 
-## 1. Corner Rounding & Surface Rules
-- **Main page, `<body>`, and top header bar:** `rounded-none` (sharp 90-degree edges, running full-bleed `w-full` edge-to-edge across the viewport).
-- **Layout structure:** Flat surfaces separated by crisp `1px` borders (`border-slate-200`, e.g., `border-r` on the sidebar). No floating `rounded-2xl` outer boxes over a grey canvas.
-- **Inner content panels & cards:** `rounded-md` (6px) or `rounded-lg` (8px) maximum, using `1px` borders instead of `shadow-lg` drop shadows.
-- **Buttons, tags & active states:** `rounded` (4px) or `rounded-md` (6px). Active sidebar item uses a clean left accent border (`border-l-2 border-[#ea580c]`) and bold text.
-- **Unpublished sessions:** No `EMPTY`/`LIVE` pills; use reduced opacity (`opacity-50`) for unpublished items and a single, plain-text container for empty sessions (no circle icons, no duplicate cards).
-- **No redundant chrome:** Single top header bar (`#1e293b` dark slate + `#ea580c` coral accent) with no orange square icon box, no duplicate sub-ribbons, and no deck pagination (`Previous`/`Next`) when the sidebar is always visible.
+All work in this repository must follow the **ENAC V2 Gold Standard** documented in `V2_DESIGN_SYSTEM_RULES.md` at the repository root with zero deviation:
 
-## 2. Typography & Text Layout
-- **Font pairing (locally hosted `.woff2` in `./fonts/`):**
-  - **Headings & body (`IBM Plex Sans`):** 400, 500, 600, 700.
-  - **Metadata, session numbers & codes (`IBM Plex Mono`):** 400, 500, 600.
-- **Scale, casing & spacing:**
-  - **Main titles & sidebar items:** Sentence case with tight tracking (`tracking-tight`). Reserve uppercase strictly for `12px` (`text-xs`) monospace tags.
-  - **Sidebar numbers:** Apply `tabular-nums` so session numbers (`00`–`05`) align vertically.
-  - **Body prose width:** Constrain text blocks to `max-w-[65ch]` with `leading-relaxed`.
+- **Unified ENAC Sky Blue Palette:** Primary accent `#009FE3`, hover `#0284c7`, active `#0369a1`, soft sky tint `#f0f9ff` (`bg-sky-50`, `border-sky-200`). Prohibited: `indigo-*`, `purple-*`, `orange-*`, `bg-blue-600/700`, `#ea580c`, `#c2410c`, decorative green dots (`bg-emerald-400/500`), and heavy dark `bg-slate-900` content blocks inside white workspace pages.
+- **Typography:** Self-hosted `IBM Plex Sans` (`400, 500, 600, 700`) and `IBM Plex Mono` (`400, 500, 600`) in `./fonts/*.woff2`. Use `font-bold` / `font-semibold` only (never `font-black` or `font-extrabold`).
+- **Sharp Geometry & Restraint:** `rounded-none` / `border-radius: 0` everywhere, crisp `1px` borders (`border-slate-200`, `border-slate-300`), zero drop shadows (only `.moodle-deck-canvas` carries `shadow-sm`), zero hover lifts/scales/`animate-pulse`/`backdrop-blur-*`, and zero decorative or flag emojis.
+- **Hub Chrome & Inline Workspaces:** `.textured-surface` dot-matrix on header & footer only, `Program Hub` button on ribbon right, flat `w-60` left sidebar, inline 4-tab workspace (`Lesson Content | Vocabulary | Additional Materials | Assessment Criteria`), and V2 Lightweight A4 PDF worksheets.

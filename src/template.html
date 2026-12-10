@@ -17,6 +17,18 @@
   <title>IENAC First Year — Aviation Issues</title>
   <link rel="stylesheet" href="output.css">
   <style>
+    /* Subtle cockpit dot-matrix surface (Header & Footer Chassis Only) */
+    .textured-surface,
+    #deck-header {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0) !important;
+      background-size: 16px 16px !important;
+    }
+
+    button,
+    a[role="button"] {
+      background-image: none !important;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -34,82 +46,288 @@
     }
 
     @keyframes deckFadeIn {
-      from { opacity: 0.6; }
+      from { opacity: 0.5; }
       to { opacity: 1; }
     }
     .deck-card-fade {
-      animation: deckFadeIn 140ms ease-out forwards;
+      animation: deckFadeIn 160ms ease-out forwards;
     }
     @media (prefers-reduced-motion: reduce) {
       .deck-card-fade { animation: none !important; }
     }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Static Deck Geometry */
+    .moodle-deck-canvas {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+
+    .workspace-split {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 0%;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .sidebar-menu {
+      width: 100%;
+      background-color: #f1f5f9;
+      border-right: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .moodle-deck-canvas {
+        height: 690px;
+        min-height: 690px;
+        max-height: 690px;
+      }
+      .workspace-split {
+        flex-direction: row;
+        height: 100%;
+      }
+      .sidebar-menu {
+        width: 15rem;
+        height: 100%;
+        overflow-y: auto;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 10mm 12mm 10mm;
+      }
+
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        border-radius: 0 !important;
+      }
+
+      .no-print,
+      #deck-header,
+      #flight-deck-ribbon,
+      .sidebar-menu,
+      #deck-footer,
+      #modal-sticky-bar,
+      #deck-card-view,
+      button[onclick*="printLessonContent"] {
+        display: none !important;
+      }
+
+      html, body {
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        overflow: visible !important;
+        display: block !important;
+        font-size: 10pt !important;
+        line-height: 1.4 !important;
+      }
+
+      .moodle-deck-canvas,
+      .workspace-split,
+      .content-panel,
+      #deck-resource-modal,
+      #modal-body {
+        position: static !important;
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        overflow: visible !important;
+        transform: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-white text-slate-900 font-sans antialiased">
+<body class="min-h-screen flex items-center justify-center font-sans antialiased text-slate-900" style="background-color: #f1f5f9;">
 
-  <div id="deck-fullscreen-root" class="w-full min-h-screen flex flex-col rounded-none">
-    <!-- Single Full-Bleed Header Bar -->
-    <header id="deck-header" class="w-full bg-[#1e293b] text-white border-b border-[#0f172a] px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4 shrink-0 rounded-none">
-      <div class="flex items-center gap-3 min-w-0">
-        <h1 id="deck-main-title" class="text-base sm:text-lg font-semibold tracking-tight text-white truncate">IENAC First Year — Aviation Issues</h1>
-        <span class="font-mono text-xs uppercase tracking-wider text-slate-300 bg-white/10 px-2 py-0.5 rounded shrink-0">IENAC26</span>
+  <div id="deck-fullscreen-root" class="w-full sm:w-[96%] max-w-[1440px] mx-auto px-0 sm:px-4 py-0 sm:py-3 font-sans">
+    <!-- Main Deck Container -->
+    <div class="moodle-deck-canvas bg-white rounded-none border border-slate-300 shadow-sm flex flex-col overflow-hidden">
+
+      <!-- Top Header Bar -->
+      <header id="deck-header" class="textured-surface bg-[#374151] text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-[#1f2937] shrink-0 relative overflow-hidden font-sans rounded-none">
+        <div id="deck-header-info" class="flex items-center gap-3 min-w-0">
+          <a href="https://www.enac.fr/fr" target="_blank" rel="noopener noreferrer" class="bg-white px-2 py-1 rounded-none inline-flex items-center shrink-0" title="ENAC">
+            <img src="images/enac_rf_logo.png" alt="République Française • ENAC" class="h-7 sm:h-8 w-auto object-contain block">
+          </a>
+          <div class="border-l border-white/20 pl-3 flex items-center gap-3 min-w-0">
+            <h1 id="deck-main-title" class="text-base sm:text-lg font-semibold tracking-tight text-white font-sans truncate">IENAC First Year — Aviation Issues</h1>
+            <span id="deck-course-code" class="font-mono text-xs leading-tight uppercase tracking-wider text-slate-300 bg-white/10 border border-slate-500/40 px-2 py-0.5 rounded-none shrink-0">IENAC26</span>
+          </div>
+        </div>
+        <p id="deck-subtitle" class="font-mono text-xs text-slate-300 truncate">First Year &bull; Aviation Issues</p>
+      </header>
+
+      <!-- Navigation Ribbon -->
+      <nav id="flight-deck-ribbon" class="bg-[#1f2937] text-white px-2 sm:px-5 py-1.5 sm:py-2 border-b border-[#111827] flex items-center justify-between gap-2 sm:gap-3 shrink-0 z-10 overflow-x-auto no-scrollbar rounded-none">
+        <!-- Left: Track & Module Switchers grouped together -->
+        <div class="flex items-center gap-2.5 sm:gap-4 shrink-0 min-w-fit">
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mobile-hide">Track:</span>
+            <div class="inline-flex items-center gap-3" role="tablist" aria-label="Curriculum Track">
+              <button type="button" role="tab" aria-selected="true" onclick="goToPage(0)" class="px-1 py-1 rounded-none text-xs font-mono font-semibold border-b-2 border-[#009FE3] text-white cursor-pointer flex items-center gap-1.5 transition-colors">
+                <svg width="13" height="13" class="w-3.5 h-3.5 shrink-0 opacity-90" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+                <span>IENAC26</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0 border-l border-white/15 pl-2.5 sm:pl-4">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mobile-hide">Module:</span>
+            <div class="inline-flex items-center gap-3" role="tablist" aria-label="Course Module">
+              <button type="button" role="tab" aria-selected="true" onclick="goToPage(0)" class="px-1 py-1 rounded-none text-xs font-mono font-semibold border-b-2 border-[#009FE3] text-white cursor-pointer transition-colors">
+                Aviation Issues
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Program Hub Navigation Button -->
+        <div class="flex items-center justify-end shrink-0">
+          <a id="program-hub-btn"
+             href="https://e-campus.enac.fr"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none border border-slate-600/80 hover:border-[#009FE3] bg-white/5 hover:bg-white/10 font-mono text-[11px] font-semibold tracking-wider text-slate-200 hover:text-white transition-colors duration-200 whitespace-nowrap shrink-0 no-underline cursor-pointer"
+             title="Return to Program Hub (https://e-campus.enac.fr)">
+            <svg class="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="square" stroke-linejoin="miter" d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z"/></svg>
+            <span>Program Hub</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Workspace Body -->
+      <div class="flex-1 flex flex-col md:flex-row overflow-hidden workspace-split">
+        <!-- Left Sidebar Directory -->
+        <aside class="w-full md:w-60 bg-slate-100 border-b md:border-b-0 md:border-r border-slate-200 flex flex-col shrink-0 max-h-32 md:max-h-none overflow-y-auto overflow-x-hidden sidebar-menu">
+          <div class="px-3 py-2 text-[10px] font-mono uppercase tracking-wider text-slate-500 border-b border-slate-200 bg-slate-100">
+            Contents Menu
+          </div>
+          <nav id="deck-menu" class="py-1.5 flex flex-col" aria-label="Course Sessions">
+            <!-- Populated via script -->
+          </nav>
+        </aside>
+
+        <!-- Main Content Panel -->
+        <main class="flex-1 bg-white px-3 py-4 sm:p-6 overflow-y-auto content-panel">
+          <!-- Deck Landing / Briefing View -->
+          <div id="deck-card-view" class="space-y-4 sm:space-y-5 deck-card-fade">
+            <!-- Populated dynamically per session -->
+          </div>
+
+          <!-- Inline Resource Workspace (4-Tab Lesson Strip) -->
+          <div id="deck-resource-modal" class="hidden -mx-3 -mt-4 sm:-mx-6 sm:-mt-6 bg-white min-h-full flex flex-col">
+            <!-- Sticky White Editorial Sub-Bar -->
+            <div id="modal-sticky-bar" class="sticky -top-4 sm:-top-6 z-20 bg-white border-b border-slate-200 px-3 sm:px-6 pt-3">
+              <div class="flex items-center justify-between gap-3 pb-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <button type="button" onclick="closeResourceWorkspace()" class="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-[#009FE3] transition-colors cursor-pointer shrink-0">
+                    <span aria-hidden="true">&larr;</span>
+                    <span>Back</span>
+                  </button>
+                  <span class="text-slate-300 select-none">|</span>
+                  <span id="modal-tag" class="font-mono text-[11px] uppercase tracking-wider text-slate-500 truncate">SESSION</span>
+                </div>
+                <span class="font-mono text-[10px] text-slate-400 hidden sm:inline shrink-0">Esc to return</span>
+              </div>
+              <div class="flex items-center gap-3 sm:gap-5 overflow-x-auto no-scrollbar" role="tablist" aria-label="Lesson Workspace Tabs">
+                <button id="modal-tab-content" type="button" role="tab" onclick="switchResourceTab('content')" class="pb-2 text-xs font-semibold border-b-2 border-[#009FE3] text-slate-900 whitespace-nowrap cursor-pointer transition-colors">
+                  Lesson Content
+                </button>
+                <button id="modal-tab-vocab" type="button" role="tab" onclick="switchResourceTab('vocab')" class="pb-2 text-xs font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-900 whitespace-nowrap cursor-pointer transition-colors">
+                  Vocabulary
+                </button>
+                <button id="modal-tab-materials" type="button" role="tab" onclick="switchResourceTab('materials')" class="pb-2 text-xs font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-900 whitespace-nowrap cursor-pointer transition-colors">
+                  Additional Materials
+                </button>
+                <button id="modal-tab-criteria" type="button" role="tab" onclick="switchResourceTab('criteria')" class="pb-2 text-xs font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-900 whitespace-nowrap cursor-pointer transition-colors">
+                  Assessment Criteria
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline Workspace Body -->
+            <div id="modal-body" class="px-3 py-4 sm:p-6 bg-slate-50/50 flex-1 space-y-5">
+              <!-- Populated dynamically via renderResourceTab() -->
+            </div>
+          </div>
+        </main>
       </div>
 
-      <div class="flex items-center gap-3 shrink-0">
-        <button id="deck-fullscreen-btn" type="button" onclick="toggleDeckFullScreen()" class="px-2.5 py-1.5 rounded-md border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-medium text-slate-200 hover:text-white transition-colors cursor-pointer" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
-          <span id="deck-fs-label">Fullscreen</span>
-        </button>
-        <a href="https://www.enac.fr/fr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center shrink-0 focus:outline-none" title="Visit Official ENAC Website (https://www.enac.fr) ↗">
-          <img src="images/enac_logo_white.png" alt="ENAC" class="h-5 w-auto object-contain shrink-0 opacity-85 hover:opacity-100 transition-opacity cursor-pointer" height="20">
-        </a>
-      </div>
-    </header>
-
-    <!-- Full-Bleed Workspace Split -->
-    <div class="flex-1 flex flex-col md:flex-row w-full min-h-0">
-      <!-- Flat Left Sidebar -->
-      <aside class="w-full md:w-64 bg-slate-50 border-b md:border-b-0 md:border-r border-slate-200 flex flex-col shrink-0">
-        <div class="px-4 py-3 text-xs font-mono uppercase tracking-wider text-slate-500 border-b border-slate-200">
-          Contents
+      <!-- Bottom Status Footer -->
+      <footer id="deck-footer" class="textured-surface bg-[#1f2937] border-t border-[#111827] px-3.5 py-2 text-[11px] text-slate-300 flex justify-between items-center shrink-0 rounded-none">
+        <div class="flex items-center justify-start gap-2 min-w-0 sm:flex-1 shrink-0">
+          <span id="footer-status" class="font-mono text-xs text-slate-200 truncate mobile-hide">Ready</span>
         </div>
-        <nav id="deck-menu" class="py-2 flex flex-col" aria-label="Course Sessions">
-          <!-- Populated via script -->
-        </nav>
-      </aside>
 
-      <!-- Main Content Panel -->
-      <main class="flex-1 bg-white px-5 py-6 sm:px-10 sm:py-9 overflow-y-auto">
-        <div id="deck-card-view" class="max-w-6xl mx-auto space-y-6 deck-card-fade">
-          <!-- Populated dynamically per session -->
+        <div class="flex items-center justify-center shrink-0 px-2 mobile-hide">
+          <button id="deck-fullscreen-btn" type="button" onclick="toggleDeckFullScreen()" class="w-7 h-7 inline-flex items-center justify-center rounded-none bg-black/40 hover:bg-black/60 text-slate-300 hover:text-white border border-white/15 transition-colors duration-150 cursor-pointer select-none mobile-hide" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
+            <svg id="deck-fs-icon-expand" width="14" height="14" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+            <svg id="deck-fs-icon-compress" width="14" height="14" class="w-3.5 h-3.5 shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 4v4H4m0 0l5-5M16 4v4h4m0 0l-5-5M8 20v-4H4m0 0l5 5M16 20v-4h4m0 0l-5 5"/></svg>
+          </button>
         </div>
-      </main>
+
+        <div class="flex-1 flex items-center justify-end gap-2 sm:gap-3 min-w-0">
+          <span class="font-medium text-slate-300 sm:truncate">
+            <span class="mobile-hide">IENAC First Year • Aviation Issues • </span>
+            <span>Phil PARRIS <span class="text-slate-400 font-mono text-[10px]">(LH/LAN)</span></span>
+            <span class="text-slate-500">•</span>
+            <span class="font-mono text-slate-200 font-semibold bg-black/30 px-1.5 py-0.5 rounded-none border border-white/10 text-[10px]">IENAC26</span>
+            <span class="font-mono text-[#009FE3] font-semibold bg-black/40 px-1.5 py-0.5 rounded-none border border-white/10 text-[10px]">V2.0.0</span>
+          </span>
+          <a href="https://www.enac.fr/fr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center shrink-0 select-none focus:outline-none" title="Visit Official ENAC Website (https://www.enac.fr) ↗">
+            <img src="images/enac_logo_white.png" alt="ENAC" class="h-4.5 sm:h-5 w-auto object-contain shrink-0 opacity-80 hover:opacity-100 transition-opacity cursor-pointer" height="20">
+          </a>
+        </div>
+      </footer>
     </div>
-
-    <!-- Slim Full-Bleed Footer -->
-    <footer class="w-full bg-slate-50 border-t border-slate-200 px-4 sm:px-6 py-2.5 text-xs text-slate-500 flex items-center justify-between shrink-0">
-      <span class="font-mono text-xs">IENAC26 • First Year Aviation Issues</span>
-      <span>Phil PARRIS <span class="font-mono text-slate-400">(LH/LAN)</span></span>
-    </footer>
   </div>
 
   <!-- QR Code Lightbox Modal (for Classroom Projection) -->
   <div id="qr-lightbox-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="qr-lightbox-title" role="dialog" aria-modal="true">
     <div class="fixed inset-0 bg-slate-900/70" onclick="closeQrLightbox()"></div>
     <div class="min-h-full flex items-center justify-center p-4">
-      <div class="relative bg-white rounded-lg border border-slate-200 max-w-sm w-full p-6 text-center space-y-4">
+      <div class="relative bg-white rounded-none border border-slate-300 max-w-sm w-full p-6 text-center space-y-4">
         <div class="flex items-center justify-between border-b border-slate-200 pb-3">
           <h3 id="qr-lightbox-title" class="text-sm font-semibold tracking-tight text-slate-900">Download Session 5 Worksheet</h3>
-          <button type="button" onclick="closeQrLightbox()" class="text-slate-400 hover:text-slate-700 p-1 rounded cursor-pointer" aria-label="Close QR modal">
+          <button type="button" onclick="closeQrLightbox()" class="text-slate-400 hover:text-slate-700 p-1 rounded-none cursor-pointer" aria-label="Close QR modal">
             <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
-        <div class="bg-white p-3 rounded-md border border-slate-200 inline-block">
+        <div class="bg-white p-3 rounded-none border border-slate-200 inline-block">
           <img src="images/session5_pdf_qr.svg" alt="QR Code to download Session 5 Worksheet PDF" class="w-60 h-60 mx-auto">
         </div>
         <p class="text-xs text-slate-600 leading-relaxed">
           Scan with your phone camera to download the <strong>Session 5 Future Aircraft Worksheet (PDF)</strong> directly from GitHub.
         </p>
-        <a href="https://raw.githubusercontent.com/powerforcemotiondrive-pixel/IENAC_1_aviation/main/docs/IENAC_1_Session_5_Future_Aircraft_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2 rounded-md text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors">
+        <a href="https://raw.githubusercontent.com/powerforcemotiondrive-pixel/IENAC_1_aviation/main/docs/IENAC_1_Session_5_Future_Aircraft_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors">
           <span>Open Direct GitHub PDF Link</span>
           <span aria-hidden="true">&rarr;</span>
         </a>
@@ -117,7 +335,74 @@
     </div>
   </div>
 
-  <!-- Session 4: Full-Screen Kahoot-Style Quiz Presenter Modal -->
+  <!-- Centered Pop-Up Modal: Session Overview & Group Speaking Task -->
+  <div id="session-overview-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="overview-modal-title" role="dialog" aria-modal="true">
+    <div class="fixed inset-0 bg-slate-900/60" onclick="closeSessionOverviewModal()"></div>
+    <div class="min-h-full flex items-center justify-center p-3 sm:p-5 text-center">
+      <div class="relative w-full max-w-2xl bg-white rounded-none text-left overflow-hidden border border-slate-300 flex flex-col max-h-[85vh]">
+        <header class="px-4 py-3.5 sm:px-5 sm:py-4 bg-[#1f2937] text-white flex items-center justify-between border-b border-slate-800 shrink-0">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-none flex items-center justify-center font-bold text-xs text-white bg-[#009FE3] shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-none bg-white/10 text-slate-200 font-semibold">IENAC26</span>
+                <span id="overview-modal-session-num" class="text-[10px] font-mono text-slate-300 shrink-0">SESSION</span>
+              </div>
+              <h3 id="overview-modal-title" class="text-sm sm:text-base font-bold text-white tracking-tight truncate mt-0.5">Overview &amp; Speaking Task</h3>
+            </div>
+          </div>
+          <button type="button" onclick="closeSessionOverviewModal()" class="text-slate-400 hover:text-white bg-white/5 hover:bg-white/15 p-1.5 sm:p-2 rounded-none transition-colors cursor-pointer shrink-0 ml-2" aria-label="Close dialog">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </header>
+        <div id="overview-modal-body" class="p-4 sm:p-5 space-y-4 text-xs sm:text-sm text-slate-800 bg-slate-50 overflow-y-auto">
+          <!-- Populated dynamically -->
+        </div>
+        <footer class="px-4 py-2.5 sm:px-5 sm:py-3 bg-white border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 shrink-0">
+          <span class="text-[11px] font-mono text-slate-400">ENAC IENAC26 • Spoken Communicative Practice</span>
+          <button type="button" onclick="closeSessionOverviewModal()" class="px-3.5 py-1.5 rounded-none bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 font-semibold text-xs transition-colors cursor-pointer">
+            Close
+          </button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- Centered Pop-Up Modal: Vocabulary Activities (10 Classroom Games) -->
+  <div id="vocab-activities-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="vocab-modal-title" role="dialog" aria-modal="true">
+    <div class="fixed inset-0 bg-slate-900/60" onclick="closeVocabActivitiesModal()"></div>
+    <div class="min-h-full flex items-center justify-center p-3 sm:p-5 text-center">
+      <div class="relative w-full max-w-2xl bg-white rounded-none text-left overflow-hidden border border-slate-300 flex flex-col max-h-[85vh]">
+        <header class="px-4 py-3.5 sm:px-5 sm:py-4 bg-[#1f2937] text-white flex items-center justify-between border-b border-slate-800 shrink-0">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-none flex items-center justify-center font-bold text-xs text-white bg-[#009FE3] shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-slate-300">CLASSROOM VOCABULARY PRACTICE</div>
+              <h3 id="vocab-modal-title" class="text-sm sm:text-base font-bold text-white tracking-tight truncate mt-0.5">10 Student-Led Vocabulary Activities</h3>
+            </div>
+          </div>
+          <button type="button" onclick="closeVocabActivitiesModal()" class="text-slate-400 hover:text-white bg-white/5 hover:bg-white/15 p-1.5 sm:p-2 rounded-none transition-colors cursor-pointer shrink-0 ml-2" aria-label="Close dialog">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </header>
+        <div id="vocab-modal-body" class="p-4 sm:p-5 space-y-2.5 text-xs sm:text-sm text-slate-800 bg-slate-50 overflow-y-auto">
+          <!-- Populated dynamically -->
+        </div>
+        <footer class="px-4 py-2.5 sm:px-5 sm:py-3 bg-white border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 shrink-0">
+          <span class="text-[11px] font-mono text-slate-400">Pick one quick 5–10 min activity to recycle session vocabulary</span>
+          <button type="button" onclick="closeVocabActivitiesModal()" class="px-3.5 py-1.5 rounded-none bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 font-semibold text-xs transition-colors cursor-pointer">
+            Close
+          </button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- Session 4: Full-Screen Quiz Presenter Modal -->
   <div id="s4-quiz-modal" class="fixed inset-0 z-50 hidden bg-[#0f172a] text-white flex flex-col overflow-hidden" role="dialog" aria-modal="true" aria-label="Session 4 UK vs US Culture Quiz">
     <div id="s4-quiz-stage" class="flex-1 flex flex-col min-h-0 overflow-y-auto"></div>
   </div>
