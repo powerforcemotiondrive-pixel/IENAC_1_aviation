@@ -1,9 +1,9 @@
     const SESSION_1_PDF_PATH = "docs/IENAC_1_Session_1_Aviation_Opinion_Survey_Worksheet.pdf";
     const SESSION_1_QR_PATH = "images/session1_pdf_qr.svg";
-    const SESSION_1_GITHUB_URL = "https://raw.githubusercontent.com/powerforcemotiondrive-pixel/IENAC_1_aviation/main/docs/IENAC_1_Session_1_Aviation_Opinion_Survey_Worksheet.pdf";
+    const SESSION_1_GITHUB_URL = "https://powerforcemotiondrive-pixel.github.io/IENAC_1_aviation/docs/IENAC_1_Session_1_Aviation_Opinion_Survey_Worksheet.pdf";
     const SESSION_5_PDF_PATH = "docs/IENAC_1_Session_5_Future_Aircraft_Worksheet.pdf";
     const SESSION_5_QR_PATH = "images/session5_pdf_qr.svg";
-    const SESSION_5_GITHUB_URL = "https://raw.githubusercontent.com/powerforcemotiondrive-pixel/IENAC_1_aviation/main/docs/IENAC_1_Session_5_Future_Aircraft_Worksheet.pdf";
+    const SESSION_5_GITHUB_URL = "https://powerforcemotiondrive-pixel.github.io/IENAC_1_aviation/docs/IENAC_1_Session_5_Future_Aircraft_Worksheet.pdf";
 
     const PAGES = [
       {

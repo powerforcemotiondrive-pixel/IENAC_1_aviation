@@ -9,7 +9,7 @@ const QRCode = require('qrcode');
 
 const rootDir = path.resolve(__dirname, '..');
 const outPath = path.join(rootDir, 'images', 'session1_pdf_qr.svg');
-const targetUrl = 'https://raw.githubusercontent.com/powerforcemotiondrive-pixel/IENAC_1_aviation/main/docs/IENAC_1_Session_1_Aviation_Opinion_Survey_Worksheet.pdf';
+const targetUrl = 'https://powerforcemotiondrive-pixel.github.io/IENAC_1_aviation/docs/IENAC_1_Session_1_Aviation_Opinion_Survey_Worksheet.pdf';
 
 async function generateQr() {
   const svg = await QRCode.toString(targetUrl, {
